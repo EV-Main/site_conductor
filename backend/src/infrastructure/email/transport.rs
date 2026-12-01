@@ -39,14 +39,14 @@ pub struct SmtpTransport {
 }
 
 impl SmtpTransport {
-	pub fn try_new(host: &str, port: u16, username: String, password: String) -> Result<Self, DomainError> {
+	pub fn try_new(host: &str, port: u16, credentials: Credentials) -> Result<Self, DomainError> {
 		let builder = if port == 465 {
 			AsyncSmtpTransport::<Tokio1Executor>::relay(host)
 		} else {
 			AsyncSmtpTransport::<Tokio1Executor>::starttls_relay(host)
 		}
 		.map_err(|e| DomainError::Repository(format!("smtp setup: {e}")))?;
-		let mailer = builder.port(port).credentials(Credentials::new(username, password)).build();
+		let mailer = builder.port(port).credentials(credentials).build();
 		Ok(Self { mailer })
 	}
 }

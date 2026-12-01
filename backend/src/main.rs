@@ -75,13 +75,25 @@ async fn run(config: AppConfig) -> Result<()> {
 
 	// Email transport: real SMTP when configured, else a logging no-op.
 	let transport: Arc<dyn EmailTransport> = match &config.smtp {
-		Some(smtp) => Arc::new(SmtpTransport::try_new(&smtp.host, smtp.port, smtp.username.clone(), smtp.password.clone()).context("failed to build SMTP transport")?),
+		Some(smtp) => Arc::new(
+			SmtpTransport::try_new(
+				&smtp.host,
+				smtp.port,
+				lettre::transport::smtp::authentication::Credentials::new(smtp.username.clone(), smtp.password.clone()),
+			)
+			.context("failed to build SMTP transport")?,
+		),
 		None => {
 			tracing::warn!("SMTP not configured — transactional emails will be logged, not delivered");
 			Arc::new(NoopTransport)
 		}
 	};
-	let notifier = Arc::new(EmailNotifier::new(transport, config.mail_from.clone(), config.mail_team.clone(), config.site_url.clone()));
+	let notifier = Arc::new(EmailNotifier {
+		transport,
+		from: config.mail_from.clone(),
+		team_inbox: config.mail_team.clone(),
+		site_url: config.site_url.clone(),
+	});
 
 	// Driven adapters ▶ use cases ▶ shared state.
 	let vacancy_repo = Arc::new(PostgresVacancyRepository::new(pool.clone()));

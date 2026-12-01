@@ -16,21 +16,10 @@ use crate::domain::port::notifier::Notifier;
 /// Renders the adaptive templates and dispatches each message over the
 /// injected transport (real SMTP in prod, the no-op transport otherwise).
 pub struct EmailNotifier {
-	transport: Arc<dyn EmailTransport>,
-	from: String,
-	team_inbox: String,
-	site_url: String,
-}
-
-impl EmailNotifier {
-	pub fn new(transport: Arc<dyn EmailTransport>, from: String, team_inbox: String, site_url: String) -> Self {
-		Self {
-			transport,
-			from,
-			team_inbox,
-			site_url,
-		}
-	}
+	pub transport: Arc<dyn EmailTransport>,
+	pub from: String,
+	pub team_inbox: String,
+	pub site_url: String,
 }
 
 impl Gateway for EmailNotifier {}

@@ -65,7 +65,11 @@ pub fn candidate_application_received(application: &JobApplication, vacancy: Opt
 				format!("Your application for {} is in", v.title),
 				"Application received".to_string(),
 				block,
-				button("View the role", &format!("{site_url}/hiring/{}", v.slug.as_str())),
+				Button {
+					label: "View the role",
+					href: &format!("{site_url}/hiring/{}", v.slug.as_str()),
+				}
+				.to_string(),
 			)
 		}
 		None => (
@@ -76,7 +80,11 @@ pub fn candidate_application_received(application: &JobApplication, vacancy: Opt
 				("Submitted", submitted.clone()),
 				("Reference", reference.clone()),
 			]),
-			button("Browse open roles", &format!("{site_url}/hiring")),
+			Button {
+				label: "Browse open roles",
+				href: &format!("{site_url}/hiring"),
+			}
+			.to_string(),
 		),
 	};
 
@@ -99,13 +107,17 @@ pub fn candidate_application_received(application: &JobApplication, vacancy: Opt
 	body.push_str(&cta);
 	body.push_str(&signoff("— The EV Investment talent team"));
 
-	let html = shell(
-		&format!("We received your application, {first_name}."),
-		&body,
-		"You're receiving this because you applied via evinvest.ltd/careers.",
+	let html = Shell {
+		preheader: &format!("We received your application, {first_name}."),
+		body: &body,
+		footer_context: "You're receiving this because you applied via evinvest.ltd/careers.",
 		site_url,
+	}
+	.to_string();
+	let role = vacancy.map(|v| format!("Role: {}\nLocation: {}\n", v.title, v.location)).unwrap_or_default();
+	let text = format!(
+		"Thanks, {first_name} — we've got it.\n\nYour application has reached the EV Investment team.\n\n{role}Submitted: {submitted}\nReference: {reference}\n\nWhat happens next:\n- We review your application within five business days.\n- If there's a fit, we'll invite you to an intro conversation.\n- Either way, you'll hear back from a person.\n\n— EV Investment"
 	);
-	let text = application_received_text(vacancy, &reference, &submitted, &first_name);
 	RenderedEmail { subject, html, text }
 }
 pub fn internal_new_application(application: &JobApplication, vacancy: Option<&Vacancy>, site_url: &str) -> RenderedEmail {
@@ -142,7 +154,13 @@ pub fn internal_new_application(application: &JobApplication, vacancy: Option<&V
 		Some(v) => format!("Internal notification · application for {}.", v.title),
 		None => "Internal notification · general talent-pool application.".to_string(),
 	};
-	let html = shell("New application received.", &body, &footer, site_url);
+	let html = Shell {
+		preheader: "New application received.",
+		body: &body,
+		footer_context: &footer,
+		site_url,
+	}
+	.to_string();
 	let text = format!(
 		"New application\n\nName: {}\nEmail: {}\nRole: {}\nSubmitted: {submitted}\nReference: {reference}\n\nNote:\n{}\n",
 		application.applicant_name,
@@ -178,15 +196,22 @@ pub fn candidate_contact_received(message: &ContactMessage, site_url: &str) -> R
 		"While you wait",
 		&["Explore our coastal developments in Quy Nhơn.", "Read our latest research on the market."],
 	));
-	body.push_str(&button("Explore developments", site_url));
+	body.push_str(
+		&Button {
+			label: "Explore developments",
+			href: site_url,
+		}
+		.to_string(),
+	);
 	body.push_str(&signoff("— EV Investment"));
 
-	let html = shell(
-		&format!("We received your message, {first_name}."),
-		&body,
-		"You're receiving this because you contacted us via evinvest.ltd.",
+	let html = Shell {
+		preheader: &format!("We received your message, {first_name}."),
+		body: &body,
+		footer_context: "You're receiving this because you contacted us via evinvest.ltd.",
 		site_url,
-	);
+	}
+	.to_string();
 	let text = format!(
 		"Thanks for reaching out, {first_name}.\n\nWe received your message and will reply within two business days.\n\nReference: {reference}\nSubmitted: {submitted}\n\nYour message:\n{}\n\n— EV Investment",
 		message.message
@@ -213,7 +238,13 @@ pub fn internal_new_contact(message: &ContactMessage, site_url: &str) -> Rendere
 	body.push_str(&steps_heading("Message"));
 	body.push_str(&quote_block(&message.message));
 
-	let html = shell("New contact message.", &body, "Internal notification · contact form.", site_url);
+	let html = Shell {
+		preheader: "New contact message.",
+		body: &body,
+		footer_context: "Internal notification · contact form.",
+		site_url,
+	}
+	.to_string();
 	let text = format!(
 		"New message\n\nName: {}\nEmail: {}\nSubmitted: {submitted}\nReference: {reference}\n\n{}\n",
 		message.name,
@@ -244,12 +275,13 @@ pub fn candidate_newsletter_subscribed(subscription: &NewsletterSubscription, si
 
 	body.push_str(&signoff("— EV Investment"));
 
-	let html = shell(
-		"Welcome to the EV Investment newsletter.",
-		&body,
-		"You're receiving this because you subscribed via evinvest.ltd.",
+	let html = Shell {
+		preheader: "Welcome to the EV Investment newsletter.",
+		body: &body,
+		footer_context: "You're receiving this because you subscribed via evinvest.ltd.",
 		site_url,
-	);
+	}
+	.to_string();
 	let text = format!(
 		"Welcome to the EV Investment newsletter.\n\nWe'll send you curated research, market updates on Quy Nhơn, and early access to new opportunities.\n\nEmail: {}\nSubscribed: {submitted}\nReference: {reference}\n\n— EV Investment",
 		subscription.email.as_str()
@@ -373,12 +405,20 @@ fn steps(label: &str, items: &[&str]) -> String {
 	)
 }
 
-fn button(label: &str, href: &str) -> String {
-	format!(
-		r#"<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0;"><tr><td style="background:{TEAL};border-radius:10px;"><a href="{}" style="display:inline-block;padding:13px 24px;font-family:{SANS};font-size:14.5px;line-height:18px;font-weight:600;color:{BLACK};text-decoration:none;">{}</a></td></tr></table>"#,
-		esc(href),
-		esc(label)
-	)
+struct Button<'a> {
+	label: &'a str,
+	href: &'a str,
+}
+
+impl std::fmt::Display for Button<'_> {
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		write!(
+			f,
+			r#"<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0;"><tr><td style="background:{TEAL};border-radius:10px;"><a href="{}" style="display:inline-block;padding:13px 24px;font-family:{SANS};font-size:14.5px;line-height:18px;font-weight:600;color:{BLACK};text-decoration:none;">{}</a></td></tr></table>"#,
+			esc(self.href),
+			esc(self.label)
+		)
+	}
 }
 
 /// Wrap rendered sections in the brand shell: logo header, body, legal footer.
@@ -387,12 +427,27 @@ fn button(label: &str, href: &str) -> String {
 /// PNG rather than the source SVG — mail clients largely refuse SVG in `<img>` —
 /// and carries alt text so a client that blocks remote images still shows the
 /// brand rather than a gap.
-fn shell(preheader: &str, body: &str, footer_context: &str, site_url: &str) -> String {
-	let preheader = esc(preheader);
-	let footer_context = esc(footer_context);
-	let site = esc(site_url.trim_end_matches('/'));
-	format!(
-		r##"<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"></head>
+struct Shell<'a> {
+	preheader: &'a str,
+	body: &'a str,
+	footer_context: &'a str,
+	site_url: &'a str,
+}
+
+impl std::fmt::Display for Shell<'_> {
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		let Self {
+			preheader,
+			body,
+			footer_context,
+			site_url,
+		} = self;
+		let preheader = esc(preheader);
+		let footer_context = esc(footer_context);
+		let site = esc(site_url.trim_end_matches('/'));
+		write!(
+			f,
+			r##"<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"></head>
 <body style="margin:0;padding:0;background:{BLACK};">
 <span style="display:none;max-height:0;overflow:hidden;opacity:0;">{preheader}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BLACK};padding:32px 12px;">
@@ -411,7 +466,8 @@ fn shell(preheader: &str, body: &str, footer_context: &str, site_url: &str) -> S
 </td></tr>
 </table>
 </td></tr></table></body></html>"##
-	)
+		)
+	}
 }
 
 // ── candidate: application received ────────────────────────────────────────
@@ -420,13 +476,6 @@ fn steps_heading(label: &str) -> String {
 	format!(
 		r#"<p style="margin:0 0 12px;font-family:{SANS};font-size:13px;line-height:16px;font-weight:600;color:{MIST};">{}</p>"#,
 		esc(label)
-	)
-}
-
-fn application_received_text(vacancy: Option<&Vacancy>, reference: &str, submitted: &str, first_name: &str) -> String {
-	let role = vacancy.map(|v| format!("Role: {}\nLocation: {}\n", v.title, v.location)).unwrap_or_default();
-	format!(
-		"Thanks, {first_name} — we've got it.\n\nYour application has reached the EV Investment team.\n\n{role}Submitted: {submitted}\nReference: {reference}\n\nWhat happens next:\n- We review your application within five business days.\n- If there's a fit, we'll invite you to an intro conversation.\n- Either way, you'll hear back from a person.\n\n— EV Investment"
 	)
 }
 
