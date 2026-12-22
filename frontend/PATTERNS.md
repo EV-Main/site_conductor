@@ -266,3 +266,32 @@ to have nothing one-shot still running — Playwright's `animations: "disabled"`
 only freezes CSS animations, and `motion` drives these through the WAAPI. Adding
 a reveal to a section needs no test change; adding a *looping* decoration does
 (it is excluded by its infinite iteration count).
+
+---
+
+## 10. Redesigned site — shell, scope, type
+
+- **Shell.** `SiteShell` (`application/layout`) renders the skip link, `SiteHeader`,
+  `<main id="main">` and `SiteFooter`. The `app/[locale]/(site)` route group applies
+  it without changing URLs. The 404, 403 and 401 files wrap themselves in it. The
+  coming-soon page stays outside.
+- **One `<main>`.** It is the shell's. A view renders no `<main>`, site header or
+  site footer of its own. The header takes layout space, so a page adds no offset
+  for it. A route puts its own control into the header with `HeaderAction`.
+- **Scope.** The `data-redesign` attribute gives the subtree the gutter, section
+  padding, grid, zero radius, no shadows and serif headings
+  (`application/styles/redesign.css`, see its header comment). A portal renders
+  outside the scope, so it needs the attribute and the font class again, as the
+  mobile menu does.
+- **Heading face.** Source Serif 4, loaded by
+  `application/styles/fonts/source-serif.ts`. The Cyrillic faces are separate files
+  with a `unicode-range`, so only a page with Cyrillic text downloads them.
+- **Type.** Use the `type-*` utilities (`type-h1`, `type-body`, `type-nav`, …), not
+  `text-*` sizes. The serif ones need the font class above them.
+- **Navigation lists.** `shared/config/navigation.ts` holds the header and footer
+  links, with locale-free paths.
+- **Status pages.** `shared/ui/status-page.tsx` is the body of the 404, 403, 401 and
+  500 screens. `views/status` fills it for the first three; `error.tsx` takes its
+  copy from `StatusCopyProvider`.
+
+Playfair is still the display face outside the scope.

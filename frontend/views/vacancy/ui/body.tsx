@@ -89,7 +89,7 @@ export function VacancyBody({
             )}
           </div>
 
-          <aside className="h-fit lg:sticky lg:top-28">
+          <aside className="h-fit lg:sticky lg:top-8">
             <div className="rounded-2xl border border-white/[0.07] bg-card/40 p-6">
               <p className="mb-4 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-ink/45">
                 {t("vacancy.glance", "At a glance")}

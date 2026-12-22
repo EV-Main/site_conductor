@@ -46,7 +46,7 @@ export function VacancyHero({
   const t = translate(locale);
   const team = teamLabels(t)[vacancy.category] ?? vacancy.category_label;
   return (
-    <section className="bg-background pt-32 pb-10">
+    <section className="bg-background pt-12 pb-10">
       <Container>
         <Link
           href={localePath(locale, "/hiring")}

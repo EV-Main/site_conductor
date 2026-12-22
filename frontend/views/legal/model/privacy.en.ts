@@ -6,10 +6,13 @@
 // asserts a transfer mechanism, certification or retention period.
 import type { Translate } from "@evinvest/i18n";
 
-import type { LegalDocument } from "./document";
+import type { LegalDocument, LegalStatus } from "./document";
+
+// The page banner, robots meta and sitemap entry all follow this.
+export const privacyStatus: LegalStatus = "draft";
 
 export const privacyDocument = (t: Translate): LegalDocument => ({
-  status: "draft",
+  status: privacyStatus,
   title: t("legal.privacy.title", "Privacy Policy"),
   lede: t(
     "legal.privacy.lede",

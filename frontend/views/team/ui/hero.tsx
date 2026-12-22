@@ -7,7 +7,7 @@ import { Accented } from "@/shared/ui/accented";
 export function TeamHero({ locale }: { locale: Locale }) {
   const t = translate(locale);
   return (
-    <section className="pb-14 pt-36 sm:pt-40">
+    <section className="pb-14 pt-16 sm:pt-20">
       <Container className="space-y-5">
         <span className="block font-mono-tech text-xs uppercase tracking-[0.3em] text-primary-ink">
           {t("team.eyebrow", "Our people")}

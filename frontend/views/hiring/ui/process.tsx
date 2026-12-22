@@ -51,7 +51,7 @@ const steps = (t: Translate) => [
 export function HiringProcess({ locale }: { locale: Locale }) {
   const t = translate(locale);
   return (
-    <section id="apply" className="scroll-mt-24 bg-background pb-24 pt-4">
+    <section id="apply" className="bg-background pb-24 pt-4">
       <Container>
         <div className="rounded-3xl border border-white/[0.06] bg-card/20 p-8 sm:p-12">
           <div className="grid gap-12 lg:grid-cols-2">

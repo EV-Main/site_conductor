@@ -5,10 +5,13 @@
 // or a regulatory protection.
 import type { Translate } from "@evinvest/i18n";
 
-import type { LegalDocument } from "./document";
+import type { LegalDocument, LegalStatus } from "./document";
+
+// The page banner, robots meta and sitemap entry all follow this.
+export const riskStatus: LegalStatus = "draft";
 
 export const riskDocument = (t: Translate): LegalDocument => ({
-  status: "draft",
+  status: riskStatus,
   title: t("legal.risk.title", "Risk Disclosure"),
   lede: t(
     "legal.risk.lede",

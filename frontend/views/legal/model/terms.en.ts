@@ -7,10 +7,13 @@
 // in units); nothing here asserts a licence, insurance or regulatory status.
 import type { Translate } from "@evinvest/i18n";
 
-import type { LegalDocument } from "./document";
+import type { LegalDocument, LegalStatus } from "./document";
+
+// The page banner, robots meta and sitemap entry all follow this.
+export const termsStatus: LegalStatus = "draft";
 
 export const termsDocument = (t: Translate): LegalDocument => ({
-  status: "draft",
+  status: termsStatus,
   title: t("legal.terms.title", "Terms of Service"),
   lede: t(
     "legal.terms.lede",
