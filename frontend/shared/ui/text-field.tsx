@@ -3,8 +3,7 @@
 import { type ChangeEvent, useId } from "react";
 import { INPUT_CLASS } from "./control";
 
-const LABEL_CLASS =
-  "mb-1.5 block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-ink/50";
+const LABEL_CLASS = "mb-1.5 block type-label text-ink-mid";
 
 interface TextFieldProps {
   label: string;
@@ -20,7 +19,7 @@ interface TextFieldProps {
 }
 
 /**
- * Mono-labelled form control — the "letterhead field" look shared by the
+ * Labelled form control shared by the
  * application and contact forms. A validation error renders inline and is
  * announced for the control via aria-invalid + aria-describedby.
  */
@@ -59,7 +58,7 @@ export function TextField({
         <p
           id={errorId}
           role="alert"
-          className="mt-1.5 text-xs text-accent-error"
+          className="mt-1.5 type-caption text-accent-error"
         >
           {error}
         </p>
