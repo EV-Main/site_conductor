@@ -8,6 +8,15 @@ import { splitLocalePath } from "@evinvest/i18n";
 
 export type NavItem = { path: string; href: string; label: string };
 
+const DEFAULT_LOCALE_PREFIX = "/en";
+
+function withoutDefaultLocale(path: string): string {
+  if (path === DEFAULT_LOCALE_PREFIX) return "/";
+  return path.startsWith(`${DEFAULT_LOCALE_PREFIX}/`)
+    ? path.slice(DEFAULT_LOCALE_PREFIX.length)
+    : path;
+}
+
 export function NavLinks({
   items,
   className,
@@ -19,9 +28,10 @@ export function NavLinks({
   linkClassName: string;
   onNavigate?: () => void;
 }) {
-  // Stripped, because a rewritten English URL reads `/en/…` on the server and
-  // unprefixed in the browser.
-  const current = splitLocalePath(usePathname()).path;
+  // An unprefixed English URL is rewritten onto `/en/…`, and usePathname
+  // reports the rewritten path. splitLocalePath strips only the non-default
+  // locales, so the default prefix is stripped here.
+  const current = withoutDefaultLocale(splitLocalePath(usePathname()).path);
   return (
     <ul className={className}>
       {items.map(item => (
