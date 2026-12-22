@@ -15,7 +15,7 @@ import { localeMetadata } from "@/shared/seo/locale-metadata";
 export const revalidate = 3600;
 
 // generateMetadata only so the canonical carries the locale prefix — see
-// app/[locale]/team/page.tsx.
+// app/[locale]/(site)/team/page.tsx.
 export const generateMetadata = localeMetadata("hiring", "/hiring");
 
 export default async function Page({

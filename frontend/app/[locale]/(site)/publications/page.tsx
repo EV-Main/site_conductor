@@ -3,7 +3,7 @@ import { PublicationsView } from "@/views/publications";
 import { metadataFor } from "@/shared/seo/locale-metadata";
 
 // generateMetadata only so the canonical carries the locale prefix — see
-// app/[locale]/team/page.tsx.
+// app/[locale]/(site)/team/page.tsx.
 export async function generateMetadata({
   params,
 }: {
