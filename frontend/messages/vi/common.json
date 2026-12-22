@@ -71,6 +71,86 @@
     "en": "Which of these describe you?",
     "t": "Điều nào dưới đây đúng với bạn?"
   },
+  "chrome.footer.company": {
+    "en": "Company",
+    "t": "Công ty"
+  },
+  "chrome.footer.copyright": {
+    "en": "© {year} {name}. All rights reserved.",
+    "t": "© {year} {name}. Bảo lưu mọi quyền."
+  },
+  "chrome.footer.fund": {
+    "en": "Fund",
+    "t": "Quỹ"
+  },
+  "chrome.footer.investors": {
+    "en": "Investors",
+    "t": "Nhà đầu tư"
+  },
+  "chrome.footer.legal": {
+    "en": "Legal",
+    "t": "Pháp lý"
+  },
+  "chrome.footer.riskDisclaimer": {
+    "en": "The value of allocation units can fall as well as rise. You may get back less than you invested, and you may lose the whole amount. Nothing on the Platform is a guarantee of return or of the preservation of capital.",
+    "t": "Giá trị đơn vị quỹ có thể giảm cũng như tăng. Bạn có thể nhận lại ít hơn số đã đầu tư và có thể mất toàn bộ số tiền. Không nội dung nào trên Nền tảng là sự bảo đảm về lợi nhuận hay bảo toàn vốn."
+  },
+  "chrome.footer.riskHeadline": {
+    "en": "Investing involves risk, including loss of capital.",
+    "t": "Đầu tư luôn có rủi ro, bao gồm cả khả năng mất vốn."
+  },
+  "chrome.footer.riskLink": {
+    "en": "Read the risk disclosure",
+    "t": "Đọc công bố rủi ro"
+  },
+  "chrome.header.close": {
+    "en": "Close",
+    "t": "Đóng"
+  },
+  "chrome.header.mainNav": {
+    "en": "Main",
+    "t": "Điều hướng chính"
+  },
+  "chrome.header.menu": {
+    "en": "Menu",
+    "t": "Menu"
+  },
+  "chrome.header.menuTitle": {
+    "en": "Site menu",
+    "t": "Menu trang web"
+  },
+  "chrome.nav.contact": {
+    "en": "Contact",
+    "t": "Liên hệ"
+  },
+  "chrome.nav.hiring": {
+    "en": "Hiring",
+    "t": "Tuyển dụng"
+  },
+  "chrome.nav.privacy": {
+    "en": "Privacy",
+    "t": "Quyền riêng tư"
+  },
+  "chrome.nav.risk": {
+    "en": "Risk disclosure",
+    "t": "Công bố rủi ro"
+  },
+  "chrome.nav.team": {
+    "en": "Team",
+    "t": "Đội ngũ"
+  },
+  "chrome.nav.terms": {
+    "en": "Terms",
+    "t": "Điều khoản"
+  },
+  "chrome.nav.whitepaper": {
+    "en": "Whitepaper",
+    "t": "Whitepaper"
+  },
+  "chrome.skipToContent": {
+    "en": "Skip to content",
+    "t": "Chuyển đến nội dung"
+  },
   "comingSoon.evNote": {
     "en": "expected value",
     "t": "giá trị kỳ vọng"

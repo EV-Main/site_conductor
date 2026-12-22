@@ -1,5 +1,6 @@
 import { locale as rootLocale } from "next/root-params";
 import { DEFAULT_LOCALE, isLocale } from "@evinvest/i18n";
+import { SiteShell } from "@/application/layout";
 import { LocalisedStatus } from "@/views/status";
 
 // Next's `unauthorized.tsx` file convention (experimental `authInterrupts`, the
@@ -13,5 +14,10 @@ import { LocalisedStatus } from "@/views/status";
 // Locale via `next/root-params`, as with the 404 and 403.
 export default async function UnauthorizedPage() {
   const l = await rootLocale();
-  return <LocalisedStatus kind="unauthorized" locale={isLocale(l) ? l : DEFAULT_LOCALE} />;
+  const locale = isLocale(l) ? l : DEFAULT_LOCALE;
+  return (
+    <SiteShell locale={locale}>
+      <LocalisedStatus kind="unauthorized" locale={locale} />
+    </SiteShell>
+  );
 }

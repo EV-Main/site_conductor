@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { locale as rootLocale } from "next/root-params";
 import { DEFAULT_LOCALE, isLocale } from "@evinvest/i18n";
+import { SiteShell } from "@/application/layout";
 import { LocalisedStatus } from "@/views/status";
 
 // Explicit noindex overrides the root metadata's `index, follow`, which would
@@ -17,5 +18,10 @@ export const metadata: Metadata = { robots: { index: false } };
 // nobody wants to be on.
 export default async function NotFoundPage() {
   const l = await rootLocale();
-  return <LocalisedStatus kind="notFound" locale={isLocale(l) ? l : DEFAULT_LOCALE} />;
+  const locale = isLocale(l) ? l : DEFAULT_LOCALE;
+  return (
+    <SiteShell locale={locale}>
+      <LocalisedStatus kind="notFound" locale={locale} />
+    </SiteShell>
+  );
 }

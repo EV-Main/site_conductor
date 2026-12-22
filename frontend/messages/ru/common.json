@@ -71,6 +71,86 @@
     "en": "Which of these describe you?",
     "t": "Что из этого про вас?"
   },
+  "chrome.footer.company": {
+    "en": "Company",
+    "t": "Компания"
+  },
+  "chrome.footer.copyright": {
+    "en": "© {year} {name}. All rights reserved.",
+    "t": "© {year} {name}. Все права защищены."
+  },
+  "chrome.footer.fund": {
+    "en": "Fund",
+    "t": "Фонд"
+  },
+  "chrome.footer.investors": {
+    "en": "Investors",
+    "t": "Инвесторам"
+  },
+  "chrome.footer.legal": {
+    "en": "Legal",
+    "t": "Правовая информация"
+  },
+  "chrome.footer.riskDisclaimer": {
+    "en": "The value of allocation units can fall as well as rise. You may get back less than you invested, and you may lose the whole amount. Nothing on the Platform is a guarantee of return or of the preservation of capital.",
+    "t": "Стоимость паёв может как расти, так и падать. Вы можете получить меньше, чем вложили, и можете потерять всю сумму. Ничто на Платформе не является гарантией доходности или сохранности капитала."
+  },
+  "chrome.footer.riskHeadline": {
+    "en": "Investing involves risk, including loss of capital.",
+    "t": "Инвестиции сопряжены с риском, включая потерю капитала."
+  },
+  "chrome.footer.riskLink": {
+    "en": "Read the risk disclosure",
+    "t": "Читать о рисках"
+  },
+  "chrome.header.close": {
+    "en": "Close",
+    "t": "Закрыть"
+  },
+  "chrome.header.mainNav": {
+    "en": "Main",
+    "t": "Основная навигация"
+  },
+  "chrome.header.menu": {
+    "en": "Menu",
+    "t": "Меню"
+  },
+  "chrome.header.menuTitle": {
+    "en": "Site menu",
+    "t": "Меню сайта"
+  },
+  "chrome.nav.contact": {
+    "en": "Contact",
+    "t": "Контакты"
+  },
+  "chrome.nav.hiring": {
+    "en": "Hiring",
+    "t": "Вакансии"
+  },
+  "chrome.nav.privacy": {
+    "en": "Privacy",
+    "t": "Конфиденциальность"
+  },
+  "chrome.nav.risk": {
+    "en": "Risk disclosure",
+    "t": "Раскрытие рисков"
+  },
+  "chrome.nav.team": {
+    "en": "Team",
+    "t": "Команда"
+  },
+  "chrome.nav.terms": {
+    "en": "Terms",
+    "t": "Условия"
+  },
+  "chrome.nav.whitepaper": {
+    "en": "Whitepaper",
+    "t": "Белая книга"
+  },
+  "chrome.skipToContent": {
+    "en": "Skip to content",
+    "t": "Перейти к содержимому"
+  },
   "comingSoon.evNote": {
     "en": "expected value",
     "t": "ожидаемая ценность"

@@ -71,6 +71,86 @@
     "en": "Which of these describe you?",
     "t": "Lesquels vous correspondent ?"
   },
+  "chrome.footer.company": {
+    "en": "Company",
+    "t": "Entreprise"
+  },
+  "chrome.footer.copyright": {
+    "en": "© {year} {name}. All rights reserved.",
+    "t": "© {year} {name}. Tous droits réservés."
+  },
+  "chrome.footer.fund": {
+    "en": "Fund",
+    "t": "Fonds"
+  },
+  "chrome.footer.investors": {
+    "en": "Investors",
+    "t": "Investisseurs"
+  },
+  "chrome.footer.legal": {
+    "en": "Legal",
+    "t": "Mentions légales"
+  },
+  "chrome.footer.riskDisclaimer": {
+    "en": "The value of allocation units can fall as well as rise. You may get back less than you invested, and you may lose the whole amount. Nothing on the Platform is a guarantee of return or of the preservation of capital.",
+    "t": "La valeur des parts peut baisser comme monter. Vous pouvez récupérer moins que le montant investi, et vous pouvez perdre la totalité de ce montant. Rien sur la Plateforme ne garantit un rendement ni la préservation du capital."
+  },
+  "chrome.footer.riskHeadline": {
+    "en": "Investing involves risk, including loss of capital.",
+    "t": "Investir comporte des risques, y compris la perte du capital."
+  },
+  "chrome.footer.riskLink": {
+    "en": "Read the risk disclosure",
+    "t": "Lire l’information sur les risques"
+  },
+  "chrome.header.close": {
+    "en": "Close",
+    "t": "Fermer"
+  },
+  "chrome.header.mainNav": {
+    "en": "Main",
+    "t": "Navigation principale"
+  },
+  "chrome.header.menu": {
+    "en": "Menu",
+    "t": "Menu"
+  },
+  "chrome.header.menuTitle": {
+    "en": "Site menu",
+    "t": "Menu du site"
+  },
+  "chrome.nav.contact": {
+    "en": "Contact",
+    "t": "Contact"
+  },
+  "chrome.nav.hiring": {
+    "en": "Hiring",
+    "t": "Recrutement"
+  },
+  "chrome.nav.privacy": {
+    "en": "Privacy",
+    "t": "Confidentialité"
+  },
+  "chrome.nav.risk": {
+    "en": "Risk disclosure",
+    "t": "Information sur les risques"
+  },
+  "chrome.nav.team": {
+    "en": "Team",
+    "t": "Équipe"
+  },
+  "chrome.nav.terms": {
+    "en": "Terms",
+    "t": "Conditions d’utilisation"
+  },
+  "chrome.nav.whitepaper": {
+    "en": "Whitepaper",
+    "t": "Livre blanc"
+  },
+  "chrome.skipToContent": {
+    "en": "Skip to content",
+    "t": "Aller au contenu"
+  },
   "comingSoon.evNote": {
     "en": "expected value",
     "t": "valeur attendue"
