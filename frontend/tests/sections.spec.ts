@@ -1,10 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Visual-regression baseline of the one page this origin renders: the
-// coming-soon stub at `/` (views/coming-soon). The landing moved to its own
-// host, so there are no sections, no site chrome and no A/B experiments here
-// any more — one baseline per viewport (playwright.config.ts projects, matched
-// by tag) of the whole surface.
+// Visual-regression baselines: the coming-soon stub at `/` (views/coming-soon)
+// and the pages that wear the redesign shell. One baseline per page and viewport
+// (playwright.config.ts projects, matched by tag). Behaviour of the shell, which
+// needs no screenshot, is in shell.spec.ts.
 //
 // The terrain canvas animates on every frame; under reduced motion it paints
 // one still frame per layout and never animates (lib/terrain/scene.ts), which
@@ -46,6 +45,82 @@ async function waitForMotionToSettle(page: Page) {
   );
 }
 
+async function gotoShellPage(page: Page, path: string) {
+  const response = await page.goto(path);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForLoadState("networkidle");
+  return response;
+}
+
+// Dev-only chrome fixed over the page: Next's dev indicator and the A/B dev
+// panel (@evinvest/experiments, the only node at max z-index). Neither ships to
+// production. Hidden rather than masked: a mask still records where they were.
+async function hideDevChrome(page: Page) {
+  await page.addStyleTag({
+    content:
+      "nextjs-portal, div[style*='2147483647'] { visibility: hidden !important; }",
+  });
+}
+
+// The footer prints the build year; masked so the baseline survives January.
+const copyright = (page: Page) =>
+  page.getByRole("contentinfo").getByText("All rights reserved.");
+
+test(
+  "- mismatch on: contact",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await gotoShellPage(page, "/contact");
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Let's talk."
+    );
+    for (const name of ["Your name", "Email", "Message"]) {
+      await expect(page.getByRole("textbox", { name })).toHaveValue("");
+    }
+    await waitForMotionToSettle(page);
+    await hideDevChrome(page);
+    await expect(page).toHaveScreenshot("contact.png", {
+      fullPage: true,
+      mask: [copyright(page)],
+    });
+  }
+);
+
+// The first screen only: the document is many screens of prose, and a full-page
+// baseline would change with every wording edit.
+test(
+  "- mismatch on: terms",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await gotoShellPage(page, "/terms");
+
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await waitForMotionToSettle(page);
+    await hideDevChrome(page);
+    await expect(page).toHaveScreenshot("terms.png");
+  }
+);
+
+test(
+  "- mismatch on: not-found",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    const response = await gotoShellPage(page, "/no-such-page");
+
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "open water"
+    );
+    await waitForMotionToSettle(page);
+    await hideDevChrome(page);
+    await expect(page).toHaveScreenshot("not-found.png", {
+      fullPage: true,
+      mask: [copyright(page)],
+    });
+  }
+);
+
 test(
   "- mismatch on: coming-soon",
   { tag: ["@desktop", "@mobile"] },
@@ -65,14 +140,7 @@ test(
     await expect(page.locator(DRAWN_LABEL)).toBeVisible({ timeout: 15_000 });
     await waitForMotionToSettle(page);
 
-    // Dev-only chrome fixed over the surface: Next's dev indicator and the A/B
-    // dev panel (@evinvest/experiments, the only node at max z-index). Neither
-    // ships to production. Hidden rather than masked: a mask still records
-    // where they were.
-    await page.addStyleTag({
-      content:
-        "nextjs-portal, div[style*='2147483647'] { visibility: hidden !important; }",
-    });
+    await hideDevChrome(page);
     await expect(surface).toHaveScreenshot("coming-soon.png");
   }
 );
