@@ -3,11 +3,12 @@ import {
   AlertDescription,
   AlertTitle,
   Container,
+  Section,
 } from "@evinvest/uikit";
-import Link from "next/link";
 import { localePath, type Locale, type Translate } from "@evinvest/i18n";
 
 import { translate } from "@/shared/config/i18n";
+import { ArrowLink } from "@/shared/ui/arrow-link";
 
 import type { LegalDocument } from "../model/document";
 
@@ -25,9 +26,10 @@ export function LegalPage({
   const t = translate(locale);
   const { status, title, lede, sections } = document(t);
   return (
-    <main className="min-h-screen bg-background pt-32 pb-24 text-ink">
+    <Section className="px-0">
       <Container>
-        <article className="mx-auto max-w-3xl">
+        {/* max-w-xl holds body text at about 70 characters a line. */}
+        <article className="mx-auto max-w-xl">
           {/* Non-final documents carry a visible, machine-greppable
               (status === "draft") banner so a reader never mistakes the
               placeholder text for binding terms; it drops out on its own once
@@ -46,16 +48,12 @@ export function LegalPage({
             </Alert>
           )}
           <header className="space-y-5">
-            <span className="block font-mono-tech text-xs uppercase tracking-[0.3em] text-primary-ink">
+            <span className="block type-label text-ink-soft">
               {t("legal.eyebrow", "Legal")}
             </span>
-            <h1 className="font-serif-display text-4xl font-light leading-[1.12] text-white sm:text-5xl">
-              {title}
-            </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-ink-mid sm:text-lg">
-              {lede}
-            </p>
-            <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-ink-soft">
+            <h1 className="type-h1 text-ink">{title}</h1>
+            <p className="type-lead text-ink-mid">{lede}</p>
+            <p className="type-caption text-ink-soft">
               {t("legal.effectiveDate", "Effective date")}: [EFFECTIVE DATE]
             </p>
           </header>
@@ -67,7 +65,7 @@ export function LegalPage({
           {locale !== "en" && (
             <p
               role="note"
-              className="mt-10 border-t border-border pt-5 text-xs text-ink-soft"
+              className="mt-10 border-t border-border pt-5 type-caption text-ink-soft"
             >
               {t(
                 "legal.documentInEnglish",
@@ -78,13 +76,13 @@ export function LegalPage({
 
           {sections.map((section, index) => (
             <section key={section.title}>
-              <h2 className="mt-12 mb-4 font-serif-display text-2xl leading-snug text-white sm:text-3xl">
-                <span className="mr-3 font-mono-tech text-sm text-primary-ink">
+              <h2 className="mt-12 mb-4 type-h3 text-ink">
+                <span className="mr-3 type-label tabular-nums text-ink-soft">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {section.title}
               </h2>
-              <div className="space-y-4 text-sm font-light leading-relaxed text-ink-mid sm:text-base">
+              <div className="space-y-4 type-body text-ink-mid">
                 {section.paragraphs.map(paragraph => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -99,17 +97,16 @@ export function LegalPage({
             </section>
           ))}
 
-          <footer className="mt-16 border-t border-border pt-6 text-sm text-ink-soft">
-            {t("legal.questions", "Questions about this document?")}{" "}
-            <Link
-              href={localePath(locale, "/contact")}
-              className="text-primary-ink underline outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-ring"
-            >
+          <footer className="mt-16 flex flex-col gap-4 border-t border-border pt-6">
+            <p className="type-body text-ink-soft">
+              {t("legal.questions", "Questions about this document?")}
+            </p>
+            <ArrowLink href={localePath(locale, "/contact")}>
               {t("legal.contactUs", "Contact us")}
-            </Link>
+            </ArrowLink>
           </footer>
         </article>
       </Container>
-    </main>
+    </Section>
   );
 }
