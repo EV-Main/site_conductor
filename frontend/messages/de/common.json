@@ -71,6 +71,38 @@
     "en": "Which of these describe you?",
     "t": "Was davon trifft auf Sie zu?"
   },
+  "chrome.footer.company": {
+    "en": "Company",
+    "t": "Unternehmen"
+  },
+  "chrome.footer.copyright": {
+    "en": "© {year} {name}. All rights reserved.",
+    "t": "© {year} {name}. Alle Rechte vorbehalten."
+  },
+  "chrome.footer.fund": {
+    "en": "Fund",
+    "t": "Fonds"
+  },
+  "chrome.footer.investors": {
+    "en": "Investors",
+    "t": "Anleger"
+  },
+  "chrome.footer.legal": {
+    "en": "Legal",
+    "t": "Rechtliches"
+  },
+  "chrome.footer.riskDisclaimer": {
+    "en": "The value of allocation units can fall as well as rise. You may get back less than you invested, and you may lose the whole amount. Nothing on the Platform is a guarantee of return or of the preservation of capital.",
+    "t": "Der Wert der Anteile kann sowohl fallen als auch steigen. Möglicherweise erhalten Sie weniger zurück, als Sie investiert haben, und Sie können den gesamten Betrag verlieren. Nichts auf der Plattform ist eine Garantie für eine Rendite oder für den Kapitalerhalt."
+  },
+  "chrome.footer.riskHeadline": {
+    "en": "Investing involves risk, including loss of capital.",
+    "t": "Investieren ist mit Risiken verbunden, einschließlich des Kapitalverlusts."
+  },
+  "chrome.footer.riskLink": {
+    "en": "Read the risk disclosure",
+    "t": "Risikohinweise lesen"
+  },
   "chrome.header.close": {
     "en": "Close",
     "t": "Schließen"
@@ -110,6 +142,10 @@
   "chrome.nav.terms": {
     "en": "Terms",
     "t": "Nutzungsbedingungen"
+  },
+  "chrome.nav.whitepaper": {
+    "en": "Whitepaper",
+    "t": "Whitepaper"
   },
   "comingSoon.evNote": {
     "en": "expected value",
