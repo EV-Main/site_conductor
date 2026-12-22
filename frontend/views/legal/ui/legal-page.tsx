@@ -54,7 +54,7 @@ export function LegalPage({
             <h1 className="type-h1 text-ink">{title}</h1>
             <p className="type-lead text-ink-mid">{lede}</p>
             <p className="type-caption text-ink-soft">
-              {t("legal.effectiveDate", "Effective date")}: [EFFECTIVE DATE]
+              {t("legal.effectiveDate", "Effective date")}: 1 January 2027
             </p>
           </header>
 

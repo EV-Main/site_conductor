@@ -1,6 +1,7 @@
 // DRAFT — pending legal review (site_conductor #204). Not legal advice; a
-// template for counsel to edit. Bracketed tokens ([LEGAL NAME], [JURISDICTION],
-// …) are placeholders the owner fills before this page ships. Every factual
+// template for counsel to edit. The entity name, registration number, address,
+// jurisdiction and governing law are SAMPLE values, not real records: the owner
+// replaces them before the site has users. Every other factual
 // claim below is one the platform's code enforces today (Google sign-in, Didit
 // verification, Turnkey custody, USDT on TRON, NAV-priced units, fees settled
 // in units); nothing here asserts a licence, insurance or regulatory status.
@@ -22,7 +23,7 @@ export const termsDocument = (t: Translate): LegalDocument => ({
         "Who we are and what these terms cover"
       ),
       paragraphs: [
-        "These Terms of Service (the “Terms”) are an agreement between you and [LEGAL NAME], registration number [REGISTRATION NUMBER], incorporated in [JURISDICTION] with its registered address at [REGISTERED ADDRESS] (“EV Investment”, “we”, “us”). Regulatory status: [REGULATOR / LICENCE].",
+        "These Terms of Service (the “Terms”) are an agreement between you and EV Investment Fund Ltd., registration number 4100000000, incorporated in Vietnam with its registered address at 01 Nguyễn Tất Thành, Quy Nhơn, Gia Lai 590000, Vietnam (“EV Investment”, “we”, “us”). Regulatory status: EV Investment does not hold a financial services licence.",
         "They apply to the public website at evinvest.ltd and to the investor cabinet reached from it (together, the “Platform”). By creating an account or using the Platform you accept these Terms. Subscription to any fund is additionally governed by that fund’s offering documents, which prevail over these Terms where they conflict.",
       ],
     },
@@ -83,13 +84,13 @@ export const termsDocument = (t: Translate): LegalDocument => ({
     {
       title: t("legal.terms.law.title", "Changes, governing law and disputes"),
       paragraphs: [
-        "We may revise these Terms; the revised text is posted here with a new effective date, and continued use of the Platform after that date is acceptance. These Terms are governed by the law of [GOVERNING LAW], and the courts of [JURISDICTION] have exclusive jurisdiction over any dispute arising from them.",
+        "We may revise these Terms; the revised text is posted here with a new effective date, and continued use of the Platform after that date is acceptance. These Terms are governed by the law of Vietnam, and the courts of Vietnam have exclusive jurisdiction over any dispute arising from them.",
         "EV Investment offers the Platform to investors in both the European Union and Vietnam, so two sets of mandatory protections apply in addition, whichever law is chosen above. If you are resident in the EU or EEA, you keep the mandatory rights of the consumer- and data-protection law of your country of residence; nothing in these Terms removes a right that that law grants you and does not permit to be waived, and you may bring proceedings in the courts of your country of residence where its law so provides. If you are resident in Vietnam, these Terms are also subject to the mandatory provisions of Vietnamese law, including its rules on foreign investment, foreign exchange and consumer protection.",
       ],
     },
     {
       title: t("legal.terms.contact.title", "Contact"),
-      paragraphs: ["Questions about these Terms go to [DPO / CONTACT EMAIL]."],
+      paragraphs: ["Questions about these Terms go to admin@evinvest.ltd."],
     },
   ],
 });

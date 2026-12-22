@@ -1,6 +1,7 @@
 // DRAFT — pending legal review (site_conductor #204). Not legal advice; a
-// template for counsel to edit. Bracketed tokens are placeholders the owner
-// fills before this page ships. The processors named are the ones the code
+// template for counsel to edit. The controller name, address and contact email are
+// SAMPLE values, not real records: the owner replaces them before the site has
+// users. The processors named are the ones the code
 // integrates today (Google, Didit, Turnkey, PostHog, Sentry); nothing here
 // asserts a transfer mechanism, certification or retention period.
 import type { Translate } from "@evinvest/i18n";
@@ -18,7 +19,7 @@ export const privacyDocument = (t: Translate): LegalDocument => ({
     {
       title: t("legal.privacy.controller.title", "Who is responsible"),
       paragraphs: [
-        "The controller of your personal data is [LEGAL NAME], [REGISTERED ADDRESS]. Privacy questions and requests go to [DPO / CONTACT EMAIL].",
+        "The controller of your personal data is EV Investment Fund Ltd., 01 Nguyễn Tất Thành, Quy Nhơn, Gia Lai 590000, Vietnam. Privacy questions and requests go to admin@evinvest.ltd.",
       ],
     },
     {
@@ -67,7 +68,7 @@ export const privacyDocument = (t: Translate): LegalDocument => ({
     {
       title: t("legal.privacy.rights.title", "Your rights"),
       paragraphs: [
-        "Subject to applicable law, you may ask for access to your personal data, for it to be corrected or erased, for its processing to be restricted, for a copy in a portable form, and you may object to processing based on our legitimate interests. Where processing rests on consent, you may withdraw it. For people in the EU or EEA these are the rights under Articles 15 to 21 of the GDPR, and you may lodge a complaint with the data-protection supervisory authority of your country; people in Vietnam hold the equivalent rights under the Decree on Personal Data Protection. To exercise any of these, write to [DPO / CONTACT EMAIL].",
+        "Subject to applicable law, you may ask for access to your personal data, for it to be corrected or erased, for its processing to be restricted, for a copy in a portable form, and you may object to processing based on our legitimate interests. Where processing rests on consent, you may withdraw it. For people in the EU or EEA these are the rights under Articles 15 to 21 of the GDPR, and you may lodge a complaint with the data-protection supervisory authority of your country; people in Vietnam hold the equivalent rights under the Decree on Personal Data Protection. To exercise any of these, write to admin@evinvest.ltd.",
       ],
     },
     {
