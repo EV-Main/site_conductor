@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@evinvest/uikit/styles/tokens.css";
+@import "./redesign.css";
 
 /* `prose` typography for document microfrontends rendered in light DOM
    (research articles — see shared/mfe/RemoteDocument). */
