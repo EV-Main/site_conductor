@@ -20,9 +20,12 @@ export const fontSourceSerif = localFont({
       weight: "300",
     },
   ],
-  // Same trade as Playfair in ./index.ts: one committed face per page view, so
-  // the 110px headline never changes shape under the reader.
-  display: "optional",
+  // `block`, not Playfair's `optional`: the headline is the whole page and
+  // must be set in the mockup's face. `optional` gives the font 100ms and then
+  // keeps Georgia for the whole view, and a cold visit does not make 100ms.
+  // `block` holds the text invisible until the preloaded 112 KB file arrives
+  // (3s at most), so the headline paints once and never changes shape.
+  display: "block",
   adjustFontFallback: false,
   fallback: ["Georgia", "ui-serif", "serif"],
   variable: "--brand-font-display",
