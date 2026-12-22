@@ -54,10 +54,9 @@ export const fontPlayfair = localFont({
   ],
   // `optional` is what removes the hero flicker: the browser gets a 100ms block
   // period and then commits to one face for the whole page view — it never swaps
-  // mid-view. Paired with the preload next/font emits, Chrome holds first paint
-  // long enough that the real face normally wins even on a cold visit; when it
-  // doesn't, the reader gets a stable serif rather than 96px of headline
-  // changing shape under them. `swap` here is what the flicker report was about.
+  // mid-view. A repeat visit gets the real face from the cache; a cold one gets
+  // a stable serif rather than 96px of headline changing shape under the
+  // reader. `swap` here is what the flicker report was about.
   display: "optional",
   // next/font's synthetic fallback is off by more than it fixes here: it matches
   // x-height, and Playfair's is tall, so the `size-adjust: 137.73%` it derives
@@ -69,5 +68,9 @@ export const fontPlayfair = localFont({
   // being right on the first measure is what matters, not being size-adjusted.
   adjustFontFallback: false,
   fallback: ["Georgia", "ui-serif", "serif"],
+  // No preload: the document every page renders imports this module, so a
+  // preload costs the coming-soon page 396 KB of a face it sets nothing in,
+  // in competition with the one it needs. Only the status pages use Playfair.
+  preload: false,
   variable: "--font-playfair",
 });
