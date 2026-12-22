@@ -17,8 +17,7 @@ const LOCALE_ALT = "en|ru|vi|fr|de";
 //   - scripts/redirect-check.mts, through the rules' output.
 // Segment-wise: each root matches itself and anything below it; the dotted
 // whitepaper builds (pdf, dark/light html) and llms.txt are single files.
-const RETIRED_ROOTS =
-  "publications|team|hiring|contact|privacy|terms|risk|apps|blogs|whitepaper";
+const RETIRED_ROOTS = "publications|team|hiring|apps|blogs|whitepaper";
 const RETIRED_PATH = `(?:(?:${RETIRED_ROOTS})(?:/.*)?|whitepaper\\..*|llms\\.txt)`;
 // Same set as a lookahead, for sources that must leave these paths alone.
 // `(?:/|$)` keeps it to the whole segment: `/en/teams` is another page and
