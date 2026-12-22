@@ -63,6 +63,8 @@ const apply = (pathname: string) => applyRule(rule, pathname);
 
 const collapses: [string, string][] = [
   ["/en/status", "/status"],
+  ["/en/contact", "/contact"],
+  ["/en/terms", "/terms"],
   // Siblings that merely start with a retired root's name are other pages.
   ["/en/teams", "/teams"],
   ["/en/teams/list", "/teams/list"],
@@ -221,6 +223,9 @@ const moved: [string, string][] = [
 for (const [from, to] of moved) assert.equal(settle(from), to, `${from} should land on ${to}`);
 console.log(`dashboard redirects OK — ${moved.length} cases.`);
 
+// The pages that are back: no 404 rule may claim them.
+const restored = ["/contact", "/privacy", "/terms", "/risk"];
+
 // Retired pages answer 404 (decision 2026-10-18: no redirect to the landing's
 // host). Next consults redirects() first, then beforeFiles rewrites; a request
 // is a 404 here when no redirect claims it and a beforeFiles rule sends it to
@@ -251,10 +256,6 @@ const retiredBases = [
   "/team",
   "/hiring",
   "/hiring/some-role",
-  "/contact",
-  "/privacy",
-  "/terms",
-  "/risk",
   "/apps",
   "/apps/rea/listings",
   "/blogs",
@@ -277,6 +278,10 @@ const stays = [
   ...LOCALES.map(locale => `/${locale}`),
   "/robots.txt",
   "/sitemap.xml",
+  ...restored,
+  ...LOCALES.filter(locale => locale !== "en").flatMap(locale =>
+    restored.map(path => `/${locale}${path}`)
+  ),
   // Siblings that merely start with a retired name are not retired.
   "/teams",
   "/termsheet",

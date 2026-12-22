@@ -3,7 +3,7 @@ import { ContactView } from "@/views/contact";
 import { localeMetadata } from "@/shared/seo/locale-metadata";
 
 // generateMetadata only so the canonical carries the locale prefix — see
-// app/[locale]/team/page.tsx.
+// app/[locale]/(site)/team/page.tsx.
 export const generateMetadata = localeMetadata("contact", "/contact");
 
 export default async function Page({

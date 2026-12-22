@@ -82,8 +82,8 @@ a self-contained static HTML document (typst whitepaper/blog), mounted in light 
 > `app/[locale]` stays until removed.
 
 For remotes that are a self-contained **static HTML document** (the typst-built
-[whitepaper](<./app/[locale]/publications/whitepaper>) and
-[publications](<./app/[locale]/publications>)) rather than a custom-element
+[whitepaper](<./app/[locale]/(site)/publications/whitepaper>) and
+[publications](<./app/[locale]/(site)/publications>)) rather than a custom-element
 bundle. The document is addressed by URL (site-relative → read from `public/`;
 absolute → fetched, so a doc service can move to its own origin) and composed into
 the page natively, keeping the host chrome and scroll.

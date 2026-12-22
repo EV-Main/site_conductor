@@ -12,13 +12,11 @@ export function SentPanel({
   return (
     <div
       role="status"
-      className="flex flex-col items-center rounded-xl border border-primary-ink/30 bg-card/40 p-10 text-center"
+      className="flex flex-col items-center border border-border bg-card p-10 text-center"
     >
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary-ink/15">
-        <Check className="h-6 w-6 text-primary-ink" />
-      </div>
-      <h3 className="font-serif-display text-2xl text-white">{title}</h3>
-      <p className="mt-2 max-w-xs text-sm text-ink/60">{children}</p>
+      <Check aria-hidden className="mb-4 size-6 text-primary-ink" />
+      <h3 className="type-h3 text-ink">{title}</h3>
+      <p className="mt-2 max-w-xs type-body text-ink-mid">{children}</p>
     </div>
   );
 }

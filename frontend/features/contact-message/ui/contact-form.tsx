@@ -1,6 +1,7 @@
 "use client";
 
 import { Send } from "lucide-react";
+import { Button } from "@evinvest/uikit";
 import { useT } from "@evinvest/i18n/react";
 import { LIMITS, validationCopy } from "@/shared/lib/validation";
 import { SentPanel } from "@/shared/ui/sent-panel";
@@ -41,7 +42,7 @@ export function ContactForm() {
     <form
       onSubmit={submit}
       noValidate
-      className="rounded-xl border border-white/10 bg-card/40 p-6"
+      className="border border-border bg-card p-6"
     >
       <div className="space-y-4">
         <TextField
@@ -79,18 +80,19 @@ export function ContactForm() {
       </div>
 
       {status === "error" && failure && (
-        <p role="alert" className="mt-3 text-xs text-accent-error">
+        <p role="alert" className="mt-3 type-caption text-accent-error">
           {failure === "network"
             ? t("form.networkError", "Network error — please try again.")
             : t("form.submitError", "Something went wrong. Please try again.")}
         </p>
       )}
 
-      <button
+      <Button
         type="submit"
+        size="touch"
         disabled={status === "sending"}
         aria-busy={status === "sending"}
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-mono-tech text-xs uppercase tracking-widest text-on-primary transition-colors hover:bg-primary/90 disabled:opacity-60"
+        className="mt-5 w-full gap-2"
       >
         {status === "sending" ? (
           t("form.sending", "Sending…")
@@ -100,7 +102,7 @@ export function ContactForm() {
             <Send className="h-4 w-4" />
           </>
         )}
-      </button>
+      </Button>
     </form>
   );
 }

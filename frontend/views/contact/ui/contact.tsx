@@ -1,11 +1,13 @@
 import { Mail, MapPin } from "lucide-react";
-import { Container } from "@evinvest/uikit";
+import { Container, Section } from "@evinvest/uikit";
 import type { Locale } from "@evinvest/i18n";
 
 import { ContactForm } from "@/features/contact-message";
 import type { Translate } from "@evinvest/i18n";
 import { translate } from "@/shared/config/i18n";
+import { cn } from "@/shared/lib/utils";
 import { Accented } from "@/shared/ui/accented";
+import { FOCUS_RING } from "@/shared/ui/focus";
 
 import { ContactStructuredData } from "./contact-structured-data";
 
@@ -25,13 +27,16 @@ const offices = (t: Translate) => [
 function Channel({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-ink/45">
-        <Mail aria-hidden className="size-3.5 text-primary-ink" />
+      <p className="flex items-center gap-2 type-label text-ink-soft">
+        <Mail aria-hidden className="size-3.5" />
         {label}
       </p>
       <a
         href={`mailto:${value}`}
-        className="text-sm text-ink/85 transition-colors hover:text-primary-ink"
+        className={cn(
+          "type-body text-ink transition-colors hover:text-primary-ink",
+          FOCUS_RING
+        )}
       >
         {value}
       </a>
@@ -42,19 +47,22 @@ function Channel({ label, value }: { label: string; value: string }) {
 export function ContactView({ locale }: { locale: Locale }) {
   const t = translate(locale);
   return (
-    <div className="min-h-screen bg-background text-ink">
+    <>
       <ContactStructuredData />
-      <section className="pt-36 pb-24">
+      <Section className="px-0">
         <Container>
           <div className="grid gap-14 lg:grid-cols-2">
             <div>
-              <p className="mb-5 font-mono-tech text-[11px] uppercase tracking-[0.34em] text-primary-ink">
+              <p className="mb-5 type-label text-ink-soft">
                 {t("contact.eyebrow", "Contact")}
               </p>
-              <h1 className="font-serif-display text-4xl font-light text-white sm:text-5xl">
-                <Accented text={t("contact.title", "Let's *talk*.")} />
+              <h1 className="type-h1 text-ink">
+                <Accented
+                  text={t("contact.title", "Let's *talk*.")}
+                  className="italic text-primary-ink"
+                />
               </h1>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-ink/60 sm:text-base">
+              <p className="mt-5 max-w-md type-lead text-ink-mid">
                 {t(
                   "contact.intro",
                   "Questions about a role, an investment, or one of our coastal developments? Send a note and a person — not a bot — will reply."
@@ -66,17 +74,16 @@ export function ContactView({ locale }: { locale: Locale }) {
                   value="admin@evinvest.ltd"
                 />
               </div>
-              <div className="mt-10 grid gap-6 border-t border-white/[0.06] pt-8 sm:grid-cols-2">
+              <div className="mt-10 grid gap-6 border-t border-border pt-8 sm:grid-cols-2">
                 {offices(t).map(office => (
                   <div key={office.city}>
-                    <p className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-ink/60">
-                      <MapPin
-                        aria-hidden
-                        className="size-3.5 text-primary-ink"
-                      />
+                    <p className="flex items-center gap-2 type-label text-ink">
+                      <MapPin aria-hidden className="size-3.5 text-ink-soft" />
                       {office.city}
                     </p>
-                    <p className="mt-1 text-sm text-ink/45">{office.line}</p>
+                    <p className="mt-1 type-caption text-ink-soft">
+                      {office.line}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -84,7 +91,7 @@ export function ContactView({ locale }: { locale: Locale }) {
             <ContactForm />
           </div>
         </Container>
-      </section>
-    </div>
+      </Section>
+    </>
   );
 }
