@@ -33,7 +33,7 @@ export function PublicationArticleView({
   const cover = toPlateCover(publication);
 
   return (
-    <main className="min-h-screen bg-background pt-32 text-ink">
+    <div className="min-h-screen bg-background pt-12 text-ink">
       <PublicationStructuredData publication={publication} />
       <Container>
         <PublicationArticleHeader publication={publication} locale={locale} />
@@ -102,6 +102,6 @@ export function PublicationArticleView({
           </p>
         }
       />
-    </main>
+    </div>
   );
 }

@@ -4,7 +4,7 @@ import { Container } from "@evinvest/uikit";
 export default function Loading() {
   return (
     <div className="min-h-screen bg-background" aria-hidden>
-      <Container className="pt-32 pb-10">
+      <Container className="pt-12 pb-10">
         <div className="h-3 w-28 animate-pulse rounded bg-white/[0.06]" />
         <div className="mt-7 h-3 w-52 animate-pulse rounded bg-white/[0.06]" />
         <div className="mt-3 h-12 w-1/2 animate-pulse rounded bg-white/[0.06]" />

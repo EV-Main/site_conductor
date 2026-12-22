@@ -28,7 +28,7 @@ export function HiringBoard({ vacancies }: { vacancies: VacancySummary[] }) {
   }, [vacancies, query, category]);
 
   return (
-    <section id="open-roles" className="scroll-mt-24 bg-background py-20">
+    <section id="open-roles" className="bg-background py-20">
       <Container>
         <p className="mb-4 font-mono-tech text-[11px] uppercase tracking-[0.34em] text-primary-ink">
           {t("hiring.board.eyebrow", "Open roles")}

@@ -8,8 +8,8 @@ import { TeamJoin } from "./join";
 import { TeamStructuredData } from "./team-structured-data";
 
 // Dedicated /team page (ported from Figma "Team · Desktop"). Fully static — no
-// backend data — so it statically generates and is indexable. Header/Footer are
-// app-shell chrome from the root layout; this view owns the content top-to-bottom.
+// backend data — so it statically generates and is indexable. The (site) layout owns the
+// header, footer and <main>.
 export function TeamPageView({ locale }: { locale: Locale }) {
   return (
     <div className="min-h-screen bg-background text-ink">

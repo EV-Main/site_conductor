@@ -31,7 +31,7 @@ export function PublicationsView({ locale }: { locale: Locale }) {
   };
 
   return (
-    <main className="min-h-screen bg-background pt-32 pb-28 text-ink">
+    <div className="min-h-screen bg-background pt-12 pb-28 text-ink">
       <PublicationsStructuredData />
       <Container>
         <Masthead
@@ -48,6 +48,6 @@ export function PublicationsView({ locale }: { locale: Locale }) {
           />
         </div>
       </Container>
-    </main>
+    </div>
   );
 }

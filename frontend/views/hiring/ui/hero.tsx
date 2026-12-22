@@ -36,7 +36,7 @@ export function HiringHero({
 }) {
   const t = translate(locale);
   return (
-    <section className="relative overflow-hidden bg-background pt-40 pb-16">
+    <section className="relative overflow-hidden bg-background pt-20 pb-16">
       <Container>
         <p className="mb-5 font-mono-tech text-[11px] uppercase tracking-[0.34em] text-primary-ink">
           {t("hiring.hero.eyebrow", "Hiring · Join the fund")}

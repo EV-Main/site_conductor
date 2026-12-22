@@ -53,7 +53,7 @@ export function DocumentReader({
   downloadAriaLabel,
 }: DocumentReaderProps) {
   return (
-    <main className="mt-24 min-h-[60vh]">
+    <div className="min-h-[60vh]">
       {/* The doc supplies its own heading inside the body; this is only for the
           a11y/heading landmark on the host page — and only when the host page
           has no visible <h1> of its own (see `renderHeading`'s doc comment). */}
@@ -87,6 +87,6 @@ export function DocumentReader({
           )
         }
       />
-    </main>
+    </div>
   );
 }
