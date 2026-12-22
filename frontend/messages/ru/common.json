@@ -71,6 +71,46 @@
     "en": "Which of these describe you?",
     "t": "Что из этого про вас?"
   },
+  "chrome.header.close": {
+    "en": "Close",
+    "t": "Закрыть"
+  },
+  "chrome.header.mainNav": {
+    "en": "Main",
+    "t": "Основная навигация"
+  },
+  "chrome.header.menu": {
+    "en": "Menu",
+    "t": "Меню"
+  },
+  "chrome.header.menuTitle": {
+    "en": "Site menu",
+    "t": "Меню сайта"
+  },
+  "chrome.nav.contact": {
+    "en": "Contact",
+    "t": "Контакты"
+  },
+  "chrome.nav.hiring": {
+    "en": "Hiring",
+    "t": "Вакансии"
+  },
+  "chrome.nav.privacy": {
+    "en": "Privacy",
+    "t": "Конфиденциальность"
+  },
+  "chrome.nav.risk": {
+    "en": "Risk disclosure",
+    "t": "Раскрытие рисков"
+  },
+  "chrome.nav.team": {
+    "en": "Team",
+    "t": "Команда"
+  },
+  "chrome.nav.terms": {
+    "en": "Terms",
+    "t": "Условия"
+  },
   "comingSoon.evNote": {
     "en": "expected value",
     "t": "ожидаемая ценность"

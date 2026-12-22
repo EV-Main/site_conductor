@@ -71,6 +71,46 @@
     "en": "Which of these describe you?",
     "t": "Lesquels vous correspondent ?"
   },
+  "chrome.header.close": {
+    "en": "Close",
+    "t": "Fermer"
+  },
+  "chrome.header.mainNav": {
+    "en": "Main",
+    "t": "Navigation principale"
+  },
+  "chrome.header.menu": {
+    "en": "Menu",
+    "t": "Menu"
+  },
+  "chrome.header.menuTitle": {
+    "en": "Site menu",
+    "t": "Menu du site"
+  },
+  "chrome.nav.contact": {
+    "en": "Contact",
+    "t": "Contact"
+  },
+  "chrome.nav.hiring": {
+    "en": "Hiring",
+    "t": "Recrutement"
+  },
+  "chrome.nav.privacy": {
+    "en": "Privacy",
+    "t": "Confidentialité"
+  },
+  "chrome.nav.risk": {
+    "en": "Risk disclosure",
+    "t": "Information sur les risques"
+  },
+  "chrome.nav.team": {
+    "en": "Team",
+    "t": "Équipe"
+  },
+  "chrome.nav.terms": {
+    "en": "Terms",
+    "t": "Conditions d’utilisation"
+  },
   "comingSoon.evNote": {
     "en": "expected value",
     "t": "valeur attendue"

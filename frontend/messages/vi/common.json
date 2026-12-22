@@ -71,6 +71,46 @@
     "en": "Which of these describe you?",
     "t": "Điều nào dưới đây đúng với bạn?"
   },
+  "chrome.header.close": {
+    "en": "Close",
+    "t": "Đóng"
+  },
+  "chrome.header.mainNav": {
+    "en": "Main",
+    "t": "Điều hướng chính"
+  },
+  "chrome.header.menu": {
+    "en": "Menu",
+    "t": "Menu"
+  },
+  "chrome.header.menuTitle": {
+    "en": "Site menu",
+    "t": "Menu trang web"
+  },
+  "chrome.nav.contact": {
+    "en": "Contact",
+    "t": "Liên hệ"
+  },
+  "chrome.nav.hiring": {
+    "en": "Hiring",
+    "t": "Tuyển dụng"
+  },
+  "chrome.nav.privacy": {
+    "en": "Privacy",
+    "t": "Quyền riêng tư"
+  },
+  "chrome.nav.risk": {
+    "en": "Risk disclosure",
+    "t": "Công bố rủi ro"
+  },
+  "chrome.nav.team": {
+    "en": "Team",
+    "t": "Đội ngũ"
+  },
+  "chrome.nav.terms": {
+    "en": "Terms",
+    "t": "Điều khoản"
+  },
   "comingSoon.evNote": {
     "en": "expected value",
     "t": "giá trị kỳ vọng"

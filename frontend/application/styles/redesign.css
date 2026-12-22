@@ -224,6 +224,25 @@
   letter-spacing: var(--type-label-tracking);
 }
 
+/* The chrome's two lockups, for the uikit <Logo>. A new drawing is an edit of
+   these four values. */
+:root {
+  --site-logo-full-mark: url("/assets/brand/logo-ev-investment-fund.svg");
+  --site-logo-full-aspect: 231 / 34;
+  --site-logo-compact-mark: url("/assets/brand/logo-ev-invest-compact.svg");
+  --site-logo-compact-aspect: 79 / 21;
+}
+
+.site-logo-full {
+  --brand-mark: var(--site-logo-full-mark);
+  --brand-aspect: var(--site-logo-full-aspect);
+}
+
+.site-logo-compact {
+  --brand-mark: var(--site-logo-compact-mark);
+  --brand-aspect: var(--site-logo-compact-aspect);
+}
+
 /* Unlayered and one attribute strong, so it outranks the uikit's `:where(:root)`
    geometry. `--page-px` and `--band-py` retune the uikit <Container> and
    <Section>; its `--page-max` is already 1440px. */
