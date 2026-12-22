@@ -147,6 +147,10 @@
     "en": "Whitepaper",
     "t": "Whitepaper"
   },
+  "chrome.skipToContent": {
+    "en": "Skip to content",
+    "t": "Zum Inhalt springen"
+  },
   "comingSoon.evNote": {
     "en": "expected value",
     "t": "Erwartungswert"

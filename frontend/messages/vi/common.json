@@ -147,6 +147,10 @@
     "en": "Whitepaper",
     "t": "Whitepaper"
   },
+  "chrome.skipToContent": {
+    "en": "Skip to content",
+    "t": "Chuyển đến nội dung"
+  },
   "comingSoon.evNote": {
     "en": "expected value",
     "t": "giá trị kỳ vọng"

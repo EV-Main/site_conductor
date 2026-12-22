@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_LOCALE } from "@evinvest/i18n";
 import { NotFound } from "@evinvest/uikit";
-import { SiteDocument } from "@/application/layout";
+import { SiteDocument, SiteShell } from "@/application/layout";
 
 // The 404 for URLs that match no route at all — `/nope`, `/team/nope`, a stale
 // deep link, a scanner probing for /wp-admin. This is the one that was serving
@@ -30,7 +30,9 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <SiteDocument locale={DEFAULT_LOCALE}>
-      <NotFound />
+      <SiteShell locale={DEFAULT_LOCALE}>
+        <NotFound />
+      </SiteShell>
     </SiteDocument>
   );
 }

@@ -147,6 +147,10 @@
     "en": "Whitepaper",
     "t": "Белая книга"
   },
+  "chrome.skipToContent": {
+    "en": "Skip to content",
+    "t": "Перейти к содержимому"
+  },
   "comingSoon.evNote": {
     "en": "expected value",
     "t": "ожидаемая ценность"

@@ -147,6 +147,10 @@
     "en": "Whitepaper",
     "t": "Livre blanc"
   },
+  "chrome.skipToContent": {
+    "en": "Skip to content",
+    "t": "Aller au contenu"
+  },
   "comingSoon.evNote": {
     "en": "expected value",
     "t": "valeur attendue"
