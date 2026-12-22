@@ -2,9 +2,11 @@
 
 Umbrella site of `evinvest.ltd` — Next.js 16 (App Router) + React 19, FSD,
 Tailwind v4. It serves the coming-soon page at `/` (`views/coming-soon`), linking
-out to each EV project, answers 404 for every retired landing page, with or
-without a locale prefix (`next.config.ts` `rewrites()`), and 308s the analytics
-dashboard's old paths to `https://estate.evinvest.ltd/analytics`.
+out to each EV project, and the contact and legal pages (`/contact`, `/terms`,
+`/privacy`, `/risk`) on the redesigned shell. It answers 404 for every retired
+landing page, with or without a locale prefix (`next.config.ts` `rewrites()`), and
+308s the analytics dashboard's old paths to
+`https://estate.evinvest.ltd/analytics`.
 The dev port comes from the `ports` attrset in the repo's `flake.nix`.
 
 ## Layout
@@ -22,6 +24,14 @@ tests/        per-section Playwright visual baselines
 
 FSD import order `app → views → features → entities → shared`; import from a
 slice's `index.ts`, never deep paths. Conventions live in [`PATTERNS.md`](./PATTERNS.md).
+
+## Redesigned site
+
+Every page except the coming-soon one sits in `SiteShell`
+(`application/layout/site-shell.tsx`): header, `<main>` and footer inside the
+`data-redesign` scope. Routes get it from the `app/[locale]/(site)` route group.
+Headings are set in Source Serif 4. See [`PATTERNS.md` §10](./PATTERNS.md) and
+[`application/styles/fonts/README.md`](./application/styles/fonts/README.md).
 
 ## Run only the frontend
 
@@ -124,7 +134,7 @@ the Figma side is conformed to them, never the reverse.
 - **Components.** The shadcn `bricks` are rebuilt as Figma variant-sets bound to
   those Variables (Button, Badge, Input/Field, Checkbox, Switch, Card, Select,
   Tabs, Accordion, Tooltip), on a dark navy surface. Fonts: Inter (sans) +
-  Playfair (display).
+  Source Serif 4 (display).
 
 > Code Connect (the design↔code mapping) is intentionally **not** wired up: it
 > requires a Figma Organization/Enterprise plan and the file is on Pro. Tokens and
