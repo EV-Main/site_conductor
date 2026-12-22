@@ -1,0 +1,22 @@
+/* The Cyrillic half of Source Serif 4, written by hand because next/font/local
+   cannot give one `src` entry its own `unicode-range`. The browser fetches a
+   face only when the page has Cyrillic text in it, so a Latin-script visit pays
+   nothing. ./source-serif.ts puts this family name in its fallback list. */
+
+@font-face {
+  font-family: SourceSerifCyrillic;
+  src: url("./SourceSerif4-Cyrillic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: block;
+  unicode-range: U+0400-04FF;
+}
+
+@font-face {
+  font-family: SourceSerifCyrillic;
+  src: url("./SourceSerif4-Italic-Light-Cyrillic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 300;
+  font-display: block;
+  unicode-range: U+0400-04FF;
+}
