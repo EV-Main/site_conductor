@@ -55,17 +55,16 @@ export function Hero({ locale }: { locale: Locale }) {
               <sup className="type-caption text-ink-soft">[1]</sup>
             </p>
             <div className="flex flex-wrap gap-x-10 gap-y-3.5">
-              {/* The box of the quiet link beside it, so both rules line up. */}
               <ArrowLink
                 href={CABINET_LOGIN_URL}
-                className="min-h-11 items-center pb-0"
+                className="min-h-11"
               >
                 {t("home.hero.cabinet", "Open the cabinet")}
               </ArrowLink>
               <Link
                 href={localePath(locale, "/publications/whitepaper")}
                 className={cn(
-                  "inline-flex min-h-11 items-center gap-2.5 border-b border-border type-nav text-ink-mid hover:text-ink",
+                  "inline-flex min-h-11 items-center gap-2.5 border-b border-border pb-1.5 type-nav text-ink-mid hover:text-ink",
                   FOCUS_RING
                 )}
               >
