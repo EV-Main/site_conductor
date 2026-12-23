@@ -289,7 +289,10 @@ a reveal to a section needs no test change; adding a *looping* decoration does
 - **Type.** Use the `type-*` utilities (`type-h1`, `type-body`, `type-nav`, …), not
   `text-*` sizes. The serif ones need the font class above them.
 - **Navigation lists.** `shared/config/navigation.ts` holds the header and footer
-  links, with locale-free paths.
+  links, with locale-free hrefs. An entry without `href` is not rendered;
+  `resolveNav` applies that and `localePath`.
+- **Logo.** `shared/ui/brand-logo.tsx` sets the wordmark as text in the heading
+  face, so it needs the font class above it.
 - **Status pages.** `shared/ui/status-page.tsx` is the body of the 404, 403, 401 and
   500 screens. `views/status` fills it for the first three; `error.tsx` takes its
   copy from `StatusCopyProvider`.

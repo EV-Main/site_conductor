@@ -17,7 +17,7 @@ export function OutlineButtonLink({
         variant: "outline",
         size: "touch",
         className: [
-          "rounded-none border-ink-soft text-ink shadow-none",
+          "h-auto min-h-11 rounded-none border-ink-soft px-5.5 py-3 text-ink shadow-none",
           className,
         ]
           .filter(Boolean)

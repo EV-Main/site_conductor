@@ -92,8 +92,8 @@
     "t": "Pháp lý"
   },
   "chrome.footer.riskDisclaimer": {
-    "en": "The value of allocation units can fall as well as rise. You may get back less than you invested, and you may lose the whole amount. Nothing on the Platform is a guarantee of return or of the preservation of capital.",
-    "t": "Giá trị đơn vị quỹ có thể giảm cũng như tăng. Bạn có thể nhận lại ít hơn số đã đầu tư và có thể mất toàn bộ số tiền. Không nội dung nào trên Nền tảng là sự bảo đảm về lợi nhuận hay bảo toàn vốn."
+    "en": "Target returns, including the target IRR shown on this site, are objectives — not forecasts or guarantees. Units are illiquid and redemptions may be restricted. NAV is an accounting mark posted by the fund. Nothing here is an offer or solicitation where it would be unlawful.",
+    "t": "Lợi nhuận mục tiêu, bao gồm IRR mục tiêu nêu trên trang này, là mục tiêu, không phải dự báo hay bảo đảm. Các đơn vị quỹ có tính thanh khoản thấp và việc mua lại có thể bị hạn chế. NAV là giá trị kế toán do quỹ công bố. Không nội dung nào ở đây là lời chào mời hay đề nghị tại nơi mà điều đó là trái pháp luật."
   },
   "chrome.footer.riskHeadline": {
     "en": "Investing involves risk, including loss of capital.",
@@ -127,6 +127,18 @@
     "en": "Hiring",
     "t": "Tuyển dụng"
   },
+  "chrome.nav.investorLogin": {
+    "en": "Investor login",
+    "t": "Đăng nhập nhà đầu tư"
+  },
+  "chrome.nav.openAccount": {
+    "en": "Open an account",
+    "t": "Mở tài khoản"
+  },
+  "chrome.nav.portfolio": {
+    "en": "Portfolio",
+    "t": "Danh mục đầu tư"
+  },
   "chrome.nav.privacy": {
     "en": "Privacy",
     "t": "Quyền riêng tư"
@@ -134,6 +146,10 @@
   "chrome.nav.risk": {
     "en": "Risk disclosure",
     "t": "Công bố rủi ro"
+  },
+  "chrome.nav.strategy": {
+    "en": "Strategy",
+    "t": "Chiến lược"
   },
   "chrome.nav.team": {
     "en": "Team",
