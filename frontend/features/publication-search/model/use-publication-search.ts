@@ -12,15 +12,13 @@ import {
 import { score, tokenize } from "./score";
 import { useSearchKeys } from "./use-search-keys";
 
-const DEFAULT_BASE_PATH = "/publications";
-
 export interface PublicationSearchOptions<T> {
   items: readonly T[];
   getTitle: (item: T) => string;
   getText: (item: T) => string;
   getHref: (item: T) => string;
-  /** Route the query is pushed onto. Defaults to `/publications`. */
-  basePath?: string;
+  /** Route the query is pushed onto, locale prefix included. */
+  basePath: string;
 }
 
 export interface PublicationSearch<T> {
@@ -53,7 +51,7 @@ export function usePublicationSearch<T>({
   getTitle,
   getText,
   getHref,
-  basePath = DEFAULT_BASE_PATH,
+  basePath,
 }: PublicationSearchOptions<T>): PublicationSearch<T> {
   const router = useRouter();
   const [query, setQueryState] = useState("");

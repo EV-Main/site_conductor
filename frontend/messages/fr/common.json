@@ -275,6 +275,14 @@
     "en": "Role",
     "t": "Poste"
   },
+  "hiring.board.none": {
+    "en": "There are no open roles right now.",
+    "t": "Aucun poste n'est ouvert pour le moment."
+  },
+  "hiring.board.noneHint": {
+    "en": "You can still send a general application through the form below.",
+    "t": "Vous pouvez tout de même envoyer une candidature spontanée avec le formulaire ci-dessous."
+  },
   "hiring.board.search": {
     "en": "Search roles, teams, or locations…",
     "t": "Rechercher un poste, une équipe ou un lieu…"
@@ -1115,6 +1123,14 @@
     "en": "Showing 1–{shown} of {total}",
     "t": "Affichage 1–{shown} sur {total}"
   },
+  "publications.search.hintFocus": {
+    "en": "to focus",
+    "t": "pour chercher"
+  },
+  "publications.search.hintShortcuts": {
+    "en": "shortcuts",
+    "t": "raccourcis"
+  },
   "publications.search.label": {
     "en": "Search publications",
     "t": "Rechercher dans les publications"
@@ -1142,6 +1158,10 @@
   "publications.shortcut.toggle": {
     "en": "Toggle this dialog",
     "t": "Afficher ou masquer cette fenêtre"
+  },
+  "publications.shortcuts.close": {
+    "en": "Close",
+    "t": "Fermer"
   },
   "publications.shortcuts.title": {
     "en": "Keyboard shortcuts",

@@ -72,10 +72,14 @@ export function SearchField({
       >
         <Kbd>S</Kbd>
         <Kbd>/</Kbd>
-        <KbdCaption>to focus</KbdCaption>
-        <span className="mx-1 h-3 w-px bg-ink/15" />
+        <KbdCaption>
+          {t("publications.search.hintFocus", "to focus")}
+        </KbdCaption>
+        <span className="mx-1 h-3 w-px bg-border" />
         <Kbd>?</Kbd>
-        <KbdCaption>shortcuts</KbdCaption>
+        <KbdCaption>
+          {t("publications.search.hintShortcuts", "shortcuts")}
+        </KbdCaption>
       </div>
     </div>
   );

@@ -29,6 +29,9 @@ export function HiringBoard({ vacancies }: { vacancies: VacancySummary[] }) {
     });
   }, [vacancies, query, category]);
 
+  // With nothing to filter and nothing filtering, "no match" would be untrue.
+  const noRoles = vacancies.length === 0 && !query.trim() && category === "all";
+
   return (
     <section
       id="open-roles"
@@ -92,6 +95,18 @@ export function HiringBoard({ vacancies }: { vacancies: VacancySummary[] }) {
               ))}
             </ul>
           </>
+        ) : noRoles ? (
+          <div className="flex flex-col gap-2 py-10">
+            <p className="type-body text-ink">
+              {t("hiring.board.none", "There are no open roles right now.")}
+            </p>
+            <p className="type-body text-ink-mid">
+              {t(
+                "hiring.board.noneHint",
+                "You can still send a general application through the form below."
+              )}
+            </p>
+          </div>
         ) : (
           <div className="flex flex-col items-start gap-2 py-10">
             <p className="type-body text-ink-mid">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { Locale } from "@evinvest/i18n";
+import { localePath, type Locale } from "@evinvest/i18n";
 import { useT } from "@evinvest/i18n/react";
 import { Container } from "@evinvest/uikit";
 
@@ -14,11 +14,11 @@ import {
 } from "@/features/publication-search";
 import { cn } from "@/shared/lib/utils";
 
+import { href } from "../model/presentation";
 import { FilterChips, type KindFilter } from "./filter-chips";
 import {
   RESULTS_ID,
   countsByKind,
-  getHref,
   getText,
   getTitle,
   rowId,
@@ -60,7 +60,13 @@ export function PublicationIndex({
     helpOpen,
     setHelpOpen,
     inputRef,
-  } = usePublicationSearch({ items, getTitle, getText, getHref });
+  } = usePublicationSearch({
+    items,
+    getTitle,
+    getText,
+    getHref: publication => localePath(locale, href(publication)),
+    basePath: localePath(locale, "/publications"),
+  });
 
   const selected = selectedIndex === null ? undefined : results[selectedIndex];
 
@@ -100,7 +106,7 @@ export function PublicationIndex({
               }}
               counts={counts}
             />
-            <div className="w-full max-w-120">
+            <div className="w-full max-w-160">
               <SearchField
                 value={query}
                 onChange={setQuery}
