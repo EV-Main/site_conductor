@@ -54,17 +54,22 @@ test.describe("role board", () => {
     "should show the empty state and reset the search on Clear filters",
     { tag: ["@desktop", "@mobile"] },
     async ({ page }) => {
-      const empty = board(page).getByText("No roles match your search.");
-      await expect(empty).toBeVisible();
+      const none = board(page).getByText("There are no open roles right now.");
+      const noMatch = board(page).getByText("No roles match your search.");
+      const clear = board(page).getByRole("button", { name: "Clear filters" });
+      await expect(none).toBeVisible();
       await expect(board(page).getByText("0 roles")).toBeVisible();
+      await expect(clear).toHaveCount(0);
       await search(page).fill("analyst");
       await tab(page, "Advisory").click();
+      await expect(noMatch).toBeVisible();
 
-      await board(page).getByRole("button", { name: "Clear filters" }).click();
+      await clear.click();
 
       await expect(search(page)).toHaveValue("");
       await expect(tab(page, "All")).toHaveAttribute("aria-pressed", "true");
-      await expect(empty).toBeVisible();
+      await expect(none).toBeVisible();
+      await expect(noMatch).toBeHidden();
     }
   );
 });

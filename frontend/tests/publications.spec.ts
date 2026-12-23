@@ -106,6 +106,30 @@ test.describe("publication index", () => {
 });
 
 test(
+  "should keep the locale when Enter opens a search result",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await page.goto("/ru/publications");
+    const kind = (name: RegExp) =>
+      page
+        .getByRole("group", { name: "Фильтровать публикации по типу" })
+        .getByRole("button", { name });
+    // Pressing a tab proves that React has hydrated the index.
+    await pressUntilPressed(kind(/^Исследования/));
+    await kind(/^Все/).click();
+    const search = page.getByRole("searchbox", {
+      name: "Поиск по публикациям",
+    });
+    await search.fill("тайфун");
+    await expect(titles(page)).toHaveCount(1);
+
+    await search.press("Enter");
+
+    await expect(page).toHaveURL("/ru/publications/vietnam_tail_risk");
+  }
+);
+
+test(
   "should open the whitepaper from its band",
   { tag: ["@desktop", "@mobile"] },
   async ({ page, request }) => {

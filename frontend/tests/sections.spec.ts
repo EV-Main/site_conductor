@@ -218,7 +218,9 @@ test(
 
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hiring");
     // The suite runs without a backend: the baseline is the empty board.
-    await expect(page.getByText("No roles match your search.")).toBeVisible();
+    await expect(
+      page.getByText("There are no open roles right now.")
+    ).toBeVisible();
     await revealWholePage(page);
     await waitForMotionToSettle(page);
     await hideDevChrome(page);
