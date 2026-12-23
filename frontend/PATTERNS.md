@@ -297,4 +297,7 @@ a reveal to a section needs no test change; adding a *looping* decoration does
   500 screens. `views/status` fills it for the first three; `error.tsx` takes its
   copy from `StatusCopyProvider`.
 
+- **Paper band.** `data-surface="paper"` with `bg-background text-ink` turns a
+  band inside the scope to ink on paper. Tokens keep their names.
+
 Playfair is still the display face outside the scope.

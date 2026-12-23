@@ -1056,20 +1056,20 @@
     "t": "{title} — {position} из {total}"
   },
   "publications.cta.readNote": {
-    "en": "READ THE NOTE",
-    "t": "ЧИТАТЬ ЗАМЕТКУ"
+    "en": "Read the note",
+    "t": "Читать заметку"
   },
   "publications.cta.readReport": {
-    "en": "READ THE REPORT",
-    "t": "ЧИТАТЬ ОТЧЁТ"
+    "en": "Read the report",
+    "t": "Читать отчёт"
   },
   "publications.cta.readWhitepaper": {
-    "en": "READ THE WHITEPAPER",
-    "t": "ЧИТАТЬ WHITEPAPER"
+    "en": "Read the whitepaper",
+    "t": "Читать whitepaper"
   },
   "publications.cta.watchNote": {
-    "en": "WATCH THE NOTE",
-    "t": "СМОТРЕТЬ ЗАМЕТКУ"
+    "en": "Watch the note",
+    "t": "Смотреть заметку"
   },
   "publications.documentInEnglish": {
     "en": "This summary is translated; the report itself is in English.",
@@ -1079,6 +1079,10 @@
     "en": "download the PDF",
     "t": "скачать PDF"
   },
+  "publications.downloadWhitepaper": {
+    "en": "Download PDF",
+    "t": "Скачать PDF"
+  },
   "publications.empty.filter": {
     "en": "Nothing published under this filter yet.",
     "t": "По этому фильтру пока ничего не опубликовано."
@@ -1087,41 +1091,41 @@
     "en": "Nothing matches “{query}”. Clear the search with Esc, or try a place name — most dispatches are titled after one.",
     "t": "Ничего не найдено по запросу «{query}». Очистите поиск клавишей Esc или попробуйте название места — большинство репортажей названы именно так."
   },
-  "publications.eyebrow": {
-    "en": "EV Investment · Publications",
-    "t": "EV Investment · Публикации"
-  },
   "publications.filter.all": {
-    "en": "ALL",
-    "t": "ВСЕ"
+    "en": "All",
+    "t": "Все"
   },
   "publications.filter.aria": {
     "en": "Filter publications by kind",
     "t": "Фильтровать публикации по типу"
   },
   "publications.intro": {
-    "en": "Three kinds of evidence. Research is the desk work — macro models, land sweeps, yield decomposition, published as citable PDFs. Field notes are the ground truth: our people filming the districts we underwrite. The whitepaper is the standing document behind both.",
-    "t": "Три вида доказательств. Исследования — кабинетная работа: макромодели, обследования земли, разложение доходности, публикуемые в виде цитируемых PDF. Полевые заметки — реальность на месте: наши сотрудники снимают районы, которые мы оцениваем. Whitepaper — постоянный документ, стоящий за тем и другим."
+    "en": "Research is the desk work — macro models, land sweeps, yield decomposition. Field notes are the ground truth. The whitepaper is the standing document behind both.",
+    "t": "Исследования — кабинетная работа: макромодели, обследования земли, разложение доходности. Полевые заметки — реальность на месте. Whitepaper — постоянный документ, стоящий за тем и другим."
   },
   "publications.kind.fieldNote": {
-    "en": "FIELD NOTE",
-    "t": "ПОЛЕВАЯ ЗАМЕТКА"
+    "en": "Field note",
+    "t": "Полевая заметка"
   },
   "publications.kind.fieldNotes": {
-    "en": "FIELD NOTES",
-    "t": "ПОЛЕВЫЕ ЗАМЕТКИ"
+    "en": "Field notes",
+    "t": "Полевые заметки"
   },
   "publications.kind.research": {
-    "en": "RESEARCH",
-    "t": "ИССЛЕДОВАНИЯ"
+    "en": "Research",
+    "t": "Исследования"
   },
   "publications.kind.whitepaper": {
-    "en": "WHITEPAPER",
-    "t": "WHITEPAPER"
+    "en": "Whitepaper",
+    "t": "Whitepaper"
   },
-  "publications.latestDispatch": {
-    "en": "LATEST DISPATCH",
-    "t": "ПОСЛЕДНИЙ РЕПОРТАЖ"
+  "publications.minutes": {
+    "en": "min",
+    "t": "мин"
+  },
+  "publications.moreResearch": {
+    "en": "More research",
+    "t": "Другие исследования"
   },
   "publications.plate": {
     "en": "Plate {n}",
@@ -1167,25 +1171,25 @@
     "en": "Keyboard shortcuts",
     "t": "Горячие клавиши"
   },
+  "publications.standingDocument": {
+    "en": "Standing document",
+    "t": "Постоянный документ"
+  },
   "publications.stat.fieldNotes": {
-    "en": "{count, plural, one {# FIELD NOTE} other {# FIELD NOTES}}",
-    "t": "{count, plural, one {# ПОЛЕВАЯ ЗАМЕТКА} few {# ПОЛЕВЫЕ ЗАМЕТКИ} many {# ПОЛЕВЫХ ЗАМЕТОК} other {# ПОЛЕВЫЕ ЗАМЕТКИ}}"
+    "en": "{count, plural, one {# field note} other {# field notes}}",
+    "t": "{count, plural, one {# полевая заметка} few {# полевые заметки} many {# полевых заметок} other {# полевой заметки}}"
   },
   "publications.stat.reports": {
-    "en": "{count, plural, one {# REPORT} other {# REPORTS}}",
-    "t": "{count, plural, one {# ОТЧЁТ} few {# ОТЧЁТА} many {# ОТЧЁТОВ} other {# ОТЧЁТА}}"
+    "en": "{count, plural, one {# report} other {# reports}}",
+    "t": "{count, plural, one {# отчёт} few {# отчёта} many {# отчётов} other {# отчёта}}"
   },
   "publications.stat.updated": {
-    "en": "UPDATED {date}",
-    "t": "ОБНОВЛЕНО {date}"
+    "en": "Updated {date}",
+    "t": "Обновлено {date}"
   },
   "publications.stat.whitepapers": {
-    "en": "{count, plural, one {# WHITEPAPER} other {# WHITEPAPERS}}",
-    "t": "{count, plural, one {# WHITEPAPER} few {# WHITEPAPER} many {# WHITEPAPER} other {# WHITEPAPER}}"
-  },
-  "publications.title": {
-    "en": "Field Notes *& Research*",
-    "t": "Полевые заметки *и исследования*"
+    "en": "{count, plural, one {# whitepaper} other {# whitepapers}}",
+    "t": "{count, plural, one {# whitepaper} few {# whitepaper} many {# whitepaper} other {# whitepaper}}"
   },
   "publications.unavailable": {
     "en": "This publication isn’t available right now —",

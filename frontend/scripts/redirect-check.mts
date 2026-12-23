@@ -64,6 +64,8 @@ const apply = (pathname: string) => applyRule(rule, pathname);
 const collapses: [string, string][] = [
   ["/en/status", "/status"],
   ["/en/contact", "/contact"],
+  ["/en/publications/whitepaper", "/publications/whitepaper"],
+  ["/en/whitepaper.pdf", "/whitepaper.pdf"],
   ["/en/terms", "/terms"],
   // Siblings that merely start with a retired root's name are other pages.
   ["/en/teams", "/teams"],
@@ -74,8 +76,6 @@ const collapses: [string, string][] = [
 // first.
 const passesThrough = [
   "/en/team",
-  "/en/publications/whitepaper",
-  "/en/whitepaper.pdf",
   "/en/llms.txt",
 ];
 
@@ -224,7 +224,18 @@ for (const [from, to] of moved) assert.equal(settle(from), to, `${from} should l
 console.log(`dashboard redirects OK — ${moved.length} cases.`);
 
 // The pages that are back: no 404 rule may claim them.
-const restored = ["/contact", "/privacy", "/terms", "/risk"];
+const restored = [
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/risk",
+  "/publications",
+  "/publications/whitepaper",
+  "/publications/some-slug.pdf",
+  "/whitepaper.pdf",
+  "/whitepaper.dark.html",
+  "/whitepaper.light.html",
+];
 
 // Retired pages answer 404 (decision 2026-10-18: no redirect to the landing's
 // host). Next consults redirects() first, then beforeFiles rewrites; a request
@@ -249,10 +260,6 @@ assert.ok(
 );
 
 const retiredBases = [
-  "/publications",
-  "/publications/whitepaper",
-  "/publications/some-slug/cover.jpg",
-  "/publications/some-slug.pdf",
   "/team",
   "/hiring",
   "/hiring/some-role",
@@ -260,11 +267,6 @@ const retiredBases = [
   "/apps/rea/listings",
   "/blogs",
   "/blogs/some-post",
-  "/whitepaper",
-  "/whitepaper.pdf",
-  "/whitepaper.dark.html",
-  "/whitepaper.light.html",
-  "/whitepaper/x",
   "/llms.txt",
 ];
 // The same pages under every locale prefix.

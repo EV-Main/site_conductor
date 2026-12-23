@@ -1056,20 +1056,20 @@
     "t": "{title} — {position} trong {total}"
   },
   "publications.cta.readNote": {
-    "en": "READ THE NOTE",
-    "t": "ĐỌC GHI CHÉP"
+    "en": "Read the note",
+    "t": "Đọc ghi chép"
   },
   "publications.cta.readReport": {
-    "en": "READ THE REPORT",
-    "t": "ĐỌC BÁO CÁO"
+    "en": "Read the report",
+    "t": "Đọc báo cáo"
   },
   "publications.cta.readWhitepaper": {
-    "en": "READ THE WHITEPAPER",
-    "t": "ĐỌC SÁCH TRẮNG"
+    "en": "Read the whitepaper",
+    "t": "Đọc sách trắng"
   },
   "publications.cta.watchNote": {
-    "en": "WATCH THE NOTE",
-    "t": "XEM GHI CHÉP"
+    "en": "Watch the note",
+    "t": "Xem ghi chép"
   },
   "publications.documentInEnglish": {
     "en": "This summary is translated; the report itself is in English.",
@@ -1079,6 +1079,10 @@
     "en": "download the PDF",
     "t": "tải PDF"
   },
+  "publications.downloadWhitepaper": {
+    "en": "Download PDF",
+    "t": "Tải PDF"
+  },
   "publications.empty.filter": {
     "en": "Nothing published under this filter yet.",
     "t": "Chưa có ấn phẩm nào theo bộ lọc này."
@@ -1087,41 +1091,41 @@
     "en": "Nothing matches “{query}”. Clear the search with Esc, or try a place name — most dispatches are titled after one.",
     "t": "Không có kết quả cho “{query}”. Nhấn Esc để xóa tìm kiếm, hoặc thử một địa danh — phần lớn bản tin được đặt tên theo địa danh."
   },
-  "publications.eyebrow": {
-    "en": "EV Investment · Publications",
-    "t": "EV Investment · Ấn phẩm"
-  },
   "publications.filter.all": {
-    "en": "ALL",
-    "t": "TẤT CẢ"
+    "en": "All",
+    "t": "Tất cả"
   },
   "publications.filter.aria": {
     "en": "Filter publications by kind",
     "t": "Lọc ấn phẩm theo loại"
   },
   "publications.intro": {
-    "en": "Three kinds of evidence. Research is the desk work — macro models, land sweeps, yield decomposition, published as citable PDFs. Field notes are the ground truth: our people filming the districts we underwrite. The whitepaper is the standing document behind both.",
-    "t": "Ba loại bằng chứng. Nghiên cứu là công việc bàn giấy — mô hình vĩ mô, khảo sát quỹ đất, phân tách lợi suất, công bố dưới dạng PDF có thể trích dẫn. Ghi chép thực địa là thực tế tại chỗ: đội ngũ của chúng tôi quay lại các khu vực đang thẩm định. Sách trắng là tài liệu nền tảng cho cả hai."
+    "en": "Research is the desk work — macro models, land sweeps, yield decomposition. Field notes are the ground truth. The whitepaper is the standing document behind both.",
+    "t": "Nghiên cứu là công việc bàn giấy — mô hình vĩ mô, khảo sát quỹ đất, phân tách lợi suất. Ghi chép thực địa là thực tế tại chỗ. Sách trắng là tài liệu nền tảng cho cả hai."
   },
   "publications.kind.fieldNote": {
-    "en": "FIELD NOTE",
-    "t": "GHI CHÉP THỰC ĐỊA"
+    "en": "Field note",
+    "t": "Ghi chép thực địa"
   },
   "publications.kind.fieldNotes": {
-    "en": "FIELD NOTES",
-    "t": "GHI CHÉP THỰC ĐỊA"
+    "en": "Field notes",
+    "t": "Ghi chép thực địa"
   },
   "publications.kind.research": {
-    "en": "RESEARCH",
-    "t": "NGHIÊN CỨU"
+    "en": "Research",
+    "t": "Nghiên cứu"
   },
   "publications.kind.whitepaper": {
-    "en": "WHITEPAPER",
-    "t": "SÁCH TRẮNG"
+    "en": "Whitepaper",
+    "t": "Sách trắng"
   },
-  "publications.latestDispatch": {
-    "en": "LATEST DISPATCH",
-    "t": "BẢN TIN MỚI NHẤT"
+  "publications.minutes": {
+    "en": "min",
+    "t": "phút"
+  },
+  "publications.moreResearch": {
+    "en": "More research",
+    "t": "Nghiên cứu khác"
   },
   "publications.plate": {
     "en": "Plate {n}",
@@ -1167,25 +1171,25 @@
     "en": "Keyboard shortcuts",
     "t": "Phím tắt"
   },
+  "publications.standingDocument": {
+    "en": "Standing document",
+    "t": "Tài liệu nền tảng"
+  },
   "publications.stat.fieldNotes": {
-    "en": "{count, plural, one {# FIELD NOTE} other {# FIELD NOTES}}",
-    "t": "{count, plural, other {# GHI CHÉP THỰC ĐỊA}}"
+    "en": "{count, plural, one {# field note} other {# field notes}}",
+    "t": "{count, plural, other {# ghi chép thực địa}}"
   },
   "publications.stat.reports": {
-    "en": "{count, plural, one {# REPORT} other {# REPORTS}}",
-    "t": "{count, plural, other {# BÁO CÁO}}"
+    "en": "{count, plural, one {# report} other {# reports}}",
+    "t": "{count, plural, other {# báo cáo}}"
   },
   "publications.stat.updated": {
-    "en": "UPDATED {date}",
-    "t": "CẬP NHẬT {date}"
+    "en": "Updated {date}",
+    "t": "Cập nhật {date}"
   },
   "publications.stat.whitepapers": {
-    "en": "{count, plural, one {# WHITEPAPER} other {# WHITEPAPERS}}",
-    "t": "{count, plural, other {# SÁCH TRẮNG}}"
-  },
-  "publications.title": {
-    "en": "Field Notes *& Research*",
-    "t": "Ghi chép thực địa *& nghiên cứu*"
+    "en": "{count, plural, one {# whitepaper} other {# whitepapers}}",
+    "t": "{count, plural, other {# sách trắng}}"
   },
   "publications.unavailable": {
     "en": "This publication isn’t available right now —",

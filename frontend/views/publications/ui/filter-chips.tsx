@@ -1,38 +1,23 @@
 "use client";
 
-import { FileText, LayoutGrid, LineChart, MapPin } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import type { PublicationKind } from "@/entities/publication";
 import { cn } from "@/shared/lib/utils";
+import { FOCUS_RING } from "@/shared/ui/focus";
 import { useT } from "@evinvest/i18n/react";
 import type { Translate } from "@evinvest/i18n";
 
 export type KindFilter = PublicationKind | "all";
 
-// The icon restates the kind the label already names, so it is decorative and
-// stays out of the accessible name.
-const chips = (
-  t: Translate
-): { value: KindFilter; label: string; icon: LucideIcon }[] => [
-  {
-    value: "all",
-    label: t("publications.filter.all", "ALL"),
-    icon: LayoutGrid,
-  },
+const tabs = (t: Translate): { value: KindFilter; label: string }[] => [
+  { value: "all", label: t("publications.filter.all", "All") },
+  { value: "research", label: t("publications.kind.research", "Research") },
   {
     value: "field-note",
-    label: t("publications.kind.fieldNotes", "FIELD NOTES"),
-    icon: MapPin,
-  },
-  {
-    value: "research",
-    label: t("publications.kind.research", "RESEARCH"),
-    icon: LineChart,
+    label: t("publications.kind.fieldNotes", "Field notes"),
   },
   {
     value: "whitepaper",
-    label: t("publications.kind.whitepaper", "WHITEPAPER"),
-    icon: FileText,
+    label: t("publications.kind.whitepaper", "Whitepaper"),
   },
 ];
 
@@ -50,33 +35,35 @@ export function FilterChips({
     <div
       role="group"
       aria-label={t("publications.filter.aria", "Filter publications by kind")}
-      className="flex flex-wrap gap-2"
+      className="flex flex-wrap gap-x-5.5 border-b border-border lg:gap-x-10"
     >
-      {chips(t).map(chip => {
-        const Icon = chip.icon;
-        const on = chip.value === value;
+      {tabs(t).map(tab => {
+        const on = tab.value === value;
         // A kind nobody has published yet is a dead control, not a filter.
-        const empty = counts[chip.value] === 0;
+        const empty = counts[tab.value] === 0;
         return (
           <button
-            key={chip.value}
+            key={tab.value}
             type="button"
             aria-pressed={on}
-            disabled={empty}
-            onClick={() => onChange(chip.value)}
+            aria-disabled={empty || undefined}
+            onClick={() => {
+              if (!empty) onChange(tab.value);
+            }}
             className={cn(
-              "inline-flex items-center gap-2 border px-4 py-2.5 font-mono-tech text-[11px] tracking-[0.15em] transition-colors",
+              "-mb-px flex min-h-11 min-w-11 items-baseline gap-1.5 border-b pt-3 pb-3.5 lg:pt-0 lg:pb-4.5",
               on
-                ? "border-primary bg-primary text-on-primary"
-                : "border-ink/16 text-ink/55",
-              // Withheld rather than overridden: a dead control brightening
-              // under the cursor invites the click it is refusing.
-              !on && !empty && "hover:border-ink/40 hover:text-ink",
-              empty && "cursor-not-allowed opacity-35"
+                ? "border-primary-ink text-ink"
+                : empty
+                  ? "cursor-default border-transparent text-ink-soft"
+                  : "border-transparent text-ink-mid hover:text-ink",
+              FOCUS_RING
             )}
           >
-            <Icon aria-hidden className="size-3.5" />
-            {chip.label}
+            <span className="type-nav">{tab.label}</span>
+            <span className="hidden type-label text-ink-soft lg:inline">
+              {counts[tab.value]}
+            </span>
           </button>
         );
       })}

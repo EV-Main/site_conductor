@@ -4,6 +4,9 @@ import { Container } from "@evinvest/uikit";
 
 import { HeaderAction } from "@/shared/ui/header-actions";
 import { RemoteDocument } from "@/shared/mfe";
+import { cn } from "@/shared/lib/utils";
+
+import { FOCUS_RING } from "../focus";
 
 export interface DocumentReaderProps {
   /** sr-only page heading — the doc body supplies its own visible title. */
@@ -65,9 +68,12 @@ export function DocumentReader({
           download
           aria-label={downloadAriaLabel ?? `Download ${title} as PDF`}
           title={downloadLabel ?? "Download PDF"}
-          className="inline-flex shrink-0 items-center border border-primary-ink/30 p-2 text-primary-ink transition-colors hover:border-primary-ink hover:text-ink"
+          className={cn(
+            "inline-flex size-11 shrink-0 items-center justify-center border border-border text-ink-mid transition-colors hover:text-ink",
+            FOCUS_RING
+          )}
         >
-          <FileDown className="size-4" />
+          <FileDown aria-hidden className="size-4" />
         </a>
       </HeaderAction>
 
@@ -77,7 +83,7 @@ export function DocumentReader({
         className={bodyClassName ?? "block"}
         fallback={
           fallback ?? (
-            <Container className="py-24 text-ink/60">
+            <Container className="py-(--band-py) type-body text-ink-mid">
               This document isn’t available right now —{" "}
               <a href={pdfSrc} className="text-primary-ink underline">
                 download the PDF

@@ -258,6 +258,27 @@
   }
 }
 
+/* Some bands of the mockups are ink on paper. The EV palette is single-polarity,
+   so such a band swaps ink and background. The swapped pair is captured one
+   level up, because swapping on one element is a custom property cycle. */
+[data-redesign] {
+  --paper: var(--ink);
+  --on-paper: var(--background);
+}
+
+[data-redesign] [data-surface="paper"] {
+  color-scheme: light;
+  --background: var(--paper);
+  --card: var(--paper);
+  --ink: var(--on-paper);
+  --ink-mid: color-mix(in srgb, var(--on-paper) 82%, transparent);
+  --ink-soft: color-mix(in srgb, var(--on-paper) 65%, transparent);
+  --border: color-mix(in srgb, var(--on-paper) 14%, transparent);
+  /* The fallbacks only satisfy stylelint, which cannot see the uikit palette. */
+  --primary-ink: var(--primary, currentColor);
+  --ring: var(--primary, currentColor);
+}
+
 /* The uikit writes its shadows into the utilities, so there is no theme token to
    zero. This blanks the shadow layer alone and keeps focus rings, which share
    `box-shadow`. */

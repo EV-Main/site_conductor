@@ -1,25 +1,17 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+"use client";
+
 import { localePath, type Locale } from "@evinvest/i18n";
+import { useT } from "@evinvest/i18n/react";
+import { Container } from "@evinvest/uikit";
 
-import {
-  formatPublicationDate,
-  toPlateCover,
-  type Publication,
-} from "@/entities/publication";
+import { toPlateCover, type Publication } from "@/entities/publication";
 import { cn } from "@/shared/lib/utils";
+import { ArrowLink } from "@/shared/ui/arrow-link";
 import { MediaPlate } from "@/shared/ui/media-plate";
-import { translate } from "@/shared/config/i18n";
 
-import { ctaFor, href, kindLabel } from "../model/presentation";
-import { EntryCard } from "./entry-card";
+import { ctaFor, factsOf, href } from "../model/presentation";
 
-/**
- * The newest entry, given the room to be read rather than scanned. Falls back
- * to the ordinary card when the lead has no cover — a document lead in a
- * two-column media layout would leave exactly the picture-shaped hole the card
- * species split exists to avoid.
- */
+/** The newest entry, given the room to be read rather than scanned. */
 export function LeadEntry({
   publication,
   className,
@@ -28,68 +20,63 @@ export function LeadEntry({
 }: {
   publication: Publication;
   className?: string;
-  id?: string;
+  id: string;
   locale: Locale;
 }) {
-  const t = translate(locale);
+  const t = useT();
   const cover = toPlateCover(publication);
-  if (!cover) {
-    return (
-      <EntryCard
-        publication={publication}
-        className={className}
-        id={id}
-        locale={locale}
-      />
-    );
-  }
+  const facts = factsOf(publication, locale, t);
+  const { author, role, quote } = publication;
 
   return (
-    <article
-      id={id}
-      className={cn("grid gap-8 lg:grid-cols-12 lg:gap-10", className)}
-    >
-      <div className="lg:col-span-7">
-        <MediaPlate
-          cover={cover}
-          size="wide"
-          caption={publication.cover?.caption}
-          plateLabel={t("publications.plate", "Plate {n}", { n: "01" })}
-        />
-      </div>
-      <div className="flex flex-col lg:col-span-5">
-        <div className="flex items-center justify-between gap-4 font-mono-tech text-[11px] tracking-[0.19em]">
-          <span className="flex items-center gap-2.5 text-primary-ink">
-            <span aria-hidden className="size-[7px] bg-primary-ink" />
-            {t("publications.latestDispatch", "LATEST DISPATCH")}
-          </span>
-          <span className="text-ink/40">
-            {formatPublicationDate(publication.date, "long", locale)}
-          </span>
-        </div>
-        <h2 className="mt-5 font-serif-display text-3xl leading-tight font-bold text-white sm:text-4xl">
-          {publication.title}
-        </h2>
-        <p className="mt-4 flex-1 leading-relaxed font-light text-ink/70">
-          {publication.dek}
-        </p>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-5">
-          {publication.author && (
-            <span className="font-mono-tech text-[10px] tracking-[0.14em] text-ink/45 uppercase">
-              {publication.author}
-              {publication.role ? ` · ${publication.role}` : ""}
-            </span>
+    <Container className="pt-10 lg:pt-18">
+      <article
+        id={id}
+        className={cn(
+          "grid grid-cols-(--layout-cols) items-start gap-x-(--layout-gap) gap-y-7",
+          className
+        )}
+      >
+        <div className="col-span-full flex min-w-0 flex-col items-start gap-4 lg:col-span-7 lg:gap-6">
+          <p className="type-label text-ink-soft">
+            {facts.kind}
+            {facts.category && (
+              <span className="hidden lg:inline"> · {facts.category}</span>
+            )}
+            {" · "}
+            {facts.date}
+            {facts.pages && ` · ${facts.pages}`}
+            {facts.minutes && (
+              <span className="hidden lg:inline"> · {facts.minutes}</span>
+            )}
+          </p>
+          <h2 className="w-full type-h1 break-words text-ink">{publication.title}</h2>
+          <p className="type-body text-ink-mid">{publication.dek}</p>
+          {author && (
+            <p className="type-caption text-ink-soft">
+              {role ? `${author} · ${role}` : author}
+            </p>
           )}
-          <Link
+          <ArrowLink
             href={localePath(locale, href(publication))}
-            className="inline-flex items-center gap-2 bg-primary px-5 py-3 font-mono-tech text-[11px] tracking-[0.15em] text-on-primary transition-colors hover:bg-ink hover:text-brand"
+            className="pt-4 lg:pt-0"
           >
             {ctaFor(publication, t)}
-            <ArrowRight aria-hidden className="size-3.5" />
-          </Link>
+          </ArrowLink>
         </div>
-        <span className="sr-only">{kindLabel(publication.kind, t)}</span>
-      </div>
-    </article>
+        {(cover || quote) && (
+          <div className="col-span-full flex min-w-0 flex-col gap-7 lg:col-span-4 lg:col-start-9">
+            {cover && (
+              <MediaPlate cover={cover} caption={publication.cover?.caption} />
+            )}
+            {quote && (
+              <blockquote className="border-t border-border pt-5 type-h3 text-ink-mid lg:pt-8">
+                <q>{quote}</q>
+              </blockquote>
+            )}
+          </div>
+        )}
+      </article>
+    </Container>
   );
 }
