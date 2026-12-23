@@ -54,7 +54,7 @@ export default async function Page({
         name={t("whitepaper.name", "Whitepaper")}
         description={t(
           "meta.whitepaper.description",
-          "The EV Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam."
+          "The Expected Value Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam."
         )}
         trail={[
           {
@@ -68,13 +68,16 @@ export default async function Page({
         ]}
       />
       <DocumentReader
-        title={t("whitepaper.title", "EV Investment Whitepaper")}
+        title={t("whitepaper.title", "Expected Value Investment Whitepaper")}
         downloadLabel={t("publications.downloadPdf", "download the PDF")}
         downloadAriaLabel={t(
           "document.downloadAria",
           "Download {title} as PDF",
           {
-            title: t("whitepaper.title", "EV Investment Whitepaper"),
+            title: t(
+              "whitepaper.title",
+              "Expected Value Investment Whitepaper"
+            ),
           }
         )}
         htmlSrc="/whitepaper.dark.html"

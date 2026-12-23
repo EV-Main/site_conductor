@@ -17,7 +17,7 @@ export const termsDocument = (t: Translate): LegalDocument => ({
   title: t("legal.terms.title", "Terms of Service"),
   lede: t(
     "legal.terms.lede",
-    "The agreement between you and EV Investment for using this website and the investor cabinet."
+    "The agreement between you and Expected Value Investment for using this website and the investor cabinet."
   ),
   sections: [
     {
@@ -26,7 +26,7 @@ export const termsDocument = (t: Translate): LegalDocument => ({
         "Who we are and what these terms cover"
       ),
       paragraphs: [
-        "These Terms of Service (the “Terms”) are an agreement between you and EV Investment Fund Ltd., registration number 4100000000, incorporated in Vietnam with its registered address at 01 Nguyễn Tất Thành, Quy Nhơn, Gia Lai 590000, Vietnam (“EV Investment”, “we”, “us”). Regulatory status: EV Investment does not hold a financial services licence.",
+        "These Terms of Service (the “Terms”) are an agreement between you and Expected Value Investment Ltd., registration number 4100000000, incorporated in Vietnam with its registered address at 01 Nguyễn Tất Thành, Quy Nhơn, Gia Lai 590000, Vietnam (“EV Investment”, “we”, “us”). Regulatory status: EV Investment does not hold a financial services licence.",
         "They apply to the public website at evinvest.ltd and to the investor cabinet reached from it (together, the “Platform”). By creating an account or using the Platform you accept these Terms. Subscription to any fund is additionally governed by that fund’s offering documents, which prevail over these Terms where they conflict.",
       ],
     },

@@ -6,11 +6,13 @@ export function DirectionSlide({
   eyebrow,
   title,
   body,
+  action,
 }: {
   image: string;
   eyebrow: string;
   title: ReactNode;
   body: string;
+  action?: ReactNode;
 }) {
   return (
     <article>
@@ -28,8 +30,9 @@ export function DirectionSlide({
           <h3 className="type-h2 lg:type-h1">{title}</h3>
         </div>
       </div>
-      <div className="relative bg-secondary px-5 pt-5 pb-6 lg:-mt-20 lg:w-170 lg:max-w-full lg:px-12 lg:py-10">
+      <div className="relative flex flex-col items-start gap-6 bg-secondary px-5 pt-5 pb-6 lg:-mt-20 lg:w-170 lg:max-w-full lg:px-12 lg:py-10">
         <p className="type-body text-ink-mid lg:type-lead">{body}</p>
+        {action}
       </div>
     </article>
   );

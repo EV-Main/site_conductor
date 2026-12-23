@@ -451,6 +451,10 @@
     "en": "02 — Trading",
     "t": "02 — Handel"
   },
+  "home.directions.trading.link": {
+    "en": "Read the strategy note",
+    "t": "Strategienotiz lesen"
+  },
   "home.directions.trading.title": {
     "en": "Trading.",
     "t": "Handel."
@@ -502,6 +506,10 @@
   "home.facts.strategy.value": {
     "en": "Rentals",
     "t": "Vermietung"
+  },
+  "home.hero.cabinet": {
+    "en": "Open the cabinet",
+    "t": "Zum Anlegerbereich"
   },
   "home.hero.evNote": {
     "en": "expected value",
@@ -796,8 +804,8 @@
     "t": "Was wir erheben"
   },
   "legal.privacy.lede": {
-    "en": "What personal data EV Investment collects, why, who processes it, and the rights you have over it.",
-    "t": "Welche personenbezogenen Daten EV Investment erhebt, warum, wer sie verarbeitet und welche Rechte Sie daran haben."
+    "en": "What personal data Expected Value Investment collects, why, who processes it, and the rights you have over it.",
+    "t": "Welche personenbezogenen Daten Expected Value Investment erhebt, warum, wer sie verarbeitet und welche Rechte Sie daran haben."
   },
   "legal.privacy.purposes.title": {
     "en": "Why we use it",
@@ -844,8 +852,8 @@
     "t": "Stablecoin, Netzwerk und Verwahrung"
   },
   "legal.risk.lede": {
-    "en": "What can go wrong with an investment through EV Investment. Read it before you subscribe.",
-    "t": "Was bei einer Anlage über EV Investment schiefgehen kann. Vor der Zeichnung lesen."
+    "en": "What can go wrong with an investment through Expected Value Investment. Read it before you subscribe.",
+    "t": "Was bei einer Anlage über Expected Value Investment schiefgehen kann. Vor der Zeichnung lesen."
   },
   "legal.risk.liquidity.title": {
     "en": "Liquidity and redemption",
@@ -892,8 +900,8 @@
     "t": "Änderungen, anwendbares Recht und Streitigkeiten"
   },
   "legal.terms.lede": {
-    "en": "The agreement between you and EV Investment for using this website and the investor cabinet.",
-    "t": "Die Vereinbarung zwischen Ihnen und EV Investment über die Nutzung dieser Website und des Anlegerbereichs."
+    "en": "The agreement between you and Expected Value Investment for using this website and the investor cabinet.",
+    "t": "Die Vereinbarung zwischen Ihnen und Expected Value Investment über die Nutzung dieser Website und des Anlegerbereichs."
   },
   "legal.terms.liability.title": {
     "en": "Liability",
@@ -924,8 +932,8 @@
     "t": "Identitätsprüfung"
   },
   "meta.contact.description": {
-    "en": "Contact EV Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City.",
-    "t": "Kontaktieren Sie EV Investment per Formular oder E-Mail. Büros in Quy Nhơn und Ho-Chi-Minh-Stadt."
+    "en": "Contact Expected Value Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City.",
+    "t": "Kontaktieren Sie Expected Value Investment per Formular oder E-Mail. Büros in Quy Nhơn und Ho-Chi-Minh-Stadt."
   },
   "meta.contact.title": {
     "en": "Contact",
@@ -948,8 +956,8 @@
     "t": "Küstenimmobilien in Quy Nhon, Vietnam"
   },
   "meta.privacy.description": {
-    "en": "What personal data EV Investment collects, why, who processes it, and your rights over it.",
-    "t": "Welche personenbezogenen Daten EV Investment erhebt, warum, wer sie verarbeitet und Ihre Rechte daran."
+    "en": "What personal data Expected Value Investment collects, why, who processes it, and your rights over it.",
+    "t": "Welche personenbezogenen Daten Expected Value Investment erhebt, warum, wer sie verarbeitet und Ihre Rechte daran."
   },
   "meta.privacy.title": {
     "en": "Privacy Policy",
@@ -960,16 +968,16 @@
     "t": "Publikation nicht gefunden"
   },
   "meta.publications.description": {
-    "en": "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from EV Investment.",
-    "t": "Research, Feldnotizen und das Whitepaper von EV Investment zu Vietnams Küstenimmobilien."
+    "en": "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from Expected Value Investment.",
+    "t": "Research, Feldnotizen und das Whitepaper von Expected Value Investment zu Vietnams Küstenimmobilien."
   },
   "meta.publications.title": {
     "en": "Publications",
     "t": "Publikationen"
   },
   "meta.risk.description": {
-    "en": "The risks of investing through EV Investment — read before subscribing.",
-    "t": "Die Risiken einer Anlage über EV Investment — vor der Zeichnung lesen."
+    "en": "The risks of investing through Expected Value Investment — read before subscribing.",
+    "t": "Die Risiken einer Anlage über Expected Value Investment — vor der Zeichnung lesen."
   },
   "meta.risk.title": {
     "en": "Risk Disclosure",
@@ -984,8 +992,8 @@
     "t": "Team"
   },
   "meta.terms.description": {
-    "en": "The terms on which EV Investment provides its website and investor cabinet.",
-    "t": "Die Bedingungen, zu denen EV Investment seine Website und den Anlegerbereich bereitstellt."
+    "en": "The terms on which Expected Value Investment provides its website and investor cabinet.",
+    "t": "Die Bedingungen, zu denen Expected Value Investment seine Website und den Anlegerbereich bereitstellt."
   },
   "meta.terms.title": {
     "en": "Terms of Service",
@@ -1000,8 +1008,8 @@
     "t": "{title} — Karriere"
   },
   "meta.whitepaper.description": {
-    "en": "The EV Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam.",
-    "t": "Das Whitepaper von EV Investment: die grundlegende These zu Küstenimmobilien in Quy Nhơn, Vietnam."
+    "en": "The Expected Value Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam.",
+    "t": "Das Whitepaper von Expected Value Investment: die grundlegende These zu Küstenimmobilien in Quy Nhơn, Vietnam."
   },
   "meta.whitepaper.title": {
     "en": "Whitepaper",
@@ -1476,7 +1484,7 @@
     "t": "Whitepaper"
   },
   "whitepaper.title": {
-    "en": "EV Investment Whitepaper",
-    "t": "EV Investment Whitepaper"
+    "en": "Expected Value Investment Whitepaper",
+    "t": "Expected Value Investment Whitepaper"
   }
 }

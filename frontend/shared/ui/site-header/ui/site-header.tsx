@@ -28,15 +28,23 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const mainLabel = t("chrome.header.mainNav", "Main");
   return (
     <header>
-      {/* Equal side columns keep the nav centred with or without actions. */}
-      <Container className="flex h-16 items-center justify-between gap-4 lg:grid lg:h-24 lg:grid-cols-[1fr_auto_1fr]">
+      {/* Equal side columns keep the nav centred. */}
+      <Container
+        className={cn(
+          "flex h-16 items-center justify-between gap-4 lg:grid lg:h-24 lg:grid-cols-[1fr_auto_1fr]",
+          // Full logo and both actions fill the bar: equal side columns would
+          // leave "Investor login" closer to the nav than its own items are.
+          crowded &&
+            "xl:grid-cols-[auto_auto_auto] min-[90rem]:grid-cols-[1fr_auto_1fr]"
+        )}
+      >
         <HomeLink locale={locale} fullFrom={crowded ? "xl" : "lg"} />
         <nav aria-label={mainLabel} className="hidden lg:block">
           <NavLinks
             items={primary}
             className={cn(
               "flex gap-5",
-              crowded ? "min-[90rem]:gap-9" : "xl:gap-9"
+              crowded ? "xl:gap-4 min-[90rem]:gap-9" : "xl:gap-9"
             )}
             linkClassName={cn(
               "inline-block py-2 type-nav text-ink-mid hover:text-ink aria-[current=page]:text-ink",

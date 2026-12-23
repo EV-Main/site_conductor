@@ -32,18 +32,20 @@ export function NavLinks({
   // reports the rewritten path. splitLocalePath strips only the non-default
   // locales, so the default prefix is stripped here.
   const current = withoutDefaultLocale(splitLocalePath(usePathname()).path);
+  // Only the closest match: "Strategy" is a page under "Publications".
+  const [active] = items
+    .map(item => item.path)
+    .filter(path => current === path || current.startsWith(`${path}/`))
+    .sort((a, b) => b.length - a.length);
   return (
     <ul className={className}>
       {items.map(item => (
-        <li key={item.path}>
+        // Two entries can share a target, so the path is not a key.
+        <li key={item.label}>
           <Link
             href={item.href}
             onClick={onNavigate}
-            aria-current={
-              current === item.path || current.startsWith(`${item.path}/`)
-                ? "page"
-                : undefined
-            }
+            aria-current={item.path === active ? "page" : undefined}
             className={linkClassName}
           >
             {item.label}

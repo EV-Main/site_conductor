@@ -16,7 +16,7 @@ export const SITE_URL = (
 
 export const SITE = {
   url: SITE_URL,
-  name: "EV Investment Fund",
+  name: "Expected Value Investment",
   shortName: "EV Invest",
   alternateName: "Quy Nhon Fund",
   tagline: "Coastal real estate in Quy Nhon, Vietnam",
@@ -49,6 +49,10 @@ export const SITE = {
   // sameAs — the bridge to Google's Knowledge Graph. Add LinkedIn / Crunchbase / X.
   sameAs: [] as string[],
 } as const;
+
+// The investor cabinet is a separate origin, and it has no separate sign-up
+// state: "Investor login", "Open an account" and "Open the cabinet" all go here.
+export const CABINET_LOGIN_URL = "https://invest.evinvest.ltd/cabinet?login";
 
 // ── Offices ────────────────────────────────────────────────────────────────
 // Two physical locations (LocalBusiness JSON-LD + footer NAP). Keep byte-identical

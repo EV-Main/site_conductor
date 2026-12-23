@@ -451,6 +451,10 @@
     "en": "02 — Trading",
     "t": "02 — Трейдинг"
   },
+  "home.directions.trading.link": {
+    "en": "Read the strategy note",
+    "t": "Читать о стратегии"
+  },
   "home.directions.trading.title": {
     "en": "Trading.",
     "t": "Трейдинг."
@@ -502,6 +506,10 @@
   "home.facts.strategy.value": {
     "en": "Rentals",
     "t": "Аренда"
+  },
+  "home.hero.cabinet": {
+    "en": "Open the cabinet",
+    "t": "Открыть кабинет"
   },
   "home.hero.evNote": {
     "en": "expected value",
@@ -796,8 +804,8 @@
     "t": "Что мы собираем"
   },
   "legal.privacy.lede": {
-    "en": "What personal data EV Investment collects, why, who processes it, and the rights you have over it.",
-    "t": "Какие персональные данные собирает EV Investment, зачем, кто их обрабатывает и какие права у вас есть."
+    "en": "What personal data Expected Value Investment collects, why, who processes it, and the rights you have over it.",
+    "t": "Какие персональные данные собирает Expected Value Investment, зачем, кто их обрабатывает и какие права у вас есть."
   },
   "legal.privacy.purposes.title": {
     "en": "Why we use it",
@@ -844,8 +852,8 @@
     "t": "Стейблкоин, сеть и хранение"
   },
   "legal.risk.lede": {
-    "en": "What can go wrong with an investment through EV Investment. Read it before you subscribe.",
-    "t": "Что может пойти не так при инвестировании через EV Investment. Прочитайте до подписки."
+    "en": "What can go wrong with an investment through Expected Value Investment. Read it before you subscribe.",
+    "t": "Что может пойти не так при инвестировании через Expected Value Investment. Прочитайте до подписки."
   },
   "legal.risk.liquidity.title": {
     "en": "Liquidity and redemption",
@@ -892,8 +900,8 @@
     "t": "Изменения, применимое право и споры"
   },
   "legal.terms.lede": {
-    "en": "The agreement between you and EV Investment for using this website and the investor cabinet.",
-    "t": "Соглашение между вами и EV Investment об использовании этого сайта и кабинета инвестора."
+    "en": "The agreement between you and Expected Value Investment for using this website and the investor cabinet.",
+    "t": "Соглашение между вами и Expected Value Investment об использовании этого сайта и кабинета инвестора."
   },
   "legal.terms.liability.title": {
     "en": "Liability",
@@ -924,8 +932,8 @@
     "t": "Проверка личности"
   },
   "meta.contact.description": {
-    "en": "Contact EV Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City.",
-    "t": "Свяжитесь с EV Investment через форму или по почте. Офисы в Куинёне и Хошимине."
+    "en": "Contact Expected Value Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City.",
+    "t": "Свяжитесь с Expected Value Investment через форму или по почте. Офисы в Куинёне и Хошимине."
   },
   "meta.contact.title": {
     "en": "Contact",
@@ -948,8 +956,8 @@
     "t": "Прибрежная недвижимость в Куинёне, Вьетнам"
   },
   "meta.privacy.description": {
-    "en": "What personal data EV Investment collects, why, who processes it, and your rights over it.",
-    "t": "Какие персональные данные собирает EV Investment, зачем, кто их обрабатывает и ваши права на них."
+    "en": "What personal data Expected Value Investment collects, why, who processes it, and your rights over it.",
+    "t": "Какие персональные данные собирает Expected Value Investment, зачем, кто их обрабатывает и ваши права на них."
   },
   "meta.privacy.title": {
     "en": "Privacy Policy",
@@ -960,16 +968,16 @@
     "t": "Публикация не найдена"
   },
   "meta.publications.description": {
-    "en": "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from EV Investment.",
-    "t": "Исследования, полевые заметки и whitepaper о прибрежной недвижимости Вьетнама от EV Investment."
+    "en": "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from Expected Value Investment.",
+    "t": "Исследования, полевые заметки и whitepaper о прибрежной недвижимости Вьетнама от Expected Value Investment."
   },
   "meta.publications.title": {
     "en": "Publications",
     "t": "Публикации"
   },
   "meta.risk.description": {
-    "en": "The risks of investing through EV Investment — read before subscribing.",
-    "t": "Риски инвестирования через EV Investment — прочитайте до подписки."
+    "en": "The risks of investing through Expected Value Investment — read before subscribing.",
+    "t": "Риски инвестирования через Expected Value Investment — прочитайте до подписки."
   },
   "meta.risk.title": {
     "en": "Risk Disclosure",
@@ -984,8 +992,8 @@
     "t": "Команда"
   },
   "meta.terms.description": {
-    "en": "The terms on which EV Investment provides its website and investor cabinet.",
-    "t": "Условия, на которых EV Investment предоставляет свой сайт и кабинет инвестора."
+    "en": "The terms on which Expected Value Investment provides its website and investor cabinet.",
+    "t": "Условия, на которых Expected Value Investment предоставляет свой сайт и кабинет инвестора."
   },
   "meta.terms.title": {
     "en": "Terms of Service",
@@ -1000,8 +1008,8 @@
     "t": "{title} — Вакансии"
   },
   "meta.whitepaper.description": {
-    "en": "The EV Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam.",
-    "t": "Whitepaper EV Investment: основной тезис о прибрежной недвижимости в Куинёне, Вьетнам."
+    "en": "The Expected Value Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam.",
+    "t": "Whitepaper Expected Value Investment: основной тезис о прибрежной недвижимости в Куинёне, Вьетнам."
   },
   "meta.whitepaper.title": {
     "en": "Whitepaper",
@@ -1476,7 +1484,7 @@
     "t": "Белая книга"
   },
   "whitepaper.title": {
-    "en": "EV Investment Whitepaper",
-    "t": "Белая книга EV Investment"
+    "en": "Expected Value Investment Whitepaper",
+    "t": "Белая книга Expected Value Investment"
   }
 }
