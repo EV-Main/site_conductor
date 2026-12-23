@@ -10,7 +10,5 @@ export default async function Page({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  return (
-<HomeView locale={locale as Locale} />
-  );
+  return <HomeView locale={locale as Locale} />;
 }
