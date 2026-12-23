@@ -6,8 +6,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 // without a tag runs in no project (playwright.config.ts).
 
 // A click before hydration does nothing, so it is repeated until it has an
-// effect. Not `networkidle`: on a production build the header's prefetches of
-// the retired (404) pages never finish.
+// effect.
 async function clickUntilVisible(button: Locator, effect: Locator) {
   await expect(async () => {
     await button.click({ timeout: 1000 });
@@ -226,4 +225,43 @@ test.describe("search indexing", () => {
       ).toEqual([]);
     }
   );
+
+  for (const page of ["/publications", "/team", "/hiring"]) {
+    test(
+      `should list ${page} in the sitemap with its language alternates`,
+      { tag: "@desktop" },
+      async ({ request }) => {
+        const response = await request.get("/sitemap.xml");
+        expect(response.status()).toBe(200);
+        const entries = [
+          ...(await response.text()).matchAll(/<url>([\s\S]*?)<\/url>/g),
+        ].map(([, entry]) => ({
+          path: new URL(entry.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? "").pathname,
+          alternates: Object.fromEntries(
+            [...entry.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map(
+              ([, language, href]) => [language, new URL(href).pathname]
+            )
+          ),
+        }));
+        const alternates = {
+          en: page,
+          ru: `/ru${page}`,
+          vi: `/vi${page}`,
+          fr: `/fr${page}`,
+          de: `/de${page}`,
+          "x-default": page,
+        };
+
+        for (const path of [
+          page,
+          `/ru${page}`,
+          `/vi${page}`,
+          `/fr${page}`,
+          `/de${page}`,
+        ]) {
+          expect(entries).toContainEqual({ path, alternates });
+        }
+      }
+    );
+  }
 });
