@@ -33,8 +33,8 @@ code into the client bundle):
 
 - **`children` / props slot** — a Client Component renders `{children}`; the
   Server Component passes server-rendered elements in.
-  Example: `ExperimentTracker` (client) wraps the server-rendered variant in
-  `entities/team/ui/leadership-intro.tsx`.
+  Example: `Stagger` (client) wraps the server-rendered member cards in
+  `views/home/ui/leadership.tsx`.
 - **Extract the interactive leaf** — pull just the handler into a tiny client
   component and render it from the server parent.
 

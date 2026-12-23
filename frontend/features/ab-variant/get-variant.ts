@@ -1,3 +1,4 @@
+import type { ExperimentConfig } from "@evinvest/experiments";
 import { getVariant as readVariant } from "@evinvest/experiments/next";
 import {
   experiments,
@@ -21,7 +22,9 @@ export function getVariant<K extends ExperimentKey>(
   key: K,
 ): Promise<Variant<K>> {
   if (config.isProduction) {
-    return Promise.resolve(experiments[key].variants[0] as Variant<K>);
+    // Widened: with no experiment registered, the literal type has no entries.
+    const registry: ExperimentConfig = experiments;
+    return Promise.resolve(registry[key]?.variants[0] as Variant<K>);
   }
   return readVariant(experiments, key);
 }
