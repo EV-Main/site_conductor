@@ -76,8 +76,8 @@ Other EV surfaces compose at runtime through `frontend/shared/mfe`, never via
 and [`frontend/README.md`](./frontend/README.md).
 
 - **Document remotes (`RemoteDocument`)** — `/whitepaper` and `/blogs/[slug]`
-  are static HTML from the sibling typst repos. Blog injects into light DOM
-  (SSR'd, host-styled); whitepaper mounts in a shadow root (ships its own CSS).
+  are static HTML from the sibling typst repos, injected into light DOM
+  (SSR'd, host-styled).
   Unloadable doc → PDF-link fallback.
 
 
