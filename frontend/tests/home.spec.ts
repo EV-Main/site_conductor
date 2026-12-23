@@ -143,6 +143,26 @@ test(
   }
 );
 
+// The files keep their source name in the URL, which the first assertion
+// relies on: without it the second one could not fail.
+test(
+  "should load no Playfair font file",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    const fonts: string[] = [];
+    page.on("request", request => {
+      if (request.resourceType() === "font") fonts.push(request.url());
+    });
+
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => document.fonts.ready);
+
+    expect(fonts.filter(url => /SourceSerif/i.test(url))).not.toEqual([]);
+    expect(fonts.filter(url => /playfair/i.test(url))).toEqual([]);
+  }
+);
+
 // Indexing does not depend on the viewport, so one project is enough.
 test(
   "should list the home page in the sitemap with its language alternates",

@@ -105,9 +105,10 @@ test(
   async ({ page }) => {
     await gotoShellPage(page, "/contact");
 
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Let's talk."
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Contact");
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Let's talk." })
+    ).toBeVisible();
     for (const name of ["Your name", "Email", "Message"]) {
       await expect(page.getByRole("textbox", { name })).toHaveValue("");
     }
