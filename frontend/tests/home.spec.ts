@@ -137,24 +137,100 @@ test(
   }
 );
 
+for (const width of [390, 320]) {
+  test.describe(`at ${width} px`, () => {
+    test.use({ viewport: { width, height: 844 } });
+
+    test(
+      "should not scroll sideways on a phone",
+      { tag: "@mobile" },
+      async ({ page }) => {
+        await page.goto("/");
+        await page.evaluate(() => document.fonts.ready);
+        // The drawn terrain label means the client has laid the page out.
+        await expect(page.getByRole("main").locator("[data-on]")).toBeVisible({
+          timeout: 15_000,
+        });
+
+        // Against the configured width, not `clientWidth`: a phone viewport
+        // grows to fit overflowing content.
+        await expect
+          .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+          .toBeLessThanOrEqual(width);
+      }
+    );
+  });
+}
+
 test(
-  "should not scroll sideways on a phone",
-  { tag: "@mobile" },
+  'should show no "As of" date on the home page',
+  { tag: ["@desktop", "@mobile"] },
   async ({ page }) => {
     await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-    // The drawn terrain label means the client has laid the page out.
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+
+    await expect(main.getByText(/\bAs of\b/)).toHaveCount(0);
+  }
+);
+
+test.describe("research list", () => {
+  const TAIL_RISK_DEK = /^The four exposures we model/;
+  const YIELD_DEK = /^Operating data from eleven coastal estates/;
+
+  const research = (page: Page) =>
+    page.getByRole("region", { name: "From the research desk." });
+  const row = (page: Page, title: string) =>
+    research(page).getByRole("link", { name: title });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+    // The drawn terrain label means the client has hydrated the page.
     await expect(page.getByRole("main").locator("[data-on]")).toBeVisible({
       timeout: 15_000,
     });
+  });
 
-    // Against the configured width, not `clientWidth`: a phone viewport grows
-    // to fit overflowing content.
-    await expect
-      .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
-      .toBeLessThanOrEqual(390);
-  }
-);
+  // The panel is `aria-hidden`, so its text is located by text and not by role.
+  test(
+    "should show the focused report in the preview panel and add no tab stop",
+    { tag: "@desktop" },
+    async ({ page }) => {
+      const section = research(page);
+      await row(page, "Vietnam Coastal Macro Report 2026").focus();
+
+      await page.keyboard.press("Tab");
+
+      await expect(row(page, "Vietnam Tail Risk Analysis")).toBeFocused();
+      await expect(section.getByText(TAIL_RISK_DEK)).toBeVisible();
+      await expect(section.getByText(YIELD_DEK)).toBeHidden();
+
+      await page.keyboard.press("Tab");
+
+      await expect(
+        row(page, "Post-Pandemic Hospitality Yield Shifts")
+      ).toBeFocused();
+      await expect(section.getByText(YIELD_DEK)).toBeVisible();
+      await expect(section.getByText(TAIL_RISK_DEK)).toBeHidden();
+
+      await page.keyboard.press("Tab");
+
+      // The panel's link comes after the rows and would be next if it were a
+      // tab stop.
+      await expect(page.locator(":focus")).toHaveCount(1);
+      await expect(section.locator(":focus")).toHaveCount(0);
+    }
+  );
+
+  test(
+    "should be a plain list without the preview panel on a phone",
+    { tag: "@mobile" },
+    async ({ page }) => {
+      await expect(row(page, "Vietnam Tail Risk Analysis")).toBeVisible();
+      await expect(research(page).getByText(TAIL_RISK_DEK)).toBeHidden();
+    }
+  );
+});
 
 // The files keep their source name in the URL, which the first assertion
 // relies on: without it the second one could not fail.

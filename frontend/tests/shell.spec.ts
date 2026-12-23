@@ -265,6 +265,70 @@ for (const { home, nav, strategy, others, whitepaper } of STRATEGY) {
 }
 
 test(
+  "should focus the first invalid field when the contact form is submitted",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await page.goto("/contact");
+    const name = page.getByRole("textbox", { name: "Your name" });
+    const email = page.getByRole("textbox", { name: "Email" });
+    const submit = page.getByRole("button", { name: "Send message" });
+
+    await clickUntilVisible(submit, page.getByRole("alert").first());
+
+    await expect(name).toBeFocused();
+    await expect(name).toHaveAccessibleDescription(
+      "Name must be at least 2 characters."
+    );
+
+    await name.fill("Jane Doe");
+    await submit.click();
+
+    await expect(email).toBeFocused();
+    await expect(email).toHaveAccessibleDescription(
+      "Enter a valid email address."
+    );
+  }
+);
+
+// Below lg the header is sticky, so it can be used from the middle of a page
+// without scrolling back first.
+test(
+  "should open a header link at the top and restore the scroll on Back",
+  { tag: "@mobile" },
+  async ({ page }) => {
+    const scrollY = () => page.evaluate(() => window.scrollY);
+    await page.goto("/");
+    // The drawn terrain label means the client has hydrated the page.
+    await expect(page.getByRole("main").locator("[data-on]")).toBeVisible({
+      timeout: 15_000,
+    });
+    await page.evaluate(() =>
+      window.scrollTo({ top: 1500, behavior: "instant" })
+    );
+    await expect.poll(scrollY).toBe(1500);
+    const menu = page.getByRole("dialog", { name: "Site menu" });
+    // Not `click()`: it first scrolls the sticky button out of the page's
+    // `scroll-padding-top`, which moves the position under test. A tap does not.
+    await page
+      .getByRole("button", { name: "Menu", exact: true })
+      .dispatchEvent("click");
+
+    await menu.getByRole("link", { name: "Contact" }).click();
+
+    await expect(page).toHaveURL("/contact");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Contact" })
+    ).toBeVisible();
+    await expect.poll(scrollY).toBe(0);
+
+    await page.goBack();
+
+    await expect(page).toHaveURL("/");
+    await expect.poll(scrollY).toBe(1500);
+  }
+);
+
+test(
   "should move focus to main through the skip link",
   { tag: ["@desktop", "@mobile"] },
   async ({ page }) => {
