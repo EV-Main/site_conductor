@@ -30,30 +30,32 @@ export function TourNote({ copy, index, onSelect }: TourPartProps) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-6 self-stretch pt-2">
+          {/* Both stay at the ends, with `aria-disabled`: a removed or
+              `disabled` button drops the focus out of the dialog. */}
           <button
             type="button"
-            disabled={index === 0}
-            onClick={() => onSelect(index - 1)}
+            aria-disabled={index === 0}
+            onClick={() => index > 0 && onSelect(index - 1)}
             className={cn(
-              "min-h-11 cursor-pointer type-nav text-ink-mid disabled:cursor-default disabled:text-ink-soft",
+              "min-h-11 cursor-pointer type-nav text-ink-mid aria-disabled:cursor-default aria-disabled:text-ink-soft",
               FOCUS_RING
             )}
           >
             <span aria-hidden>← </span>
             {copy.previous}
           </button>
-          {next && (
-            <button
-              type="button"
-              onClick={() => onSelect(index + 1)}
-              className={cn(
-                "min-h-11 cursor-pointer border-b border-primary-ink type-nav text-ink",
-                FOCUS_RING
-              )}
-            >
-              {copy.next}: {next.short} <span aria-hidden>→</span>
-            </button>
-          )}
+          <button
+            type="button"
+            aria-disabled={!next}
+            onClick={() => next && onSelect(index + 1)}
+            className={cn(
+              "min-h-11 cursor-pointer border-b border-primary-ink type-nav text-ink aria-disabled:cursor-default aria-disabled:border-border aria-disabled:text-ink-soft",
+              FOCUS_RING
+            )}
+          >
+            {copy.next}
+            {next && `: ${next.short}`} <span aria-hidden>→</span>
+          </button>
         </div>
       </div>
       <div className="flex flex-col gap-4 lg:col-span-full lg:flex-row lg:items-center lg:justify-between lg:pt-2">

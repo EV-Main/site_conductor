@@ -8,7 +8,7 @@ import { FOCUS_RING } from "./focus";
 
 const SWIPE_PX = 48;
 const ARROW =
-  "flex size-11 cursor-pointer items-center justify-center border border-ink-soft type-nav text-ink disabled:cursor-default disabled:border-border disabled:text-ink-soft";
+  "flex size-11 cursor-pointer items-center justify-center border border-ink-soft type-nav text-ink aria-disabled:cursor-default aria-disabled:border-border aria-disabled:text-ink-soft";
 const two = (n: number) => String(n).padStart(2, "0");
 
 /**
@@ -81,7 +81,8 @@ export function PeekCarousel({
           type="button"
           className={cn(ARROW, FOCUS_RING)}
           aria-label={labels.previous}
-          disabled={index === 0}
+          // Not `disabled`: that drops keyboard focus to the body at the end.
+          aria-disabled={index === 0}
           onClick={() => go(index - 1)}
         >
           <span aria-hidden>←</span>
@@ -90,7 +91,7 @@ export function PeekCarousel({
           type="button"
           className={cn(ARROW, FOCUS_RING)}
           aria-label={labels.next}
-          disabled={index === slides.length - 1}
+          aria-disabled={index === slides.length - 1}
           onClick={() => go(index + 1)}
         >
           <span aria-hidden>→</span>
