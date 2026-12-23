@@ -6,9 +6,9 @@ import { translate } from "@/shared/config/i18n";
 import { formatCalendarDate } from "@/shared/lib/intl";
 import { ArrowLink } from "@/shared/ui/arrow-link";
 import { Stagger, StaggerItem } from "@/shared/ui/motion";
+import { SectionTitle } from "@/shared/ui/section-title";
 
 import { ResearchRow } from "./research-row";
-import { SectionTitle } from "./section-title";
 
 export function Research({ locale }: { locale: Locale }) {
   const t = translate(locale);

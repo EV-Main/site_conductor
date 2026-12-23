@@ -1279,17 +1279,9 @@
     "en": "You need to be signed in to view this page. Sign in and we'll bring you right back.",
     "t": "Чтобы открыть эту страницу, нужно войти. Войдите — и мы вернём вас сюда же."
   },
-  "team.eyebrow": {
-    "en": "Our people",
-    "t": "Наша команда"
-  },
   "team.intro": {
-    "en": "A partnership of investment, risk and technology specialists building institutional-grade access to Vietnam's premium coastal real estate — on the ground in Quy Nhon and Da Nang.",
-    "t": "Партнёрство специалистов по инвестициям, рискам и технологиям, создающее институциональный доступ к премиальной прибрежной недвижимости Вьетнама — с присутствием в Куинёне и Дананге."
-  },
-  "team.join.eyebrow": {
-    "en": "Get involved",
-    "t": "Присоединиться"
+    "en": "Investment, risk and technology specialists building institutional access to Vietnam’s coastal real estate — from an office in Quy Nhon.",
+    "t": "Специалисты по инвестициям, рискам и технологиям, которые открывают институциональный доступ к прибрежной недвижимости Вьетнама — из офиса в Куинёне."
   },
   "team.join.hiring.body": {
     "en": "We are always looking for talented analysts and asset managers in Quy Nhon and Da Nang.",
@@ -1322,10 +1314,6 @@
   "team.join.ir.title": {
     "en": "LP Partner Network",
     "t": "Сеть партнёров-LP"
-  },
-  "team.join.title": {
-    "en": "Build the fund with us",
-    "t": "Стройте фонд вместе с нами"
   },
   "team.leadership.eyebrow": {
     "en": "Leadership",
@@ -1391,21 +1379,29 @@
     "en": "Director of Research & Risk, CTO",
     "t": "Директор по исследованиям и рискам, CTO"
   },
+  "team.next.title": {
+    "en": "Work with us, or talk to us.",
+    "t": "Работайте с нами или напишите нам."
+  },
   "team.offices.eyebrow": {
-    "en": "Presence",
-    "t": "Присутствие"
+    "en": "Offices",
+    "t": "Офисы"
   },
   "team.offices.hcmc": {
     "en": "Ho Chi Minh Representative",
     "t": "Представительство в Хошимине"
   },
+  "team.offices.hcmc.role": {
+    "en": "Investor relations",
+    "t": "Отношения с инвесторами"
+  },
   "team.offices.quynhon": {
     "en": "Quy Nhon Head Office",
     "t": "Головной офис в Куинёне"
   },
-  "team.offices.title": {
-    "en": "Where we work",
-    "t": "Где мы работаем"
+  "team.offices.quynhon.role": {
+    "en": "Coastal headquarters",
+    "t": "Головной офис на побережье"
   },
   "team.philosophy.eyebrow": {
     "en": "How we operate",
@@ -1420,28 +1416,28 @@
     "t": "Исследования от макро"
   },
   "team.philosophy.risk.body": {
-    "en": "We build our own risk and research stack — algorithmic modelling and conservative leverage are set before capital is committed, so downside is sized before upside is sold.",
-    "t": "Мы строим собственный стек риска и аналитики: алгоритмическое моделирование и консервативное плечо задаются до вложения капитала, поэтому риск оценён раньше, чем продана доходность."
+    "en": "We build our own risk and research stack. Modelling and conservative leverage are set before capital is committed, so downside is sized before upside is sold.",
+    "t": "Мы строим собственный стек для оценки рисков и исследований. Моделирование и консервативное плечо задаются до вложения капитала, поэтому потенциал убытка оценён раньше, чем продаётся потенциал роста."
   },
   "team.philosophy.risk.title": {
     "en": "Technology-driven risk",
     "t": "Риск на технологиях"
   },
   "team.philosophy.roots.body": {
-    "en": "On-the-ground presence in Quy Nhon and Da Nang paired with the reporting, governance and transparency international partners expect.",
-    "t": "Присутствие на местах в Куинёне и Дананге вместе с отчётностью, управлением и прозрачностью, которых ждут международные партнёры."
+    "en": "A standing presence in Quy Nhon, paired with the reporting, governance and transparency international partners expect.",
+    "t": "Постоянное присутствие в Куинёне в сочетании с отчётностью, управлением и прозрачностью, которых ждут международные партнёры."
   },
   "team.philosophy.roots.title": {
     "en": "Local roots, institutional standards",
     "t": "Местные корни, институциональные стандарты"
   },
   "team.philosophy.title": {
-    "en": "A discipline, not a pitch",
-    "t": "Дисциплина, а не презентация"
+    "en": "A discipline, not a pitch.",
+    "t": "Дисциплина, а не презентация."
   },
   "team.title": {
-    "en": "The team behind *EV Investment*",
-    "t": "Команда *EV Investment*"
+    "en": "Team",
+    "t": "Команда"
   },
   "vacancy.apply.eyebrow": {
     "en": "Apply",

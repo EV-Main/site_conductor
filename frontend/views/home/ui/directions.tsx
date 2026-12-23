@@ -4,9 +4,9 @@ import type { Locale } from "@evinvest/i18n";
 import { ASSETS } from "@/shared/config/assets";
 import { translate } from "@/shared/config/i18n";
 import { PeekCarousel } from "@/shared/ui/peek-carousel";
+import { SectionTitle } from "@/shared/ui/section-title";
 
 import { DirectionSlide } from "./direction-slide";
-import { SectionTitle } from "./section-title";
 
 export function Directions({ locale }: { locale: Locale }) {
   const t = translate(locale);

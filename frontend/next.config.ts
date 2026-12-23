@@ -17,7 +17,7 @@ const LOCALE_ALT = "en|ru|vi|fr|de";
 //   - scripts/redirect-check.mts, through the rules' output.
 // Segment-wise: each root matches itself and anything below it; llms.txt is a
 // single file.
-const RETIRED_ROOTS = "team|hiring|apps|blogs";
+const RETIRED_ROOTS = "hiring|apps|blogs";
 const RETIRED_PATH = `(?:(?:${RETIRED_ROOTS})(?:/.*)?|llms\\.txt)`;
 // Same set as a lookahead, for sources that must leave these paths alone.
 // `(?:/|$)` keeps it to the whole segment: `/en/teams` is another page and

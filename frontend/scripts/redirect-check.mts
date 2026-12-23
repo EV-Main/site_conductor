@@ -75,7 +75,7 @@ const collapses: [string, string][] = [
 // Retired pages must reach the 404 rewrite as themselves, not be collapsed
 // first.
 const passesThrough = [
-  "/en/team",
+  "/en/hiring",
   "/en/llms.txt",
 ];
 
@@ -225,6 +225,7 @@ console.log(`dashboard redirects OK — ${moved.length} cases.`);
 
 // The pages that are back: no 404 rule may claim them.
 const restored = [
+  "/team",
   "/contact",
   "/privacy",
   "/terms",
@@ -260,7 +261,6 @@ assert.ok(
 );
 
 const retiredBases = [
-  "/team",
   "/hiring",
   "/hiring/some-role",
   "/apps",

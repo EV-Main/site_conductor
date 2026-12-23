@@ -2,9 +2,8 @@ import { Container } from "@evinvest/uikit";
 import type { Locale } from "@evinvest/i18n";
 
 import { translate } from "@/shared/config/i18n";
+import { SectionTitle } from "@/shared/ui/section-title";
 import { Reveal } from "@/shared/ui/motion";
-
-import { SectionTitle } from "./section-title";
 
 export function Thesis({ locale }: { locale: Locale }) {
   const t = translate(locale);
