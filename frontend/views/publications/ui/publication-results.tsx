@@ -2,23 +2,23 @@
 
 import type { Locale } from "@evinvest/i18n";
 import { useT } from "@evinvest/i18n/react";
+import { Container } from "@evinvest/uikit";
 
 import type { Publication } from "@/entities/publication";
 import { cn } from "@/shared/lib/utils";
 
-import { EntryCard } from "./entry-card";
+import { EntryRow } from "./entry-row";
 import { LeadEntry } from "./lead-entry";
 import { rowId } from "./publication-index-shared";
 
-// Keyboard selection is a roving highlight, not a listbox: the cards stay
-// ordinary links with several interactive descendants each, which `role=option`
-// forbids. So the highlight is styling plus a live region — no ARIA widget
-// semantics we cannot honour.
-const SELECTED = "outline-2 outline-offset-8 outline-ring";
+// Keyboard selection is a roving highlight, not a listbox: the rows stay
+// ordinary links, so the highlight is styling plus a live region — no ARIA
+// widget semantics we cannot honour.
+export const SELECTED = "outline-2 outline-offset-2 outline-ring";
 
 /**
  * What the index has to show for the current query: the empty note, or the
- * lead entry (when it has earned its room) above the grid of the rest.
+ * lead entry (in the resting state) above the list of the rest.
  */
 export function PublicationResults({
   results,
@@ -34,48 +34,60 @@ export function PublicationResults({
   locale: Locale;
 }) {
   const t = useT();
-  const grid = showLead ? results.slice(1) : results;
-  const gridOffset = showLead ? 1 : 0;
+  const lead = showLead ? results[0] : undefined;
+  const rows = lead ? results.slice(1) : results;
+  const offset = lead ? 1 : 0;
 
-  return results.length === 0 ? (
-    <p className="font-light text-ink/55" role="status">
-      {query === ""
-        ? t(
-            "publications.empty.filter",
-            "Nothing published under this filter yet."
-          )
-        : t(
-            "publications.empty.search",
-            "Nothing matches “{query}”. Clear the search with Esc, or try a place name — most dispatches are titled after one.",
-            { query }
-          )}
-    </p>
-  ) : (
+  if (results.length === 0 && !showLead) {
+    return (
+      <Container className="py-14 lg:py-24">
+        <p className="type-body text-ink-mid" role="status">
+          {query === ""
+            ? t(
+                "publications.empty.filter",
+                "Nothing published under this filter yet."
+              )
+            : t(
+                "publications.empty.search",
+                "Nothing matches “{query}”. Clear the search with Esc, or try a place name — most dispatches are titled after one.",
+                { query }
+              )}
+        </p>
+      </Container>
+    );
+  }
+
+  return (
     <>
-      {showLead && (
+      {lead && (
         <LeadEntry
-          publication={results[0]}
+          publication={lead}
           locale={locale}
-          id={rowId(results[0].slug)}
+          id={rowId(lead.slug)}
           className={cn(selectedIndex === 0 && SELECTED)}
         />
       )}
-      <div
-        className={cn(
-          "grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3",
-          showLead && "mt-16"
+      <Container className="flex flex-col gap-4 pt-14 pb-18 lg:gap-5 lg:pt-24 lg:pb-36">
+        {lead && rows.length > 0 && (
+          <h2 className="type-label text-ink-soft">
+            {t("publications.moreResearch", "More research")}
+          </h2>
         )}
-      >
-        {grid.map((publication, index) => (
-          <EntryCard
-            locale={locale}
-            key={publication.slug}
-            publication={publication}
-            id={rowId(publication.slug)}
-            className={cn(selectedIndex === index + gridOffset && SELECTED)}
-          />
-        ))}
-      </div>
+        {rows.length > 0 && (
+          <div className="border-b border-border">
+            {rows.map((publication, index) => (
+              <EntryRow
+                key={publication.slug}
+                publication={publication}
+                heading={lead ? "h3" : "h2"}
+                locale={locale}
+                id={rowId(publication.slug)}
+                className={cn(selectedIndex === index + offset && SELECTED)}
+              />
+            ))}
+          </div>
+        )}
+      </Container>
     </>
   );
 }

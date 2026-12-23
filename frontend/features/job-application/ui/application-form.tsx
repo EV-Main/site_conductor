@@ -4,7 +4,7 @@ import { useT } from "@evinvest/i18n/react";
 import { LIMITS, validationCopy } from "@/shared/lib/validation";
 import { SentPanel } from "@/shared/ui/sent-panel";
 import { TextField } from "@/shared/ui/text-field";
-import { FormFooter, FormHeader } from "./form-chrome";
+import { FormFooter } from "./form-chrome";
 import { RoleBlock } from "./role-block";
 import {
   useApplicationForm,
@@ -48,15 +48,10 @@ export function ApplicationForm({ vacancy }: { vacancy?: VacancyContext }) {
   }
 
   return (
-    <form
-      onSubmit={submit}
-      noValidate
-      className="rounded-xl border border-white/10 bg-card/40 p-6"
-    >
-      <FormHeader roleTitle={vacancy?.title} />
-
-      <div className="space-y-4">
+    <form onSubmit={submit} noValidate>
+      <div className="flex flex-col gap-6 lg:gap-8">
         <TextField
+          variant="underline"
           label={t("form.name.label", "Your name")}
           value={fields.name}
           onChange={edit("name")}
@@ -66,6 +61,7 @@ export function ApplicationForm({ vacancy }: { vacancy?: VacancyContext }) {
           placeholder={t("form.name.placeholder", "Jane Doe")}
         />
         <TextField
+          variant="underline"
           label={t("form.email.label", "Email")}
           type="email"
           value={fields.email}
@@ -76,6 +72,7 @@ export function ApplicationForm({ vacancy }: { vacancy?: VacancyContext }) {
           placeholder={t("apply.form.email.placeholder", "jane@fund.com")}
         />
         <TextField
+          variant="underline"
           label={t(
             "apply.form.portfolio.label",
             "Portfolio or LinkedIn (optional)"
@@ -99,6 +96,7 @@ export function ApplicationForm({ vacancy }: { vacancy?: VacancyContext }) {
           />
         )}
         <TextField
+          variant="underline"
           label={t("apply.form.message.label", "Where you'd fit")}
           rows={4}
           value={fields.message}
@@ -114,7 +112,7 @@ export function ApplicationForm({ vacancy }: { vacancy?: VacancyContext }) {
       </div>
 
       {status === "error" && failure && (
-        <p role="alert" className="mt-3 text-xs text-accent-error">
+        <p role="alert" className="mt-4 type-caption text-accent-error">
           {failure === "network"
             ? t("form.networkError", "Network error — please try again.")
             : t("form.submitError", "Something went wrong. Please try again.")}

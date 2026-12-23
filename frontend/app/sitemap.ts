@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 
 // Picked out of ROUTES by name: the rest of that list answers 404
 // (next.config.ts `rewrites()`), and listing it would point crawlers at errors.
-const SERVED = new Set(["/", "/contact", "/terms", "/privacy", "/risk"]);
+const SERVED = new Set(["/", "/team", "/publications", "/hiring", "/contact", "/terms", "/privacy", "/risk"]);
 
 // Sitemap requires absolute URLs.
 const abs = (path: string) => new URL(path, SITE.url).toString();

@@ -3,17 +3,9 @@
     "en": "jane@fund.com",
     "t": "an@fund.com"
   },
-  "apply.form.eyebrow": {
-    "en": "Open application",
-    "t": "Ứng tuyển tự do"
-  },
   "apply.form.footnote": {
-    "en": "Reply within ~2 weeks · Quy Nhơn · HCMC",
-    "t": "Phản hồi trong khoảng 2 tuần · Quy Nhơn · TP.HCM"
-  },
-  "apply.form.formTag": {
-    "en": "Form · EV-Hiring",
-    "t": "Biểu mẫu · EV-Hiring"
+    "en": "Reply within about two weeks · Quy Nhon · Ho Chi Minh City",
+    "t": "Phản hồi trong khoảng hai tuần · Quy Nhơn · Thành phố Hồ Chí Minh"
   },
   "apply.form.heading": {
     "en": "Tell us where you fit.",
@@ -39,9 +31,13 @@
     "en": "https://…",
     "t": "https://…"
   },
-  "apply.form.roleTag": {
-    "en": "Role · {title}",
-    "t": "Vị trí · {title}"
+  "apply.form.privacy": {
+    "en": "Used only to assess this application.",
+    "t": "Chỉ dùng để đánh giá hồ sơ ứng tuyển này."
+  },
+  "apply.form.privacyLink": {
+    "en": "See Privacy.",
+    "t": "Xem Quyền riêng tư."
   },
   "apply.form.sent.body": {
     "en": "Your application has reached our team. We read every one and will be in touch.",
@@ -255,10 +251,6 @@
     "en": "Something went wrong. Please try again.",
     "t": "Đã có lỗi xảy ra. Vui lòng thử lại."
   },
-  "hiring.board.allRoles": {
-    "en": "All roles",
-    "t": "Tất cả vị trí"
-  },
   "hiring.board.clear": {
     "en": "Clear filters",
     "t": "Xóa bộ lọc"
@@ -275,6 +267,22 @@
     "en": "Open roles",
     "t": "Vị trí đang tuyển"
   },
+  "hiring.board.filterAria": {
+    "en": "Filter roles by team",
+    "t": "Lọc vị trí theo nhóm"
+  },
+  "hiring.board.head.role": {
+    "en": "Role",
+    "t": "Vị trí"
+  },
+  "hiring.board.none": {
+    "en": "There are no open roles right now.",
+    "t": "Hiện chưa có vị trí nào đang tuyển."
+  },
+  "hiring.board.noneHint": {
+    "en": "You can still send a general application through the form below.",
+    "t": "Bạn vẫn có thể gửi hồ sơ ứng tuyển chung qua biểu mẫu bên dưới."
+  },
   "hiring.board.search": {
     "en": "Search roles, teams, or locations…",
     "t": "Tìm theo vị trí, nhóm hoặc địa điểm…"
@@ -282,14 +290,6 @@
   "hiring.board.searchLabel": {
     "en": "Search roles",
     "t": "Tìm kiếm vị trí"
-  },
-  "hiring.board.title": {
-    "en": "Where we're *hiring*.",
-    "t": "Nơi chúng tôi đang *tuyển dụng*."
-  },
-  "hiring.board.viewRole": {
-    "en": "View role",
-    "t": "Xem vị trí"
   },
   "hiring.category.advisory": {
     "en": "Advisory",
@@ -315,32 +315,12 @@
     "en": "View open roles",
     "t": "Xem vị trí đang tuyển"
   },
-  "hiring.hero.eyebrow": {
-    "en": "Hiring · Join the fund",
-    "t": "Tuyển dụng · Gia nhập quỹ"
-  },
   "hiring.hero.intro": {
-    "en": "EV Investment develops premium coastal assets in Quy Nhơn — and we're hiring senior people across investment, development, and client advisory. Find your role below.",
-    "t": "EV Investment phát triển các tài sản ven biển cao cấp tại Quy Nhơn — và chúng tôi đang tuyển nhân sự cấp cao cho các mảng đầu tư, phát triển dự án và tư vấn khách hàng. Hãy tìm vị trí của bạn bên dưới."
-  },
-  "hiring.hero.stat.offices": {
-    "en": "Office locations",
-    "t": "Địa điểm văn phòng"
-  },
-  "hiring.hero.stat.roles": {
-    "en": "Open roles",
-    "t": "Vị trí đang tuyển"
-  },
-  "hiring.hero.stat.teams": {
-    "en": "Teams hiring",
-    "t": "Nhóm đang tuyển"
-  },
-  "hiring.hero.title": {
-    "en": "Build coastal Vietnam's *next decade* with us.",
-    "t": "Cùng chúng tôi kiến tạo *thập kỷ tới* của vùng ven biển Việt Nam."
+    "en": "We hire senior people across investment, development and client advisory — in Quy Nhon and Ho Chi Minh City.",
+    "t": "Chúng tôi tuyển nhân sự cấp cao cho các mảng đầu tư, phát triển dự án và tư vấn khách hàng — tại Quy Nhơn và Thành phố Hồ Chí Minh."
   },
   "hiring.process.deep.body": {
-    "en": "A real problem from our actual pipeline — no whiteboard puzzles.",
+    "en": "A real problem from our pipeline — no whiteboard puzzles.",
     "t": "Một bài toán thực tế từ danh mục hiện tại của chúng tôi — không có câu đố trên bảng trắng."
   },
   "hiring.process.deep.title": {
@@ -348,8 +328,8 @@
     "t": "Đi sâu chuyên môn"
   },
   "hiring.process.eyebrow": {
-    "en": "How we hire",
-    "t": "Cách chúng tôi tuyển dụng"
+    "en": "Process",
+    "t": "Quy trình"
   },
   "hiring.process.intro.body": {
     "en": "A 30-minute conversation about you and us — no scripts.",
@@ -360,7 +340,7 @@
     "t": "Cuộc gọi làm quen"
   },
   "hiring.process.meet.body": {
-    "en": "Time with the people you'd work beside, in Quy Nhơn or remote.",
+    "en": "Time with the people you'd work beside, in Quy Nhon or remote.",
     "t": "Thời gian với những người bạn sẽ làm việc cùng, tại Quy Nhơn hoặc từ xa."
   },
   "hiring.process.meet.title": {
@@ -368,16 +348,16 @@
     "t": "Gặp gỡ đội ngũ"
   },
   "hiring.process.offer.body": {
-    "en": "Fast, clear, and senior — usually within two weeks.",
-    "t": "Nhanh chóng, rõ ràng và ở cấp cao — thường trong vòng hai tuần."
+    "en": "Clear and senior — usually within two weeks.",
+    "t": "Rõ ràng và xứng tầm — thường trong vòng hai tuần."
   },
   "hiring.process.offer.title": {
     "en": "Offer",
     "t": "Đề nghị tuyển dụng"
   },
   "hiring.process.title": {
-    "en": "A short, *honest* process.",
-    "t": "Một quy trình ngắn gọn và *trung thực*."
+    "en": "A short, honest process.",
+    "t": "Một quy trình ngắn gọn và trung thực."
   },
   "hiring.team.advisory": {
     "en": "Client Advisory",
@@ -395,13 +375,17 @@
     "en": "Operations",
     "t": "Vận hành"
   },
+  "hiring.title": {
+    "en": "Hiring",
+    "t": "Tuyển dụng"
+  },
   "hiring.why.eyebrow": {
-    "en": "Why EV",
-    "t": "Vì sao chọn EV"
+    "en": "Why join",
+    "t": "Vì sao gia nhập"
   },
   "hiring.why.focus.body": {
-    "en": "A focused thesis: 100% concentration and expertise in today's most promising emerging market.",
-    "t": "Một luận điểm tập trung: 100% sự tập trung và chuyên môn vào thị trường mới nổi triển vọng nhất hiện nay."
+    "en": "One thesis, one market: full concentration on coastal Vietnam.",
+    "t": "Một luận điểm, một thị trường: tập trung trọn vẹn vào vùng ven biển Việt Nam."
   },
   "hiring.why.focus.title": {
     "en": "Focus",
@@ -412,7 +396,7 @@
     "t": "Nghiên cứu và thẩm định dựa trên dữ liệu, cho những tài sản bạn có thể đứng trước tận mắt."
   },
   "hiring.why.rigor.title": {
-    "en": "Institutional rigor",
+    "en": "Institutional rigour",
     "t": "Sự chặt chẽ của tổ chức"
   },
   "hiring.why.scale.body": {
@@ -424,8 +408,8 @@
     "t": "Quy mô từ những ngày đầu"
   },
   "hiring.why.title": {
-    "en": "Why join *now*.",
-    "t": "Vì sao nên gia nhập *ngay lúc này*."
+    "en": "Why join now.",
+    "t": "Vì sao nên gia nhập ngay lúc này."
   },
   "hiring.why.upside.body": {
     "en": "Senior contributors share in the carry they help create.",
@@ -1056,20 +1040,20 @@
     "t": "{title} — {position} trong {total}"
   },
   "publications.cta.readNote": {
-    "en": "READ THE NOTE",
-    "t": "ĐỌC GHI CHÉP"
+    "en": "Read the note",
+    "t": "Đọc ghi chép"
   },
   "publications.cta.readReport": {
-    "en": "READ THE REPORT",
-    "t": "ĐỌC BÁO CÁO"
+    "en": "Read the report",
+    "t": "Đọc báo cáo"
   },
   "publications.cta.readWhitepaper": {
-    "en": "READ THE WHITEPAPER",
-    "t": "ĐỌC SÁCH TRẮNG"
+    "en": "Read the whitepaper",
+    "t": "Đọc sách trắng"
   },
   "publications.cta.watchNote": {
-    "en": "WATCH THE NOTE",
-    "t": "XEM GHI CHÉP"
+    "en": "Watch the note",
+    "t": "Xem ghi chép"
   },
   "publications.documentInEnglish": {
     "en": "This summary is translated; the report itself is in English.",
@@ -1079,6 +1063,10 @@
     "en": "download the PDF",
     "t": "tải PDF"
   },
+  "publications.downloadWhitepaper": {
+    "en": "Download PDF",
+    "t": "Tải PDF"
+  },
   "publications.empty.filter": {
     "en": "Nothing published under this filter yet.",
     "t": "Chưa có ấn phẩm nào theo bộ lọc này."
@@ -1087,41 +1075,41 @@
     "en": "Nothing matches “{query}”. Clear the search with Esc, or try a place name — most dispatches are titled after one.",
     "t": "Không có kết quả cho “{query}”. Nhấn Esc để xóa tìm kiếm, hoặc thử một địa danh — phần lớn bản tin được đặt tên theo địa danh."
   },
-  "publications.eyebrow": {
-    "en": "EV Investment · Publications",
-    "t": "EV Investment · Ấn phẩm"
-  },
   "publications.filter.all": {
-    "en": "ALL",
-    "t": "TẤT CẢ"
+    "en": "All",
+    "t": "Tất cả"
   },
   "publications.filter.aria": {
     "en": "Filter publications by kind",
     "t": "Lọc ấn phẩm theo loại"
   },
   "publications.intro": {
-    "en": "Three kinds of evidence. Research is the desk work — macro models, land sweeps, yield decomposition, published as citable PDFs. Field notes are the ground truth: our people filming the districts we underwrite. The whitepaper is the standing document behind both.",
-    "t": "Ba loại bằng chứng. Nghiên cứu là công việc bàn giấy — mô hình vĩ mô, khảo sát quỹ đất, phân tách lợi suất, công bố dưới dạng PDF có thể trích dẫn. Ghi chép thực địa là thực tế tại chỗ: đội ngũ của chúng tôi quay lại các khu vực đang thẩm định. Sách trắng là tài liệu nền tảng cho cả hai."
+    "en": "Research is the desk work — macro models, land sweeps, yield decomposition. Field notes are the ground truth. The whitepaper is the standing document behind both.",
+    "t": "Nghiên cứu là công việc bàn giấy — mô hình vĩ mô, khảo sát quỹ đất, phân tách lợi suất. Ghi chép thực địa là thực tế tại chỗ. Sách trắng là tài liệu nền tảng cho cả hai."
   },
   "publications.kind.fieldNote": {
-    "en": "FIELD NOTE",
-    "t": "GHI CHÉP THỰC ĐỊA"
+    "en": "Field note",
+    "t": "Ghi chép thực địa"
   },
   "publications.kind.fieldNotes": {
-    "en": "FIELD NOTES",
-    "t": "GHI CHÉP THỰC ĐỊA"
+    "en": "Field notes",
+    "t": "Ghi chép thực địa"
   },
   "publications.kind.research": {
-    "en": "RESEARCH",
-    "t": "NGHIÊN CỨU"
+    "en": "Research",
+    "t": "Nghiên cứu"
   },
   "publications.kind.whitepaper": {
-    "en": "WHITEPAPER",
-    "t": "SÁCH TRẮNG"
+    "en": "Whitepaper",
+    "t": "Sách trắng"
   },
-  "publications.latestDispatch": {
-    "en": "LATEST DISPATCH",
-    "t": "BẢN TIN MỚI NHẤT"
+  "publications.minutes": {
+    "en": "min",
+    "t": "phút"
+  },
+  "publications.moreResearch": {
+    "en": "More research",
+    "t": "Nghiên cứu khác"
   },
   "publications.plate": {
     "en": "Plate {n}",
@@ -1134,6 +1122,14 @@
   "publications.results.showing": {
     "en": "Showing 1–{shown} of {total}",
     "t": "Hiển thị 1–{shown} trong {total}"
+  },
+  "publications.search.hintFocus": {
+    "en": "to focus",
+    "t": "để tìm kiếm"
+  },
+  "publications.search.hintShortcuts": {
+    "en": "shortcuts",
+    "t": "phím tắt"
   },
   "publications.search.label": {
     "en": "Search publications",
@@ -1163,29 +1159,33 @@
     "en": "Toggle this dialog",
     "t": "Bật/tắt hộp thoại này"
   },
+  "publications.shortcuts.close": {
+    "en": "Close",
+    "t": "Đóng"
+  },
   "publications.shortcuts.title": {
     "en": "Keyboard shortcuts",
     "t": "Phím tắt"
   },
+  "publications.standingDocument": {
+    "en": "Standing document",
+    "t": "Tài liệu nền tảng"
+  },
   "publications.stat.fieldNotes": {
-    "en": "{count, plural, one {# FIELD NOTE} other {# FIELD NOTES}}",
-    "t": "{count, plural, other {# GHI CHÉP THỰC ĐỊA}}"
+    "en": "{count, plural, one {# field note} other {# field notes}}",
+    "t": "{count, plural, other {# ghi chép thực địa}}"
   },
   "publications.stat.reports": {
-    "en": "{count, plural, one {# REPORT} other {# REPORTS}}",
-    "t": "{count, plural, other {# BÁO CÁO}}"
+    "en": "{count, plural, one {# report} other {# reports}}",
+    "t": "{count, plural, other {# báo cáo}}"
   },
   "publications.stat.updated": {
-    "en": "UPDATED {date}",
-    "t": "CẬP NHẬT {date}"
+    "en": "Updated {date}",
+    "t": "Cập nhật {date}"
   },
   "publications.stat.whitepapers": {
-    "en": "{count, plural, one {# WHITEPAPER} other {# WHITEPAPERS}}",
-    "t": "{count, plural, other {# SÁCH TRẮNG}}"
-  },
-  "publications.title": {
-    "en": "Field Notes *& Research*",
-    "t": "Ghi chép thực địa *& nghiên cứu*"
+    "en": "{count, plural, one {# whitepaper} other {# whitepapers}}",
+    "t": "{count, plural, other {# sách trắng}}"
   },
   "publications.unavailable": {
     "en": "This publication isn’t available right now —",
@@ -1275,101 +1275,13 @@
     "en": "You need to be signed in to view this page. Sign in and we'll bring you right back.",
     "t": "Bạn cần đăng nhập để xem trang này. Hãy đăng nhập và chúng tôi sẽ đưa bạn trở lại ngay."
   },
-  "team.eyebrow": {
-    "en": "Our people",
-    "t": "Đội ngũ của chúng tôi"
-  },
   "team.intro": {
-    "en": "A partnership of investment, risk and technology specialists building institutional-grade access to Vietnam's premium coastal real estate — on the ground in Quy Nhon and Da Nang.",
-    "t": "Sự hợp tác của các chuyên gia đầu tư, rủi ro và công nghệ, xây dựng khả năng tiếp cận đạt chuẩn tổ chức tới bất động sản ven biển cao cấp của Việt Nam — hiện diện tại Quy Nhơn và Đà Nẵng."
-  },
-  "team.join.eyebrow": {
-    "en": "Get involved",
-    "t": "Tham gia cùng chúng tôi"
-  },
-  "team.join.hiring.body": {
-    "en": "We are always looking for talented analysts and asset managers in Quy Nhon and Da Nang.",
-    "t": "Chúng tôi luôn tìm kiếm các chuyên viên phân tích và quản lý tài sản tài năng tại Quy Nhơn và Đà Nẵng."
-  },
-  "team.join.hiring.cta": {
-    "en": "Hiring",
-    "t": "Tuyển dụng"
-  },
-  "team.join.hiring.eyebrow": {
-    "en": "Open position",
-    "t": "Vị trí đang tuyển"
-  },
-  "team.join.hiring.title": {
-    "en": "Join Us",
-    "t": "Gia nhập cùng chúng tôi"
-  },
-  "team.join.ir.body": {
-    "en": "Talk to us about co-investing in Vietnam's coastal real estate.",
-    "t": "Trao đổi với chúng tôi về việc đồng đầu tư vào bất động sản ven biển Việt Nam."
-  },
-  "team.join.ir.cta": {
-    "en": "IR Contacts",
-    "t": "Liên hệ IR"
-  },
-  "team.join.ir.eyebrow": {
-    "en": "Investor relations",
-    "t": "Quan hệ nhà đầu tư"
-  },
-  "team.join.ir.title": {
-    "en": "LP Partner Network",
-    "t": "Mạng lưới đối tác LP"
-  },
-  "team.join.title": {
-    "en": "Build the fund with us",
-    "t": "Cùng chúng tôi xây dựng quỹ"
+    "en": "Investment, risk and technology specialists building institutional access to Vietnam’s coastal real estate — from an office in Quy Nhon.",
+    "t": "Các chuyên gia đầu tư, rủi ro và công nghệ đang xây dựng kênh tiếp cận chuẩn định chế vào bất động sản ven biển Việt Nam — từ văn phòng tại Quy Nhơn."
   },
   "team.leadership.eyebrow": {
     "en": "Leadership",
     "t": "Ban lãnh đạo"
-  },
-  "team.leadership.intro": {
-    "en": "Our partners pair hands-on investment, risk-modelling and development experience with on-the-ground execution in Quy Nhon and Da Nang — local presence held to institutional discipline.",
-    "t": "Các đối tác của chúng tôi kết hợp kinh nghiệm thực tiễn về đầu tư, mô hình hóa rủi ro và phát triển dự án với việc triển khai tại chỗ ở Quy Nhơn và Đà Nẵng — hiện diện địa phương theo chuẩn mực tổ chức."
-  },
-  "team.leadership.photoAlt": {
-    "en": "EV Investment boardroom in Quy Nhon",
-    "t": "Phòng họp của EV Investment tại Quy Nhơn"
-  },
-  "team.leadership.pillar.development.body": {
-    "en": "Specification, contractor selection and oversight of what actually gets built.",
-    "t": "Đặc tả kỹ thuật, chọn nhà thầu và giám sát những gì thực sự được xây."
-  },
-  "team.leadership.pillar.development.title": {
-    "en": "Development",
-    "t": "Phát triển dự án"
-  },
-  "team.leadership.pillar.execution.body": {
-    "en": "Present in Quy Nhon and Da Nang — a standing presence, not a travel schedule.",
-    "t": "Hiện diện ở Quy Nhơn và Đà Nẵng — thường trực, không phải theo lịch công tác."
-  },
-  "team.leadership.pillar.execution.title": {
-    "en": "On the ground",
-    "t": "Tại thực địa"
-  },
-  "team.leadership.pillar.investment.body": {
-    "en": "Capital structure, entry pricing and the mandates we take from partners.",
-    "t": "Cấu trúc vốn, giá vào và các uỷ thác chúng tôi nhận từ đối tác."
-  },
-  "team.leadership.pillar.investment.title": {
-    "en": "Investment",
-    "t": "Đầu tư"
-  },
-  "team.leadership.pillar.risk.body": {
-    "en": "Downside first — occupancy, currency and exit-timing scenarios before any upside.",
-    "t": "Rủi ro giảm giá trước — kịch bản lấp đầy, tỷ giá và thời điểm thoái vốn, rồi mới đến lợi nhuận."
-  },
-  "team.leadership.pillar.risk.title": {
-    "en": "Risk modelling",
-    "t": "Mô hình rủi ro"
-  },
-  "team.leadership.title": {
-    "en": "Led by *Institutional Pioneers*",
-    "t": "Dẫn dắt bởi *những người tiên phong tổ chức*"
   },
   "team.member.ez.bio": {
     "en": "Leads investment strategy and capital partnerships, focused on Vietnam's coastal growth corridors in Quy Nhon and Da Nang.",
@@ -1387,21 +1299,29 @@
     "en": "Director of Research & Risk, CTO",
     "t": "Giám đốc Nghiên cứu & Rủi ro, CTO"
   },
+  "team.next.title": {
+    "en": "Work with us, or talk to us.",
+    "t": "Làm việc cùng chúng tôi, hoặc trò chuyện với chúng tôi."
+  },
   "team.offices.eyebrow": {
-    "en": "Presence",
-    "t": "Hiện diện"
+    "en": "Offices",
+    "t": "Văn phòng"
   },
   "team.offices.hcmc": {
     "en": "Ho Chi Minh Representative",
     "t": "Văn phòng đại diện TP. Hồ Chí Minh"
   },
+  "team.offices.hcmc.role": {
+    "en": "Investor relations",
+    "t": "Quan hệ nhà đầu tư"
+  },
   "team.offices.quynhon": {
     "en": "Quy Nhon Head Office",
     "t": "Trụ sở chính Quy Nhơn"
   },
-  "team.offices.title": {
-    "en": "Where we work",
-    "t": "Nơi chúng tôi làm việc"
+  "team.offices.quynhon.role": {
+    "en": "Coastal headquarters",
+    "t": "Trụ sở chính ven biển"
   },
   "team.philosophy.eyebrow": {
     "en": "How we operate",
@@ -1416,32 +1336,28 @@
     "t": "Nghiên cứu từ vĩ mô"
   },
   "team.philosophy.risk.body": {
-    "en": "We build our own risk and research stack — algorithmic modelling and conservative leverage are set before capital is committed, so downside is sized before upside is sold.",
-    "t": "Chúng tôi tự xây dựng hệ thống rủi ro và nghiên cứu — mô hình thuật toán và đòn bẩy thận trọng được thiết lập trước khi giải ngân, nên rủi ro được định lượng trước khi lợi nhuận được chào bán."
+    "en": "We build our own risk and research stack. Modelling and conservative leverage are set before capital is committed, so downside is sized before upside is sold.",
+    "t": "Chúng tôi tự xây dựng hệ thống quản trị rủi ro và nghiên cứu. Mô hình hóa và đòn bẩy thận trọng được thiết lập trước khi cam kết vốn, để rủi ro giảm giá được đo lường trước khi tiềm năng tăng giá được chào bán."
   },
   "team.philosophy.risk.title": {
     "en": "Technology-driven risk",
     "t": "Quản trị rủi ro bằng công nghệ"
   },
   "team.philosophy.roots.body": {
-    "en": "On-the-ground presence in Quy Nhon and Da Nang paired with the reporting, governance and transparency international partners expect.",
-    "t": "Hiện diện trực tiếp tại Quy Nhơn và Đà Nẵng, đi cùng chế độ báo cáo, quản trị và minh bạch mà các đối tác quốc tế mong đợi."
+    "en": "A standing presence in Quy Nhon, paired with the reporting, governance and transparency international partners expect.",
+    "t": "Hiện diện thường trực tại Quy Nhơn, đi cùng báo cáo, quản trị và sự minh bạch mà các đối tác quốc tế mong đợi."
   },
   "team.philosophy.roots.title": {
     "en": "Local roots, institutional standards",
     "t": "Gốc rễ địa phương, chuẩn mực tổ chức"
   },
   "team.philosophy.title": {
-    "en": "A discipline, not a pitch",
-    "t": "Một kỷ luật, không phải một bài chào mời"
+    "en": "A discipline, not a pitch.",
+    "t": "Một kỷ luật, không phải một bài chào mời."
   },
   "team.title": {
-    "en": "The team behind *EV Investment*",
-    "t": "Đội ngũ đằng sau *EV Investment*"
-  },
-  "vacancy.apply.eyebrow": {
-    "en": "Apply",
-    "t": "Ứng tuyển"
+    "en": "Team",
+    "t": "Đội ngũ"
   },
   "vacancy.apply.intro": {
     "en": "Tell us where you'd fit on the {role} role. A few lines is enough — we read every note and reply within about two weeks.",
@@ -1460,8 +1376,8 @@
     "t": "Có câu hỏi trước? admin@evinvest.ltd"
   },
   "vacancy.apply.title": {
-    "en": "Send your *application*.",
-    "t": "Gửi *hồ sơ ứng tuyển* của bạn."
+    "en": "Send your application.",
+    "t": "Gửi hồ sơ ứng tuyển của bạn."
   },
   "vacancy.applyCta": {
     "en": "Apply for this role",

@@ -4,9 +4,9 @@ import type { Locale } from "@evinvest/i18n";
 import { translate } from "@/shared/config/i18n";
 import { cn } from "@/shared/lib/utils";
 import { Reveal } from "@/shared/ui/motion";
+import { SectionTitle } from "@/shared/ui/section-title";
 
 import { LogoStrip } from "./logo-strip";
-import { SectionTitle } from "./section-title";
 import { tourCopy } from "./showcase-copy";
 import { ShowcaseScreen } from "./showcase-screen";
 import { ShowcaseTour } from "./showcase-tour";

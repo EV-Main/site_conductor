@@ -4,18 +4,14 @@ import { Container } from "@evinvest/uikit";
 // backend never leaves the previous route frozen.
 export default function Loading() {
   return (
-    <div className="min-h-screen bg-background" aria-hidden>
-      <Container className="pt-20 pb-16">
-        <div className="h-3 w-40 animate-pulse rounded bg-white/[0.06]" />
-        <div className="mt-6 h-11 w-2/3 animate-pulse rounded bg-white/[0.06]" />
-        <div className="mt-3 h-11 w-1/2 animate-pulse rounded bg-white/[0.06]" />
-        <div className="mt-12 h-12 w-full animate-pulse rounded-lg bg-white/[0.04]" />
-        <div className="mt-8 space-y-4">
+    <div className="pt-12 pb-16 lg:py-30" aria-hidden>
+      <Container className="flex flex-col gap-5 lg:gap-8">
+        <div className="h-14 w-1/2 lg:h-30 bg-border motion-safe:animate-pulse" />
+        <div className="h-6 w-full max-w-180 bg-border motion-safe:animate-pulse" />
+        <div className="h-11 w-40 bg-border motion-safe:animate-pulse" />
+        <div className="mt-8 flex flex-col gap-4">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-28 animate-pulse rounded-2xl bg-white/[0.03]"
-            />
+            <div key={i} className="h-20 bg-border motion-safe:animate-pulse" />
           ))}
         </div>
       </Container>

@@ -173,3 +173,60 @@ test(
     });
   }
 );
+
+test(
+  "- mismatch on: publications",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await gotoShellPage(page, "/publications");
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Publications"
+    );
+    await revealWholePage(page);
+    await waitForMotionToSettle(page);
+    await hideDevChrome(page);
+    await expect(page).toHaveScreenshot("publications.png", {
+      fullPage: true,
+      mask: [copyright(page)],
+    });
+  }
+);
+
+test(
+  "- mismatch on: team",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await gotoShellPage(page, "/team");
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Team");
+    await revealWholePage(page);
+    await waitForMotionToSettle(page);
+    await hideDevChrome(page);
+    await expect(page).toHaveScreenshot("team.png", {
+      fullPage: true,
+      mask: [copyright(page)],
+    });
+  }
+);
+
+test(
+  "- mismatch on: hiring",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await gotoShellPage(page, "/hiring");
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hiring");
+    // The suite runs without a backend: the baseline is the empty board.
+    await expect(
+      page.getByText("There are no open roles right now.")
+    ).toBeVisible();
+    await revealWholePage(page);
+    await waitForMotionToSettle(page);
+    await hideDevChrome(page);
+    await expect(page).toHaveScreenshot("hiring.png", {
+      fullPage: true,
+      mask: [copyright(page)],
+    });
+  }
+);

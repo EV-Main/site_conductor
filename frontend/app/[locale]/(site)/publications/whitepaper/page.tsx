@@ -81,7 +81,7 @@ export default async function Page({
         pdfSrc="/whitepaper.pdf"
         isolate
         fallback={
-          <Container className="py-24 text-ink/60">
+          <Container className="py-(--band-py) type-body text-ink-mid">
             {t(
               "whitepaper.loading",
               "Loading the whitepaper… if it doesn't appear,"

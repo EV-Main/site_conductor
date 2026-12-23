@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Share2 } from "lucide-react";
+import { Button } from "@evinvest/uikit";
 import { useT } from "@evinvest/i18n/react";
+import { outlineButtonClass } from "@/shared/ui/outline-button-link";
 
 export function ShareButton() {
   const t = useT();
   const [copied, setCopied] = useState(false);
   return (
-    <button
+    <Button
       type="button"
       onClick={async () => {
         try {
@@ -19,18 +20,13 @@ export function ShareButton() {
           // clipboard unavailable — no-op
         }
       }}
-      className="inline-flex items-center gap-2 rounded-md border border-white/15 px-5 py-3 font-mono-tech text-xs uppercase tracking-widest text-ink/80 transition-colors hover:border-white/30"
+      className={outlineButtonClass()}
     >
-      {copied ? (
-        <>
-          <Check className="h-4 w-4 text-primary-ink" />{" "}
-          {t("vacancy.shareCopied", "Copied")}
-        </>
-      ) : (
-        <>
-          <Share2 className="h-4 w-4" /> {t("vacancy.share", "Share role")}
-        </>
-      )}
-    </button>
+      <span className="type-nav" aria-live="polite">
+        {copied
+          ? t("vacancy.shareCopied", "Copied")
+          : t("vacancy.share", "Share role")}
+      </span>
+    </Button>
   );
 }

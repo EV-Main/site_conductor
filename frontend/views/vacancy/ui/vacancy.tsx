@@ -15,11 +15,11 @@ export function VacancyView({
   vacancy: VacancyDetail;
 }) {
   return (
-    <div className="min-h-screen bg-background text-ink">
+    <>
       <VacancyStructuredData vacancy={vacancy} locale={locale} />
       <VacancyHero vacancy={vacancy} locale={locale} />
       <VacancyBody vacancy={vacancy} locale={locale} />
       <VacancyApply vacancy={vacancy} locale={locale} />
-    </div>
+    </>
   );
 }

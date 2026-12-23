@@ -33,8 +33,8 @@ code into the client bundle):
 
 - **`children` / props slot** — a Client Component renders `{children}`; the
   Server Component passes server-rendered elements in.
-  Example: `ExperimentTracker` (client) wraps the server-rendered variant in
-  `entities/team/ui/leadership-intro.tsx`.
+  Example: `Stagger` (client) wraps the server-rendered member cards in
+  `views/home/ui/leadership.tsx`.
 - **Extract the interactive leaf** — pull just the handler into a tiny client
   component and render it from the server parent.
 
@@ -296,5 +296,8 @@ a reveal to a section needs no test change; adding a *looping* decoration does
 - **Status pages.** `shared/ui/status-page.tsx` is the body of the 404, 403, 401 and
   500 screens. `views/status` fills it for the first three; `error.tsx` takes its
   copy from `StatusCopyProvider`.
+
+- **Paper band.** `data-surface="paper"` with `bg-background text-ink` turns a
+  band inside the scope to ink on paper. Tokens keep their names.
 
 Playfair is still the display face outside the scope.

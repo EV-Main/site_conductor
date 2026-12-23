@@ -1,18 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
 import { Container } from "@evinvest/uikit";
 import { useLocale, useT } from "@evinvest/i18n/react";
-import { vacancyCategories, type VacancySummary } from "@/entities/vacancy";
-import { Accented } from "@/shared/ui/accented";
-import { RoleRow } from "./role-row";
+import type { VacancyCategoryKey, VacancySummary } from "@/entities/vacancy";
+import { cn } from "@/shared/lib/utils";
+import { INPUT_UNDERLINE_CLASS } from "@/shared/ui/control";
+import { FOCUS_RING } from "@/shared/ui/focus";
+import { CategoryTabs } from "./category-tabs";
+import { ROW_GRID, RoleRow } from "./role-row";
 
 export function HiringBoard({ vacancies }: { vacancies: VacancySummary[] }) {
   const t = useT();
   const locale = useLocale();
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
+  const [category, setCategory] = useState<VacancyCategoryKey>("all");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -27,19 +29,22 @@ export function HiringBoard({ vacancies }: { vacancies: VacancySummary[] }) {
     });
   }, [vacancies, query, category]);
 
-  return (
-    <section id="open-roles" className="bg-background py-20">
-      <Container>
-        <p className="mb-4 font-mono-tech text-[11px] uppercase tracking-[0.34em] text-primary-ink">
-          {t("hiring.board.eyebrow", "Open roles")}
-        </p>
-        <h2 className="font-serif-display text-3xl text-white sm:text-4xl">
-          <Accented text={t("hiring.board.title", "Where we're *hiring*.")} />
-        </h2>
+  // With nothing to filter and nothing filtering, "no match" would be untrue.
+  const noRoles = vacancies.length === 0 && !query.trim() && category === "all";
 
-        <div className="mt-8 flex items-center gap-4">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/30" />
+  return (
+    <section
+      id="open-roles"
+      aria-labelledby="open-roles-title"
+      data-surface="paper"
+      className="bg-background py-(--band-py) text-ink"
+    >
+      <Container>
+        <div className="flex flex-col gap-3 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pb-10">
+          <h2 id="open-roles-title" className="type-h2 text-ink">
+            {t("hiring.board.eyebrow", "Open roles")}
+          </h2>
+          <div className="flex items-end gap-6">
             <input
               value={query}
               onChange={e => setQuery(e.target.value)}
@@ -48,60 +53,82 @@ export function HiringBoard({ vacancies }: { vacancies: VacancySummary[] }) {
                 "Search roles, teams, or locations…"
               )}
               aria-label={t("hiring.board.searchLabel", "Search roles")}
-              // text-base on phones: under 16px iOS zooms the viewport on
-              // focus (see shared/ui/control.ts). sm: keeps the 14px design.
-              className="w-full rounded-lg border border-white/10 bg-card/40 py-3.5 pl-11 pr-4 text-base sm:text-sm text-ink placeholder:text-ink/30 outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring"
+              className={cn(INPUT_UNDERLINE_CLASS, "min-w-0 flex-1 lg:w-80")}
             />
-          </div>
-          <span className="hidden whitespace-nowrap font-mono-tech text-[11px] uppercase tracking-[0.2em] text-primary-ink sm:block">
-            {t(
-              "hiring.board.count",
-              "{count, plural, one {# role} other {# roles}}",
-              { count: filtered.length }
-            )}
-          </span>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2.5">
-          {vacancyCategories(t).map(c => (
-            <button
-              key={c.key}
-              type="button"
-              onClick={() => setCategory(c.key)}
-              className={
-                category === c.key
-                  ? "rounded-full bg-primary px-4 py-1.5 text-xs font-medium text-on-primary"
-                  : "rounded-full border border-white/[0.12] px-4 py-1.5 text-xs text-ink/70 transition-colors hover:border-white/25"
-              }
-            >
-              {c.key === "all"
-                ? t("hiring.board.allRoles", "All roles")
-                : c.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-8 space-y-4">
-          {filtered.map(vacancy => (
-            <RoleRow key={vacancy.slug} vacancy={vacancy} locale={locale} />
-          ))}
-          {filtered.length === 0 && (
-            <p className="py-16 text-center text-sm text-ink/40">
-              {t("hiring.board.empty", "No roles match your search.")}{" "}
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery("");
-                  setCategory("all");
-                }}
-                className="text-primary-ink underline-offset-2 hover:underline"
-              >
-                {t("hiring.board.clear", "Clear filters")}
-              </button>
-              .
+            <p className="pb-3 type-caption whitespace-nowrap text-ink-soft">
+              {t(
+                "hiring.board.count",
+                "{count, plural, one {# role} other {# roles}}",
+                { count: filtered.length }
+              )}
             </p>
-          )}
+          </div>
         </div>
+
+        <CategoryTabs value={category} onChange={setCategory} />
+
+        {filtered.length > 0 ? (
+          <>
+            {/* Column captions only: each row link already reads in order. */}
+            <div
+              aria-hidden
+              className={cn(
+                "hidden pt-6 pb-3 type-label text-ink-soft lg:grid",
+                ROW_GRID
+              )}
+            >
+              <span className="col-span-6">
+                {t("hiring.board.head.role", "Role")}
+              </span>
+              <span className="col-span-3">
+                {t("vacancy.pill.team", "Team")}
+              </span>
+              <span className="col-span-2">
+                {t("vacancy.pill.location", "Location")}
+              </span>
+            </div>
+            <ul className="border-b border-border">
+              {filtered.map(vacancy => (
+                <li key={vacancy.slug} className="border-t border-border">
+                  <RoleRow vacancy={vacancy} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : noRoles ? (
+          <div className="flex flex-col gap-2 py-10">
+            <p className="type-body text-ink">
+              {t("hiring.board.none", "There are no open roles right now.")}
+            </p>
+            <p className="type-body text-ink-mid">
+              {t(
+                "hiring.board.noneHint",
+                "You can still send a general application through the form below."
+              )}
+            </p>
+          </div>
+        ) : (
+          <div className="flex flex-col items-start gap-2 py-10">
+            <p className="type-body text-ink-mid">
+              {t("hiring.board.empty", "No roles match your search.")}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setCategory("all");
+              }}
+              className={cn(
+                "min-h-11 underline underline-offset-4",
+                FOCUS_RING
+              )}
+            >
+              <span className="type-nav text-ink">
+                {t("hiring.board.clear", "Clear filters")}
+              </span>
+            </button>
+          </div>
+        )}
       </Container>
     </section>
   );

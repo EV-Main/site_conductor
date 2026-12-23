@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { SplitText } from "@/shared/ui/motion";
 
-/** The eyebrow and the h2 that open every section under the hero. */
+/** The eyebrow and the h2 that open a page section. */
 export function SectionTitle({
   eyebrow,
   id,

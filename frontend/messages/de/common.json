@@ -3,17 +3,9 @@
     "en": "jane@fund.com",
     "t": "erika@fund.com"
   },
-  "apply.form.eyebrow": {
-    "en": "Open application",
-    "t": "Initiativbewerbung"
-  },
   "apply.form.footnote": {
-    "en": "Reply within ~2 weeks · Quy Nhơn · HCMC",
-    "t": "Antwort in ca. 2 Wochen · Quy Nhơn · HCMC"
-  },
-  "apply.form.formTag": {
-    "en": "Form · EV-Hiring",
-    "t": "Formular · EV-Hiring"
+    "en": "Reply within about two weeks · Quy Nhon · Ho Chi Minh City",
+    "t": "Antwort in etwa zwei Wochen · Quy Nhơn · Ho-Chi-Minh-Stadt"
   },
   "apply.form.heading": {
     "en": "Tell us where you fit.",
@@ -39,9 +31,13 @@
     "en": "https://…",
     "t": "https://…"
   },
-  "apply.form.roleTag": {
-    "en": "Role · {title}",
-    "t": "Position · {title}"
+  "apply.form.privacy": {
+    "en": "Used only to assess this application.",
+    "t": "Wird nur zur Prüfung dieser Bewerbung verwendet."
+  },
+  "apply.form.privacyLink": {
+    "en": "See Privacy.",
+    "t": "Siehe Datenschutz."
   },
   "apply.form.sent.body": {
     "en": "Your application has reached our team. We read every one and will be in touch.",
@@ -255,10 +251,6 @@
     "en": "Something went wrong. Please try again.",
     "t": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
   },
-  "hiring.board.allRoles": {
-    "en": "All roles",
-    "t": "Alle Stellen"
-  },
   "hiring.board.clear": {
     "en": "Clear filters",
     "t": "Filter zurücksetzen"
@@ -275,6 +267,22 @@
     "en": "Open roles",
     "t": "Offene Stellen"
   },
+  "hiring.board.filterAria": {
+    "en": "Filter roles by team",
+    "t": "Stellen nach Team filtern"
+  },
+  "hiring.board.head.role": {
+    "en": "Role",
+    "t": "Position"
+  },
+  "hiring.board.none": {
+    "en": "There are no open roles right now.",
+    "t": "Derzeit gibt es keine offenen Stellen."
+  },
+  "hiring.board.noneHint": {
+    "en": "You can still send a general application through the form below.",
+    "t": "Über das Formular unten können Sie sich trotzdem initiativ bewerben."
+  },
   "hiring.board.search": {
     "en": "Search roles, teams, or locations…",
     "t": "Nach Stellen, Teams oder Standorten suchen…"
@@ -282,14 +290,6 @@
   "hiring.board.searchLabel": {
     "en": "Search roles",
     "t": "Stellen suchen"
-  },
-  "hiring.board.title": {
-    "en": "Where we're *hiring*.",
-    "t": "Wo wir *einstellen*."
-  },
-  "hiring.board.viewRole": {
-    "en": "View role",
-    "t": "Stelle ansehen"
   },
   "hiring.category.advisory": {
     "en": "Advisory",
@@ -315,32 +315,12 @@
     "en": "View open roles",
     "t": "Offene Stellen ansehen"
   },
-  "hiring.hero.eyebrow": {
-    "en": "Hiring · Join the fund",
-    "t": "Karriere · Werden Sie Teil des Fonds"
-  },
   "hiring.hero.intro": {
-    "en": "EV Investment develops premium coastal assets in Quy Nhơn — and we're hiring senior people across investment, development, and client advisory. Find your role below.",
-    "t": "EV Investment entwickelt hochwertige Küstenimmobilien in Quy Nhơn — und wir suchen erfahrene Fachkräfte in Investment, Projektentwicklung und Kundenberatung. Finden Sie unten Ihre Position."
-  },
-  "hiring.hero.stat.offices": {
-    "en": "Office locations",
-    "t": "Standorte"
-  },
-  "hiring.hero.stat.roles": {
-    "en": "Open roles",
-    "t": "Offene Stellen"
-  },
-  "hiring.hero.stat.teams": {
-    "en": "Teams hiring",
-    "t": "Teams stellen ein"
-  },
-  "hiring.hero.title": {
-    "en": "Build coastal Vietnam's *next decade* with us.",
-    "t": "Gestalten Sie mit uns das *nächste Jahrzehnt* der vietnamesischen Küste."
+    "en": "We hire senior people across investment, development and client advisory — in Quy Nhon and Ho Chi Minh City.",
+    "t": "Wir suchen erfahrene Fachkräfte für Investment, Projektentwicklung und Kundenberatung — in Quy Nhơn und Ho-Chi-Minh-Stadt."
   },
   "hiring.process.deep.body": {
-    "en": "A real problem from our actual pipeline — no whiteboard puzzles.",
+    "en": "A real problem from our pipeline — no whiteboard puzzles.",
     "t": "Eine echte Aufgabe aus unserer laufenden Pipeline — keine Whiteboard-Rätsel."
   },
   "hiring.process.deep.title": {
@@ -348,8 +328,8 @@
     "t": "Fachgespräch"
   },
   "hiring.process.eyebrow": {
-    "en": "How we hire",
-    "t": "Wie wir einstellen"
+    "en": "Process",
+    "t": "Ablauf"
   },
   "hiring.process.intro.body": {
     "en": "A 30-minute conversation about you and us — no scripts.",
@@ -360,7 +340,7 @@
     "t": "Kennenlerngespräch"
   },
   "hiring.process.meet.body": {
-    "en": "Time with the people you'd work beside, in Quy Nhơn or remote.",
+    "en": "Time with the people you'd work beside, in Quy Nhon or remote.",
     "t": "Zeit mit den Menschen, mit denen Sie arbeiten würden — in Quy Nhơn oder remote."
   },
   "hiring.process.meet.title": {
@@ -368,16 +348,16 @@
     "t": "Das Team kennenlernen"
   },
   "hiring.process.offer.body": {
-    "en": "Fast, clear, and senior — usually within two weeks.",
-    "t": "Schnell, klar und auf Senior-Ebene — in der Regel innerhalb von zwei Wochen."
+    "en": "Clear and senior — usually within two weeks.",
+    "t": "Klar und auf Senior-Niveau — in der Regel innerhalb von zwei Wochen."
   },
   "hiring.process.offer.title": {
     "en": "Offer",
     "t": "Angebot"
   },
   "hiring.process.title": {
-    "en": "A short, *honest* process.",
-    "t": "Ein kurzer, *ehrlicher* Prozess."
+    "en": "A short, honest process.",
+    "t": "Ein kurzer, ehrlicher Prozess."
   },
   "hiring.team.advisory": {
     "en": "Client Advisory",
@@ -395,13 +375,17 @@
     "en": "Operations",
     "t": "Betrieb"
   },
+  "hiring.title": {
+    "en": "Hiring",
+    "t": "Karriere"
+  },
   "hiring.why.eyebrow": {
-    "en": "Why EV",
-    "t": "Warum EV"
+    "en": "Why join",
+    "t": "Warum wir"
   },
   "hiring.why.focus.body": {
-    "en": "A focused thesis: 100% concentration and expertise in today's most promising emerging market.",
-    "t": "Eine fokussierte These: 100 % Konzentration und Expertise im aussichtsreichsten Schwellenmarkt von heute."
+    "en": "One thesis, one market: full concentration on coastal Vietnam.",
+    "t": "Eine These, ein Markt: volle Konzentration auf Vietnams Küste."
   },
   "hiring.why.focus.title": {
     "en": "Focus",
@@ -412,7 +396,7 @@
     "t": "Datengetriebene Analyse und Prüfung von Objekten, vor denen man tatsächlich stehen kann."
   },
   "hiring.why.rigor.title": {
-    "en": "Institutional rigor",
+    "en": "Institutional rigour",
     "t": "Institutionelle Strenge"
   },
   "hiring.why.scale.body": {
@@ -424,8 +408,8 @@
     "t": "Wachstum von Anfang an"
   },
   "hiring.why.title": {
-    "en": "Why join *now*.",
-    "t": "Warum *jetzt* einsteigen."
+    "en": "Why join now.",
+    "t": "Warum jetzt einsteigen."
   },
   "hiring.why.upside.body": {
     "en": "Senior contributors share in the carry they help create.",
@@ -1056,20 +1040,20 @@
     "t": "{title} — {position} von {total}"
   },
   "publications.cta.readNote": {
-    "en": "READ THE NOTE",
-    "t": "NOTIZ LESEN"
+    "en": "Read the note",
+    "t": "Notiz lesen"
   },
   "publications.cta.readReport": {
-    "en": "READ THE REPORT",
-    "t": "BERICHT LESEN"
+    "en": "Read the report",
+    "t": "Bericht lesen"
   },
   "publications.cta.readWhitepaper": {
-    "en": "READ THE WHITEPAPER",
-    "t": "WHITEPAPER LESEN"
+    "en": "Read the whitepaper",
+    "t": "Whitepaper lesen"
   },
   "publications.cta.watchNote": {
-    "en": "WATCH THE NOTE",
-    "t": "NOTIZ ANSEHEN"
+    "en": "Watch the note",
+    "t": "Notiz ansehen"
   },
   "publications.documentInEnglish": {
     "en": "This summary is translated; the report itself is in English.",
@@ -1077,6 +1061,10 @@
   },
   "publications.downloadPdf": {
     "en": "download the PDF",
+    "t": "PDF herunterladen"
+  },
+  "publications.downloadWhitepaper": {
+    "en": "Download PDF",
     "t": "PDF herunterladen"
   },
   "publications.empty.filter": {
@@ -1087,41 +1075,41 @@
     "en": "Nothing matches “{query}”. Clear the search with Esc, or try a place name — most dispatches are titled after one.",
     "t": "Keine Treffer für „{query}“. Leeren Sie die Suche mit Esc oder versuchen Sie einen Ortsnamen — die meisten Berichte sind nach einem benannt."
   },
-  "publications.eyebrow": {
-    "en": "EV Investment · Publications",
-    "t": "EV Investment · Publikationen"
-  },
   "publications.filter.all": {
-    "en": "ALL",
-    "t": "ALLE"
+    "en": "All",
+    "t": "Alle"
   },
   "publications.filter.aria": {
     "en": "Filter publications by kind",
     "t": "Publikationen nach Art filtern"
   },
   "publications.intro": {
-    "en": "Three kinds of evidence. Research is the desk work — macro models, land sweeps, yield decomposition, published as citable PDFs. Field notes are the ground truth: our people filming the districts we underwrite. The whitepaper is the standing document behind both.",
-    "t": "Drei Arten von Belegen. Research ist die Schreibtischarbeit — Makromodelle, Flächenscreenings, Renditezerlegung, veröffentlicht als zitierfähige PDFs. Feldnotizen sind die Realität vor Ort: unsere Leute filmen die Viertel, die wir prüfen. Das Whitepaper ist das Grundlagendokument hinter beidem."
+    "en": "Research is the desk work — macro models, land sweeps, yield decomposition. Field notes are the ground truth. The whitepaper is the standing document behind both.",
+    "t": "Research ist die Schreibtischarbeit — Makromodelle, Flächenscreenings, Renditezerlegung. Feldnotizen sind die Realität vor Ort. Das Whitepaper ist das Grundlagendokument hinter beidem."
   },
   "publications.kind.fieldNote": {
-    "en": "FIELD NOTE",
-    "t": "FELDNOTIZ"
+    "en": "Field note",
+    "t": "Feldnotiz"
   },
   "publications.kind.fieldNotes": {
-    "en": "FIELD NOTES",
-    "t": "FELDNOTIZEN"
+    "en": "Field notes",
+    "t": "Feldnotizen"
   },
   "publications.kind.research": {
-    "en": "RESEARCH",
-    "t": "RESEARCH"
+    "en": "Research",
+    "t": "Research"
   },
   "publications.kind.whitepaper": {
-    "en": "WHITEPAPER",
-    "t": "WHITEPAPER"
+    "en": "Whitepaper",
+    "t": "Whitepaper"
   },
-  "publications.latestDispatch": {
-    "en": "LATEST DISPATCH",
-    "t": "NEUESTER BERICHT"
+  "publications.minutes": {
+    "en": "min",
+    "t": "Min."
+  },
+  "publications.moreResearch": {
+    "en": "More research",
+    "t": "Weitere Research-Berichte"
   },
   "publications.plate": {
     "en": "Plate {n}",
@@ -1134,6 +1122,14 @@
   "publications.results.showing": {
     "en": "Showing 1–{shown} of {total}",
     "t": "Zeige 1–{shown} von {total}"
+  },
+  "publications.search.hintFocus": {
+    "en": "to focus",
+    "t": "zum Suchen"
+  },
+  "publications.search.hintShortcuts": {
+    "en": "shortcuts",
+    "t": "Tastenkürzel"
   },
   "publications.search.label": {
     "en": "Search publications",
@@ -1163,29 +1159,33 @@
     "en": "Toggle this dialog",
     "t": "Diesen Dialog ein- oder ausblenden"
   },
+  "publications.shortcuts.close": {
+    "en": "Close",
+    "t": "Schließen"
+  },
   "publications.shortcuts.title": {
     "en": "Keyboard shortcuts",
     "t": "Tastenkürzel"
   },
+  "publications.standingDocument": {
+    "en": "Standing document",
+    "t": "Grundlagendokument"
+  },
   "publications.stat.fieldNotes": {
-    "en": "{count, plural, one {# FIELD NOTE} other {# FIELD NOTES}}",
-    "t": "{count, plural, one {# FELDNOTIZ} other {# FELDNOTIZEN}}"
+    "en": "{count, plural, one {# field note} other {# field notes}}",
+    "t": "{count, plural, one {# Feldnotiz} other {# Feldnotizen}}"
   },
   "publications.stat.reports": {
-    "en": "{count, plural, one {# REPORT} other {# REPORTS}}",
-    "t": "{count, plural, one {# BERICHT} other {# BERICHTE}}"
+    "en": "{count, plural, one {# report} other {# reports}}",
+    "t": "{count, plural, one {# Bericht} other {# Berichte}}"
   },
   "publications.stat.updated": {
-    "en": "UPDATED {date}",
-    "t": "AKTUALISIERT {date}"
+    "en": "Updated {date}",
+    "t": "Aktualisiert {date}"
   },
   "publications.stat.whitepapers": {
-    "en": "{count, plural, one {# WHITEPAPER} other {# WHITEPAPERS}}",
-    "t": "{count, plural, one {# WHITEPAPER} other {# WHITEPAPER}}"
-  },
-  "publications.title": {
-    "en": "Field Notes *& Research*",
-    "t": "Feldnotizen *& Research*"
+    "en": "{count, plural, one {# whitepaper} other {# whitepapers}}",
+    "t": "{count, plural, one {# Whitepaper} other {# Whitepaper}}"
   },
   "publications.unavailable": {
     "en": "This publication isn’t available right now —",
@@ -1275,101 +1275,13 @@
     "en": "You need to be signed in to view this page. Sign in and we'll bring you right back.",
     "t": "Sie müssen angemeldet sein, um diese Seite zu sehen. Melden Sie sich an — wir bringen Sie direkt zurück."
   },
-  "team.eyebrow": {
-    "en": "Our people",
-    "t": "Unser Team"
-  },
   "team.intro": {
-    "en": "A partnership of investment, risk and technology specialists building institutional-grade access to Vietnam's premium coastal real estate — on the ground in Quy Nhon and Da Nang.",
-    "t": "Eine Partnerschaft aus Investment-, Risiko- und Technologiespezialisten, die institutionellen Zugang zu Vietnams hochwertigen Küstenimmobilien schafft — vor Ort in Quy Nhon und Da Nang."
-  },
-  "team.join.eyebrow": {
-    "en": "Get involved",
-    "t": "Mitmachen"
-  },
-  "team.join.hiring.body": {
-    "en": "We are always looking for talented analysts and asset managers in Quy Nhon and Da Nang.",
-    "t": "Wir suchen laufend talentierte Analysten und Asset Manager in Quy Nhon und Da Nang."
-  },
-  "team.join.hiring.cta": {
-    "en": "Hiring",
-    "t": "Karriere"
-  },
-  "team.join.hiring.eyebrow": {
-    "en": "Open position",
-    "t": "Offene Stelle"
-  },
-  "team.join.hiring.title": {
-    "en": "Join Us",
-    "t": "Werden Sie Teil des Teams"
-  },
-  "team.join.ir.body": {
-    "en": "Talk to us about co-investing in Vietnam's coastal real estate.",
-    "t": "Sprechen Sie mit uns über Co-Investments in vietnamesische Küstenimmobilien."
-  },
-  "team.join.ir.cta": {
-    "en": "IR Contacts",
-    "t": "IR-Kontakte"
-  },
-  "team.join.ir.eyebrow": {
-    "en": "Investor relations",
-    "t": "Investor Relations"
-  },
-  "team.join.ir.title": {
-    "en": "LP Partner Network",
-    "t": "LP-Partnernetzwerk"
-  },
-  "team.join.title": {
-    "en": "Build the fund with us",
-    "t": "Bauen Sie den Fonds mit uns auf"
+    "en": "Investment, risk and technology specialists building institutional access to Vietnam’s coastal real estate — from an office in Quy Nhon.",
+    "t": "Spezialisten für Investment, Risiko und Technologie, die institutionellen Zugang zu Vietnams Küstenimmobilien schaffen — von einem Büro in Quy Nhon aus."
   },
   "team.leadership.eyebrow": {
     "en": "Leadership",
     "t": "Führung"
-  },
-  "team.leadership.intro": {
-    "en": "Our partners pair hands-on investment, risk-modelling and development experience with on-the-ground execution in Quy Nhon and Da Nang — local presence held to institutional discipline.",
-    "t": "Unsere Partner verbinden praktische Erfahrung in Investment, Risikomodellierung und Projektentwicklung mit der Umsetzung vor Ort in Quy Nhon und Da Nang — lokale Präsenz nach institutionellen Maßstäben."
-  },
-  "team.leadership.photoAlt": {
-    "en": "EV Investment boardroom in Quy Nhon",
-    "t": "Sitzungssaal von EV Investment in Quy Nhon"
-  },
-  "team.leadership.pillar.development.body": {
-    "en": "Specification, contractor selection and oversight of what actually gets built.",
-    "t": "Spezifikation, Auswahl der Bauunternehmen und Aufsicht über das, was tatsächlich entsteht."
-  },
-  "team.leadership.pillar.development.title": {
-    "en": "Development",
-    "t": "Projektentwicklung"
-  },
-  "team.leadership.pillar.execution.body": {
-    "en": "Present in Quy Nhon and Da Nang — a standing presence, not a travel schedule.",
-    "t": "Präsent in Quy Nhon und Da Nang — dauerhaft, nicht nach Reiseplan."
-  },
-  "team.leadership.pillar.execution.title": {
-    "en": "On the ground",
-    "t": "Vor Ort"
-  },
-  "team.leadership.pillar.investment.body": {
-    "en": "Capital structure, entry pricing and the mandates we take from partners.",
-    "t": "Kapitalstruktur, Einstiegspreis und die Mandate, die wir von Partnern übernehmen."
-  },
-  "team.leadership.pillar.investment.title": {
-    "en": "Investment",
-    "t": "Investment"
-  },
-  "team.leadership.pillar.risk.body": {
-    "en": "Downside first — occupancy, currency and exit-timing scenarios before any upside.",
-    "t": "Zuerst das Abwärtsrisiko — Auslastung, Währung und Ausstiegszeitpunkt, erst danach die Rendite."
-  },
-  "team.leadership.pillar.risk.title": {
-    "en": "Risk modelling",
-    "t": "Risikomodellierung"
-  },
-  "team.leadership.title": {
-    "en": "Led by *Institutional Pioneers*",
-    "t": "Geführt von *institutionellen Pionieren*"
   },
   "team.member.ez.bio": {
     "en": "Leads investment strategy and capital partnerships, focused on Vietnam's coastal growth corridors in Quy Nhon and Da Nang.",
@@ -1387,21 +1299,29 @@
     "en": "Director of Research & Risk, CTO",
     "t": "Director Research & Risk, CTO"
   },
+  "team.next.title": {
+    "en": "Work with us, or talk to us.",
+    "t": "Arbeiten Sie mit uns oder sprechen Sie mit uns."
+  },
   "team.offices.eyebrow": {
-    "en": "Presence",
-    "t": "Präsenz"
+    "en": "Offices",
+    "t": "Büros"
   },
   "team.offices.hcmc": {
     "en": "Ho Chi Minh Representative",
     "t": "Repräsentanz Ho-Chi-Minh-Stadt"
   },
+  "team.offices.hcmc.role": {
+    "en": "Investor relations",
+    "t": "Investor Relations"
+  },
   "team.offices.quynhon": {
     "en": "Quy Nhon Head Office",
     "t": "Hauptsitz Quy Nhon"
   },
-  "team.offices.title": {
-    "en": "Where we work",
-    "t": "Wo wir arbeiten"
+  "team.offices.quynhon.role": {
+    "en": "Coastal headquarters",
+    "t": "Hauptsitz an der Küste"
   },
   "team.philosophy.eyebrow": {
     "en": "How we operate",
@@ -1416,32 +1336,28 @@
     "t": "Makro-getriebene Analyse"
   },
   "team.philosophy.risk.body": {
-    "en": "We build our own risk and research stack — algorithmic modelling and conservative leverage are set before capital is committed, so downside is sized before upside is sold.",
-    "t": "Wir bauen unseren eigenen Risiko- und Research-Stack — algorithmische Modellierung und konservative Hebelung stehen fest, bevor Kapital gebunden wird, damit das Abwärtsrisiko bemessen ist, bevor Rendite verkauft wird."
+    "en": "We build our own risk and research stack. Modelling and conservative leverage are set before capital is committed, so downside is sized before upside is sold.",
+    "t": "Wir bauen unseren eigenen Risiko- und Research-Stack. Modellierung und konservative Hebelung stehen fest, bevor Kapital gebunden wird, damit das Abwärtsrisiko bemessen ist, bevor Rendite verkauft wird."
   },
   "team.philosophy.risk.title": {
     "en": "Technology-driven risk",
     "t": "Technologiegetriebenes Risiko"
   },
   "team.philosophy.roots.body": {
-    "en": "On-the-ground presence in Quy Nhon and Da Nang paired with the reporting, governance and transparency international partners expect.",
-    "t": "Präsenz vor Ort in Quy Nhon und Da Nang, verbunden mit dem Reporting, der Governance und der Transparenz, die internationale Partner erwarten."
+    "en": "A standing presence in Quy Nhon, paired with the reporting, governance and transparency international partners expect.",
+    "t": "Eine ständige Präsenz in Quy Nhon, verbunden mit dem Reporting, der Governance und der Transparenz, die internationale Partner erwarten."
   },
   "team.philosophy.roots.title": {
     "en": "Local roots, institutional standards",
     "t": "Lokale Wurzeln, institutionelle Standards"
   },
   "team.philosophy.title": {
-    "en": "A discipline, not a pitch",
-    "t": "Eine Disziplin, kein Verkaufsgespräch"
+    "en": "A discipline, not a pitch.",
+    "t": "Eine Disziplin, kein Verkaufsgespräch."
   },
   "team.title": {
-    "en": "The team behind *EV Investment*",
-    "t": "Das Team hinter *EV Investment*"
-  },
-  "vacancy.apply.eyebrow": {
-    "en": "Apply",
-    "t": "Bewerbung"
+    "en": "Team",
+    "t": "Team"
   },
   "vacancy.apply.intro": {
     "en": "Tell us where you'd fit on the {role} role. A few lines is enough — we read every note and reply within about two weeks.",
@@ -1460,8 +1376,8 @@
     "t": "Vorab Fragen? admin@evinvest.ltd"
   },
   "vacancy.apply.title": {
-    "en": "Send your *application*.",
-    "t": "Senden Sie Ihre *Bewerbung*."
+    "en": "Send your application.",
+    "t": "Senden Sie Ihre Bewerbung."
   },
   "vacancy.applyCta": {
     "en": "Apply for this role",

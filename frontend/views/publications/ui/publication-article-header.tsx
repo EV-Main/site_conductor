@@ -6,6 +6,8 @@ import {
   type Publication,
 } from "@/entities/publication";
 import { translate } from "@/shared/config/i18n";
+import { cn } from "@/shared/lib/utils";
+import { FOCUS_RING } from "@/shared/ui/focus";
 
 import { kindLabel } from "../model/presentation";
 
@@ -24,32 +26,29 @@ export function PublicationArticleHeader({
   const t = translate(locale);
 
   return (
-    <header className="mx-auto max-w-3xl">
+    <header className="flex flex-col items-start gap-4 lg:gap-5">
       <Link
         href={localePath(locale, "/publications")}
-        className="font-mono-tech text-[11px] tracking-[0.15em] text-ink/45 transition-colors hover:text-ink"
+        className={cn(
+          "inline-flex min-h-11 items-center type-nav text-ink-mid hover:text-ink",
+          FOCUS_RING
+        )}
       >
         ← {t("publications.allPublications", "All publications")}
       </Link>
-      <div className="mt-8 flex items-center justify-between gap-4 font-mono-tech text-[11px] tracking-[0.19em]">
-        <span className="flex items-center gap-2.5 text-primary-ink">
-          <span aria-hidden className="size-[7px] bg-primary-ink" />
-          {kindLabel(publication.kind, t)}
-        </span>
+      <p className="type-label text-ink-soft">
+        {kindLabel(publication.kind, t)}
+        {" · "}
         {/* <time> so the dateline is machine-readable on its own, not only
             inside the JSON-LD block. */}
-        <time dateTime={publication.date} className="text-ink/40">
+        <time dateTime={publication.date}>
           {formatPublicationDate(publication.date, "long", locale)}
         </time>
-      </div>
-      <h1 className="mt-5 font-serif-display text-4xl leading-tight font-bold text-white sm:text-5xl">
-        {publication.title}
-      </h1>
-      <p className="mt-5 font-serif-display text-lg leading-relaxed text-ink/90 italic">
-        {publication.dek}
       </p>
+      <h1 className="w-full type-h1 break-words text-ink">{publication.title}</h1>
+      <p className="type-lead text-ink-mid">{publication.dek}</p>
       {publication.author && (
-        <p className="mt-7 border-t border-ink/12 pt-5 font-mono-tech text-[11px] tracking-[0.14em] text-ink/50 uppercase">
+        <p className="w-full border-t border-border pt-4 type-caption text-ink-soft">
           {publication.author}
           {publication.role ? ` · ${publication.role}` : ""}
         </p>

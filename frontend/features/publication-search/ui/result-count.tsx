@@ -14,7 +14,7 @@ export interface ResultCountProps {
 }
 
 /**
- * The quiet mono "SHOWING 1–7 OF 18" line. Dumb on purpose: it counts, it does
+ * The quiet "Showing 1–7 of 18" line. Dumb on purpose: it counts, it does
  * not know what a publication or a query is.
  */
 export function ResultCount({
@@ -27,7 +27,7 @@ export function ResultCount({
     <p
       id={id}
       aria-live="polite"
-      className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-ink/40"
+      className="type-caption text-ink-soft"
     >
       {shown === 0
         ? t("publications.results.none", "No matches")

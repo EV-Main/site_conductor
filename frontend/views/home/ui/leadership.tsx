@@ -5,9 +5,8 @@ import { localePath, type Locale } from "@evinvest/i18n";
 import { team } from "@/entities/team";
 import { translate } from "@/shared/config/i18n";
 import { ArrowLink } from "@/shared/ui/arrow-link";
+import { SectionTitle } from "@/shared/ui/section-title";
 import { Stagger, StaggerItem } from "@/shared/ui/motion";
-
-import { SectionTitle } from "./section-title";
 
 export function Leadership({ locale }: { locale: Locale }) {
   const t = translate(locale);

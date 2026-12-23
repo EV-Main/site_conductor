@@ -32,26 +32,26 @@ export function RoleBlock({
 }: RoleBlockProps) {
   const t = useT();
   return (
-    <div className="rounded-lg border-l-2 border-primary-ink/60 bg-primary-ink/[0.04] py-4 pl-4 pr-3">
-      <p className="mb-3 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-primary-ink">
+    <div className="border-y border-border py-5">
+      <p className="mb-3 type-label text-ink-soft">
         {t("apply.role.eyebrow", "For this role · {title}", { title })}
       </p>
       {requirements.length > 0 && (
         <>
-          <p className="mb-2.5 text-xs text-ink/70">
+          <p className="mb-1 type-body text-ink-mid">
             {t("apply.role.which", "Which of these describe you?")}
           </p>
-          <div className="mb-4 space-y-2.5">
+          <div className="mb-4">
             {requirements.map(requirement => (
               <label
                 key={requirement}
-                className="flex cursor-pointer items-start gap-2.5 text-sm leading-snug text-ink/80"
+                className="flex min-h-11 cursor-pointer items-start gap-3 py-2.5 type-body text-ink"
               >
                 <input
                   type="checkbox"
                   checked={checked.has(requirement)}
                   onChange={() => onToggle(requirement)}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                  className="mt-1 size-4 shrink-0 accent-primary"
                 />
                 <span>{requirement}</span>
               </label>
@@ -60,6 +60,7 @@ export function RoleBlock({
         </>
       )}
       <TextField
+        variant="underline"
         label={screeningQuestion}
         rows={3}
         value={screeningValue}
