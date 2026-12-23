@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Visual-regression baselines: the coming-soon stub at `/` (views/coming-soon)
-// and the pages that wear the redesign shell. One baseline per page and viewport
-// (playwright.config.ts projects, matched by tag). Behaviour of the shell, which
-// needs no screenshot, is in shell.spec.ts.
+// Visual-regression baselines: the home page at `/` (views/home) and the other
+// pages that wear the redesign shell. One baseline per page and viewport
+// (playwright.config.ts projects, matched by tag). Behaviour that needs no
+// screenshot is in home.spec.ts and shell.spec.ts.
 //
 // The terrain canvas animates on every frame; under reduced motion it paints
 // one still frame per layout and never animates (lib/terrain/scene.ts), which
@@ -15,16 +15,49 @@ test.use({ contextOptions: { reducedMotion: "reduce" } });
 // corner. Its node is `aria-hidden` (pure decoration over the canvas), so it
 // has no role or name to locate it by — the attribute is the scene's own
 // "drawn" signal.
-const SURFACE = '[data-surface="coming-soon"]';
-const DRAWN_LABEL = `${SURFACE} [data-on]`;
-
 // Web fonts shift glyph metrics, the headline refits itself and the scene
 // relayouts once `document.fonts.ready` resolves — a baseline is only
 // comparable after that.
-async function gotoComingSoon(page: Page) {
+async function gotoHome(page: Page) {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForLoadState("networkidle");
+  // Not `networkidle`: the drawn label is what proves hydration.
+  await expect(page.getByRole("main").locator("[data-on]")).toBeVisible({
+    timeout: 15_000,
+  });
+}
+
+// A full-page capture does not scroll, so sections that reveal on scroll would
+// be shot at opacity 0, and lazy images below the fold would be blank.
+async function revealWholePage(page: Page) {
+  await page.evaluate(async () => {
+    const frame = () => new Promise(done => requestAnimationFrame(done));
+    const step = window.innerHeight / 2;
+    for (let y = 0; y < document.body.scrollHeight; y += step) {
+      window.scrollTo({ top: y, behavior: "instant" });
+      // Two frames: IntersectionObserver reports after the next paint.
+      await frame();
+      await frame();
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    await Promise.all(
+      [...document.images]
+        .filter(image => image.getClientRects().length > 0)
+        .map(image => {
+          image.loading = "eager";
+          return image.decode();
+        })
+    );
+  });
+  // The reveal wrappers carry their state as an inline opacity.
+  await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll<HTMLElement>('main [style*="opacity"]')]
+        .filter(node => node.getClientRects().length > 0)
+        .every(node => getComputedStyle(node).opacity === "1"),
+    undefined,
+    { timeout: 15_000 }
+  );
 }
 
 // The label fades in through a CSS transition, which surfaces through the Web
@@ -121,26 +154,22 @@ test(
   }
 );
 
+// The terrain canvas and the logo marquee are not masked: reduced motion holds
+// both still (scene.ts, redesign.css).
 test(
-  "- mismatch on: coming-soon",
+  "- mismatch on: home",
   { tag: ["@desktop", "@mobile"] },
   async ({ page }) => {
-    await gotoComingSoon(page);
-
-    const surface = page.locator(SURFACE);
-    await expect(surface).toBeVisible();
-    // The owner dropped the Admin link and the "Illustrative" caption
-    // (2026-10-18); a screenshot diff alone would not say which of them
-    // crept back, so pin them explicitly next to the headline.
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await gotoHome(page);
+    // The owner dropped the Admin link; a screenshot diff alone would not say
+    // that it came back.
     await expect(page.getByRole("link", { name: "Admin" })).toHaveCount(0);
-    await expect(page.getByText("Illustrative")).toHaveCount(0);
-    // A dead client bundle leaves the canvas blank and the label hidden — a
-    // structurally valid but empty capture. Fail loud instead.
-    await expect(page.locator(DRAWN_LABEL)).toBeVisible({ timeout: 15_000 });
+    await revealWholePage(page);
     await waitForMotionToSettle(page);
-
     await hideDevChrome(page);
-    await expect(surface).toHaveScreenshot("coming-soon.png");
+    await expect(page).toHaveScreenshot("home.png", {
+      fullPage: true,
+      mask: [copyright(page)],
+    });
   }
 );
