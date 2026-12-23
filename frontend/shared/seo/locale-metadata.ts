@@ -22,10 +22,10 @@ import { pageMetadata } from "@/shared/seo/page-metadata";
 /// lookup could not enforce.
 const META = (t: Translate) => ({
   home: {
-    title: t("meta.home.tagline", "Invest in China+1 narrative"),
+    title: t("meta.home.title", "Coastal real estate in Quy Nhon, Vietnam"),
     description: t(
       "meta.home.description",
-      "Through Vietnam, with Quy-Nhon based fund, - we have direct pulse on Real Estate and tourist flows. Follow the money."
+      "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate."
     ),
   },
   team: {

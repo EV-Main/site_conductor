@@ -3,11 +3,11 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /** Never shrink the display line below this, px: past it the lines may wrap. */
-const MIN_SIZE = 32;
+const MIN_SIZE = 24;
 
 /**
  * The display headline, two lines that must each stay on one line. CSS sizes
- * it off the viewport (`--cs-display`); this island only shrinks it further
+ * it off the viewport (`type-hero`); this island only shrinks it further
  * when a line would still overflow its column — long words in a narrow grid
  * track, or the fallback face before the serif arrives.
  */
@@ -64,18 +64,12 @@ export function Headline({
     };
   }, []);
 
-  // `lang="en"`: the line is the brand's own and stays English under every
-  // locale, so a reader's screen reader must not voice it in, say, Russian.
   return (
-    <h1
-      ref={h1Ref}
-      lang="en"
-      className="m-0 font-serif text-(length:--cs-display) leading-none font-light tracking-(--cs-display-tracking) text-ink"
-    >
+    <h1 ref={h1Ref} className="m-0 type-hero text-ink">
       <span className="block whitespace-nowrap">
         <span ref={firstRef}>{first}</span>
       </span>
-      <span className="block whitespace-nowrap pl-(--cs-display-indent)">
+      <span className="block whitespace-nowrap pl-[0.6em] lg:pl-[1.05em]">
         <span ref={secondRef}>{second}</span>
       </span>
     </h1>

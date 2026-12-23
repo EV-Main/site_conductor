@@ -69,7 +69,7 @@ export const fontPlayfair = localFont({
   adjustFontFallback: false,
   fallback: ["Georgia", "ui-serif", "serif"],
   // No preload: the document every page renders imports this module, so a
-  // preload costs the coming-soon page 396 KB of a face it sets nothing in,
+  // preload would cost a redesigned page 396 KB of a face it sets nothing in,
   // in competition with the one it needs. Only the status pages use Playfair.
   preload: false,
   variable: "--font-playfair",

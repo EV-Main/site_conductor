@@ -10,7 +10,6 @@
      zero radius, no shadows and serif h1–h3.
    - The font class gives it Source Serif 4 and makes Next preload the face on
      that route only.
-   - The coming-soon page must stay outside the scope.
    - A portal (dialog, sheet, popover) renders into <body>, so it needs both
      again unless the scope is on <html>.
 
@@ -116,6 +115,20 @@
   font-size: var(--type-display-size);
   line-height: var(--type-display-lh);
   letter-spacing: var(--type-display-tracking);
+
+  :where(& *) {
+    font-family: inherit;
+  }
+}
+
+/* The home headline scales with the viewport between the phone and the desktop
+   sizes of the mockup, so both its lines stay on one line each. */
+@utility type-hero {
+  font-family: var(--brand-font-display, Georgia), ui-serif, serif;
+  font-weight: 300;
+  font-size: clamp(3.125rem, 7.6vw, 7rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 
   :where(& *) {
     font-family: inherit;
@@ -259,5 +272,24 @@
   [data-redesign] :is(h1, h2, h3, .font-serif-display),
   [data-redesign] :is(h1, h2, h3, .font-serif-display) :where(*) {
     font-family: var(--brand-font-display, Georgia), ui-serif, serif;
+  }
+}
+
+/* The partner strip of the home page: four equal copies, so a quarter of the
+   track is one loop. 32s is one copy at about 24px/s. Without motion the strip
+   stands still. */
+@keyframes home-marquee {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-marquee {
+    animation: home-marquee 32s linear infinite;
+  }
+
+  .home-marquee:hover {
+    animation-play-state: paused;
   }
 }

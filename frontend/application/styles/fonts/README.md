@@ -91,7 +91,7 @@ Widening `BASE` is cheap for Inter and expensive for Playfair — measure before
 adding a range, and drop anything that only ever appears in source comments (the
 box-drawing rules, for one).
 
-## Source Serif 4 (coming-soon page and the redesigned site)
+## Source Serif 4 (the redesigned site)
 
 The upstream variable fonts are from
 [google/fonts `ofl/sourceserif4`](https://github.com/google/fonts/tree/main/ofl/sourceserif4).

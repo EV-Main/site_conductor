@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { Container } from "@evinvest/uikit";
 import { mountTerrain } from "../lib/terrain/scene";
 
 /**
@@ -11,11 +12,11 @@ import { mountTerrain } from "../lib/terrain/scene";
 export function TerrainHero({
   children,
   label,
-  containerClassName,
+  footer,
 }: {
   children: ReactNode;
   label: ReactNode;
-  containerClassName: string;
+  footer: ReactNode;
 }) {
   const heroRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLDivElement>(null);
@@ -32,17 +33,19 @@ export function TerrainHero({
   }, []);
 
   return (
-    <div ref={heroRef} className="relative isolate flex flex-1 flex-col">
+    <div ref={heroRef} className="relative isolate flex flex-col">
       <canvas
         ref={canvasRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-1 block size-full"
       />
-      <div className={`${containerClassName} flex flex-1 flex-col`}>
+      <Container>
         {children}
+        {/* The motion spec's field height: the scene puts its horizon just
+            below this box's top. */}
         <div
           ref={fieldRef}
-          className="relative mt-(--cs-field-mt) min-h-90 flex-1"
+          className="relative mt-6 h-90 lg:mt-0 lg:h-[clamp(22.5rem,44vh,29.375rem)]"
         >
           {/* `transform` is the scene's (it follows the anchor every frame);
               the side flip uses `translate`, a separate property, so the two
@@ -55,7 +58,8 @@ export function TerrainHero({
             {label}
           </div>
         </div>
-      </div>
+        {footer}
+      </Container>
     </div>
   );
 }
