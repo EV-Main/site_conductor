@@ -79,6 +79,7 @@ const collapses: [string, string][] = [
   ["/en/publications/whitepaper", "/publications/whitepaper"],
   ["/en/whitepaper.pdf", "/whitepaper.pdf"],
   ["/en/terms", "/terms"],
+  ["/en/llms.txt", "/llms.txt"],
   // Siblings that merely start with a retired root's name are other pages.
   ["/en/teams", "/teams"],
   ["/en/teams/list", "/teams/list"],
@@ -86,7 +87,7 @@ const collapses: [string, string][] = [
 
 // Retired pages must reach the 404 rewrite as themselves, not be collapsed
 // first.
-const passesThrough = ["/en/apps", "/en/llms.txt"];
+const passesThrough = ["/en/apps"];
 
 const failures: string[] = [];
 
@@ -312,7 +313,6 @@ const retiredBases = [
   "/apps/rea/listings",
   "/blogs",
   "/blogs/some-post",
-  "/llms.txt",
 ];
 // The same pages under every locale prefix.
 const retired = [
@@ -325,6 +325,7 @@ const stays = [
   ...LOCALES.map(locale => `/${locale}`),
   "/robots.txt",
   "/sitemap.xml",
+  "/llms.txt",
   ...restored,
   ...LOCALES.filter(locale => locale !== "en").flatMap(locale =>
     restored.map(path => `/${locale}${path}`)

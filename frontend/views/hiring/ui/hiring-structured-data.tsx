@@ -1,11 +1,10 @@
 import type { VacancySummary } from "@/entities/vacancy";
+import { englishMeta } from "@/shared/seo/locale-metadata";
 import { PageGraph } from "@/shared/seo/page-graph";
 import { ldAbs, ORG_ID } from "@/shared/seo/json-ld";
 
 const PATH = "/hiring";
-const NAME = "Hiring";
-const DESCRIPTION =
-  "Open roles at EV Investment across investment, development, client advisory and operations.";
+const { title: NAME, description: DESCRIPTION } = englishMeta("hiring");
 
 // The board as a CollectionPage over an ItemList pointing at each role page.
 // Deliberately NOT a list of JobPosting nodes: Google wants exactly one

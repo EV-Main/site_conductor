@@ -23,14 +23,7 @@ import { TourStepper } from "./tour-stepper";
 const SHEET =
   "top-auto bottom-0 left-0 flex h-[calc(100dvh-2rem)] max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-y-auto rounded-none border-0 border-t border-border bg-secondary p-0 sm:max-w-none lg:h-dvh lg:border-0 lg:bg-background data-[state=open]:zoom-in-100 data-[state=closed]:zoom-out-100 motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none";
 
-export function ShowcaseTour({
-  copy,
-  fontClassName,
-}: {
-  copy: TourCopy;
-  /** The redesign's font class: the portal renders outside the shell's scope. */
-  fontClassName: string;
-}) {
+export function ShowcaseTour({ copy }: { copy: TourCopy }) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   return (
@@ -56,8 +49,9 @@ export function ShowcaseTour({
       <DialogContent
         showCloseButton={false}
         aria-label={copy.heading}
+        // A portal renders outside the shell's scope.
         data-redesign
-        className={cn(SHEET, fontClassName)}
+        className={SHEET}
       >
         <div className="shrink-0 border-b border-border">
           <Container className="flex min-h-16 items-center justify-between gap-4 lg:min-h-22">

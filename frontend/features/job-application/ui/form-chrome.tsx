@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "@evinvest/uikit";
 import { localePath } from "@evinvest/i18n";
 import { useLocale, useT } from "@evinvest/i18n/react";
 import { FOCUS_RING } from "@/shared/ui/focus";
-import { outlineButtonClass } from "@/shared/ui/outline-button-link";
+import { SubmitButton } from "@/shared/ui/submit-button";
 
 /** Submit button + what the application is used for. */
 export function FormFooter({ sending }: { sending: boolean }) {
@@ -13,24 +12,11 @@ export function FormFooter({ sending }: { sending: boolean }) {
   const locale = useLocale();
   return (
     <div className="mt-8 flex flex-col gap-4 lg:mt-10 lg:flex-row lg:items-center lg:gap-8">
-      <Button
-        type="submit"
-        // Not `disabled`: that drops focus while the request runs.
-        aria-disabled={sending}
-        aria-busy={sending}
-        onClick={event => {
-          if (sending) event.preventDefault();
-        }}
-        className={outlineButtonClass(
-          "w-full aria-disabled:opacity-60 lg:w-auto"
-        )}
-      >
-        <span className="type-nav">
-          {sending
-            ? t("form.sending", "Sending…")
-            : t("apply.form.submit", "Send application")}
-        </span>
-      </Button>
+      <SubmitButton sending={sending}>
+        {sending
+          ? t("form.sending", "Sending…")
+          : t("apply.form.submit", "Send application")}
+      </SubmitButton>
       <p className="type-caption text-ink-soft">
         {t("apply.form.privacy", "Used only to assess this application.")}{" "}
         <Link

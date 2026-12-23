@@ -1,20 +1,12 @@
-/* Type and layout foundation of the redesigned site. Imported by globals.css,
+/* Type and layout foundation of the site. Imported by globals.css,
    because Tailwind reads `@utility` only inside its own stylesheet graph.
 
-   THE SCOPE HOOK is the `data-redesign` attribute. A redesigned shell or page
-   opts in like this, with `fontSourceSerif` from ./fonts/source-serif:
+   THE SCOPE HOOK is the `data-redesign` attribute. It gives the subtree the
+   gutter, section padding, grid, zero radius and no shadows. A portal (dialog,
+   sheet, popover) renders into <body>, so it needs the attribute again.
 
-     <div data-redesign className={fontSourceSerif.variable}>
-
-   - The attribute gives the subtree the redesign gutter, section padding, grid,
-     zero radius, no shadows and serif h1–h3.
-   - The font class gives it Source Serif 4 and makes Next preload the face on
-     that route only.
-   - A portal (dialog, sheet, popover) renders into <body>, so it needs both
-     again unless the scope is on <html>.
-
-   The `type-*` utilities work anywhere, but the serif ones need the font class
-   above them. They are not `text-*` theme sizes on purpose: tailwind-merge
+   The serif of the `type-*` utilities comes from the font class on <html>
+   (./fonts/source-serif). The utilities are not `text-*` theme sizes on purpose: tailwind-merge
    reads an unknown `text-nav` as a colour and drops `text-ink`.
 
    Sizes are in rem, so they follow the reader's browser font size. */
@@ -285,15 +277,6 @@
 [data-redesign],
 [data-redesign] * {
   --tw-shadow: 0 0 #0000;
-}
-
-/* A heading without a `type-*` utility still gets the redesign serif instead of
-   the Playfair that globals.css gives it. In `base`, so every utility wins. */
-@layer base {
-  [data-redesign] :is(h1, h2, h3, .font-serif-display),
-  [data-redesign] :is(h1, h2, h3, .font-serif-display) :where(*) {
-    font-family: var(--brand-font-display, Georgia), ui-serif, serif;
-  }
 }
 
 /* The partner strip of the home page: four equal copies, so a quarter of the

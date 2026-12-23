@@ -15,14 +15,13 @@ const LOCALE_ALT = "en|ru|vi|fr|de";
 //     redirects() — a 308 there would answer `/en/team` with a redirect
 //     before the 404 rewrite is ever consulted,
 //   - scripts/redirect-check.mts, through the rules' output.
-// Segment-wise: each root matches itself and anything below it; llms.txt is a
-// single file.
+// Segment-wise: each root matches itself and anything below it.
 const RETIRED_ROOTS = "apps|blogs";
-const RETIRED_PATH = `(?:(?:${RETIRED_ROOTS})(?:/.*)?|llms\\.txt)`;
+const RETIRED_PATH = `(?:${RETIRED_ROOTS})(?:/.*)?`;
 // Same set as a lookahead, for sources that must leave these paths alone.
 // `(?:/|$)` keeps it to the whole segment: `/en/teams` is another page and
 // still collapses.
-const NOT_COLLAPSED = `(?!(?:(?:${RETIRED_ROOTS})(?:/|$)|llms\\.txt$))`;
+const NOT_COLLAPSED = `(?!(?:${RETIRED_ROOTS})(?:/|$))`;
 // A destination no route owns, two segments deep so the `[locale]` dynamic
 // route cannot claim it (that path 404s via NoFallbackError and re-renders,
 // the shape behind the #229 loop). Next answers a real 404.

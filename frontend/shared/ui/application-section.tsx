@@ -1,14 +1,20 @@
 import type { ReactNode } from "react";
 import { Container } from "@evinvest/uikit";
 
-/** The closing "apply" band: the pitch beside the application form. */
+/** A form band: the pitch beside the form. */
 export function ApplicationSection({
+  id = "apply",
+  flushTop = false,
   title,
   intro,
   footnote,
   extra,
   children,
 }: {
+  /** The band's anchor. */
+  id?: string;
+  /** Under a page hero, which already leaves the room above. */
+  flushTop?: boolean;
   title: string;
   intro: string;
   footnote: string;
@@ -17,14 +23,14 @@ export function ApplicationSection({
 }) {
   return (
     <section
-      id="apply"
-      aria-labelledby="apply-title"
-      className="py-(--band-py)"
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={flushTop ? "pb-(--band-py)" : "py-(--band-py)"}
     >
       <Container>
         <div className="grid grid-cols-(--layout-cols) gap-x-(--layout-gap) gap-y-8 border-t border-border pt-7 lg:pt-12">
           <div className="col-span-full flex min-w-0 flex-col items-start gap-3 lg:col-span-5 lg:gap-5">
-            <h2 id="apply-title" className="type-h2 text-ink">
+            <h2 id={`${id}-title`} className="type-h2 text-ink">
               {title}
             </h2>
             <p className="max-w-120 type-body text-ink-mid">{intro}</p>

@@ -78,9 +78,9 @@ export function GET() {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>${escapeXml(`${SITE.name} — Field Notes & Research`)}</title>
+    <title>${escapeXml(`${SITE.name} — Publications`)}</title>
     <link>${escapeXml(abs("/publications"))}</link>
-    <description>${escapeXml("Field notes filmed in Quy Nhơn and institutional research on Vietnam coastal real estate.")}</description>
+    <description>${escapeXml("Research and field notes on Vietnam’s coastal real estate.")}</description>
     <language>${SITE.defaultLocale}</language>
     <atom:link href="${escapeXml(abs("/publications/feed.xml"))}" rel="self" type="application/rss+xml" />
 ${items}

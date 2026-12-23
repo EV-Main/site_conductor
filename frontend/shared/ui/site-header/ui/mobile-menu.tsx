@@ -28,8 +28,6 @@ export type MobileMenuProps = {
   primary: NavItem[];
   secondary: NavItem[];
   labels: { open: string; close: string; dialog: string };
-  /** The redesign's font class: the portal renders outside the shell's scope. */
-  fontClassName: string;
 };
 
 function Menu({
@@ -37,7 +35,6 @@ function Menu({
   primary,
   secondary,
   labels,
-  fontClassName,
 }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -49,8 +46,9 @@ function Menu({
       <DialogContent
         showCloseButton={false}
         aria-label={labels.dialog}
+        // A portal renders outside the shell's scope.
         data-redesign
-        className={cn(SHEET, fontClassName)}
+        className={SHEET}
       >
         <Container className="flex h-16 shrink-0 items-center justify-between">
           {/* The logo can link to the page that is already open. */}

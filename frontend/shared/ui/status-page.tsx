@@ -1,14 +1,12 @@
 import type { ReactNode } from "react";
-import { Container, Section } from "@evinvest/uikit";
+import { Container } from "@evinvest/uikit";
 
 interface StatusPageProps {
   code: string;
   eyebrow: string;
-  /** Keeps its trailing space: the accent follows it on the same line. */
-  headlineLead: string;
-  headlineAccent: string;
+  headline: string;
   subtext: string;
-  /** The buttons under the text. */
+  /** The links and buttons under the text. */
   children: ReactNode;
 }
 
@@ -20,27 +18,19 @@ interface StatusPageProps {
 export function StatusPage({
   code,
   eyebrow,
-  headlineLead,
-  headlineAccent,
+  headline,
   subtext,
   children,
 }: StatusPageProps) {
   return (
-    <Section className="px-0">
-      <Container>
-        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <p className="type-label text-ink-soft">{eyebrow}</p>
-          <p className="mt-4 type-display text-ink">{code}</p>
-          <h1 className="mt-4 type-h1 text-ink">
-            {headlineLead}
-            <span className="italic text-primary-ink">{headlineAccent}</span>.
-          </h1>
-          <p className="mt-5 max-w-md type-lead text-ink-mid">{subtext}</p>
-          <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
-            {children}
-          </div>
-        </div>
+    <section className="pt-12 pb-16 lg:py-30">
+      <Container className="flex flex-col items-start gap-5 lg:gap-8">
+        <p className="type-label text-ink-soft">{eyebrow}</p>
+        <p className="type-figure text-ink-soft">{code}</p>
+        <h1 className="type-h1 break-words text-ink">{headline}</h1>
+        <p className="max-w-180 type-lead text-ink-mid">{subtext}</p>
+        <div className="flex flex-wrap items-center gap-6">{children}</div>
       </Container>
-    </Section>
+    </section>
   );
 }

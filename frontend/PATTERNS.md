@@ -279,25 +279,29 @@ a reveal to a section needs no test change; adding a *looping* decoration does
   site footer of its own. The header takes layout space, so a page adds no offset
   for it. A route puts its own control into the header with `HeaderAction`.
 - **Scope.** The `data-redesign` attribute gives the subtree the gutter, section
-  padding, grid, zero radius, no shadows and serif headings
+  padding, grid, zero radius and no shadows
   (`application/styles/redesign.css`, see its header comment). A portal renders
-  outside the scope, so it needs the attribute and the font class again, as the
-  mobile menu does.
-- **Heading face.** Source Serif 4, loaded by
-  `application/styles/fonts/source-serif.ts`. The Cyrillic faces are separate files
-  with a `unicode-range`, so only a page with Cyrillic text downloads them.
+  outside the scope, so it needs the attribute again, as the mobile menu does.
+- **Fonts.** Inter for text and Source Serif 4 for headings, both on `<html>`
+  (`application/layout/site-document.tsx`). The Source Serif Cyrillic faces are
+  separate files with a `unicode-range`, so only a page with Cyrillic text
+  downloads them.
 - **Type.** Use the `type-*` utilities (`type-h1`, `type-body`, `type-nav`, …), not
-  `text-*` sizes. The serif ones need the font class above them.
+  `text-*` sizes.
+- **Page frame.** A page opens with `shared/ui/page-hero.tsx` (the one h1 and the
+  lead). Form bands use `shared/ui/application-section.tsx` (`flushTop` right under the hero), offices use
+  `shared/ui/offices-section.tsx`. Form controls are the underline `TextField` and
+  `SubmitButton`. A link is an `ArrowLink` or an `OutlineButtonLink`.
+- **Offices.** `shared/config/office-format.ts` formats every address on screen,
+  from `OFFICES` in `shared/config/site.ts`.
 - **Navigation lists.** `shared/config/navigation.ts` holds the header and footer
   links, with locale-free hrefs. An entry without `href` is not rendered;
   `resolveNav` applies that and `localePath`.
 - **Logo.** `shared/ui/brand-logo.tsx` sets the wordmark as text in the heading
-  face, so it needs the font class above it.
+  face.
 - **Status pages.** `shared/ui/status-page.tsx` is the body of the 404, 403, 401 and
   500 screens. `views/status` fills it for the first three; `error.tsx` takes its
   copy from `StatusCopyProvider`.
 
 - **Paper band.** `data-surface="paper"` with `bg-background text-ink` turns a
   band inside the scope to ink on paper. Tokens keep their names.
-
-Playfair is still the display face outside the scope.

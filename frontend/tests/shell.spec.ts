@@ -178,6 +178,84 @@ test(
   }
 );
 
+// The titles of shared/seo/locale-metadata.ts under the template of
+// application/metadata.ts. The head does not depend on the viewport.
+const TITLES = [
+  { path: "/", title: "Coastal real estate in Quy Nhon, Vietnam" },
+  { path: "/publications", title: "Publications" },
+  { path: "/team", title: "Team" },
+  { path: "/hiring", title: "Hiring" },
+  { path: "/contact", title: "Contact" },
+];
+
+for (const { path, title } of TITLES) {
+  test(
+    `should set the document title on ${path}`,
+    { tag: "@desktop" },
+    async ({ page }) => {
+      await page.goto(path);
+
+      await expect(page).toHaveTitle(`${title} | EV Investment Fund`);
+    }
+  );
+}
+
+test(
+  "should show the Gia Lai address of the head office on the contact page",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await page.goto("/contact");
+
+    const office = page
+      .getByRole("region", { name: "Offices" })
+      .getByRole("listitem")
+      .filter({
+        has: page.getByRole("heading", { name: "Quy Nhon Head Office" }),
+      });
+
+    await expect(office).toContainText("01 Nguyễn Tất Thành");
+    await expect(office).toContainText("Quy Nhơn, Gia Lai 590000");
+  }
+);
+
+test.describe("llms.txt", () => {
+  test(
+    "should serve a plain text map of the live pages",
+    { tag: "@desktop" },
+    async ({ request }) => {
+      const response = await request.get("/llms.txt");
+
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toContain("text/plain");
+      // The origin is configurable, so only the paths are compared.
+      const linked = [
+        ...(await response.text()).matchAll(/\]\(([^)]+)\)/g),
+      ].map(match => new URL(match[1]).pathname);
+      expect(linked).toEqual(
+        expect.arrayContaining([
+          "/",
+          "/publications",
+          "/publications/whitepaper",
+          "/team",
+          "/hiring",
+          "/contact",
+        ])
+      );
+    }
+  );
+
+  test(
+    "should redirect the /en form to the unprefixed file",
+    { tag: "@desktop" },
+    async ({ request }) => {
+      const response = await request.get("/en/llms.txt", { maxRedirects: 0 });
+
+      expect(response.status()).toBe(308);
+      expect(response.headers()["location"]).toBe("/llms.txt");
+    }
+  );
+});
+
 // Indexing rules do not depend on the viewport, so one project is enough.
 // A meta tag has no role or name, hence the CSS locator.
 test.describe("search indexing", () => {
@@ -220,6 +298,31 @@ test.describe("search indexing", () => {
       ].map(match => new URL(match[1]).pathname);
 
       expect(paths).toContain("/contact");
+      expect(
+        paths.filter(path => /\/(terms|privacy|risk)$/.test(path))
+      ).toEqual([]);
+    }
+  );
+
+  // The articles are those of the committed seed
+  // (entities/publication/model); each exists in English only.
+  test(
+    "should list each publication article once and neither the whitepaper nor a legal draft",
+    { tag: "@desktop" },
+    async ({ request }) => {
+      const response = await request.get("/sitemap.xml");
+      expect(response.status()).toBe(200);
+      const paths = [
+        ...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g),
+      ].map(match => new URL(match[1]).pathname);
+
+      expect(
+        paths.filter(path => path.includes("/publications/")).sort()
+      ).toEqual([
+        "/publications/hospitality_yield_shifts",
+        "/publications/vietnam_coastal_2026",
+        "/publications/vietnam_tail_risk",
+      ]);
       expect(
         paths.filter(path => /\/(terms|privacy|risk)$/.test(path))
       ).toEqual([]);

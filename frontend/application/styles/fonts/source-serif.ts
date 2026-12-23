@@ -1,13 +1,11 @@
 import localFont from "next/font/local";
 import "./source-serif-cyrillic.css";
 
-// The display face of the redesigned site. A module of its own rather than a third
-// export of ./index.ts: next/font preloads every face of the module a route
-// imports, and index.ts is imported by the document every page renders.
+// The display face of the site.
 //
 // `variable` is the uikit's brand-scope hook, not a private name: `font-serif`
-// is `@theme inline`, so its var() chain resolves on the element and the scope
-// that sets `--brand-font-display` re-fonts its own subtree only.
+// and `font-display` read `--brand-font-display`, so the class on `<html>`
+// sets them for every page, portals included.
 //
 // The two files here hold Latin and Vietnamese; Cyrillic is a separate pair
 // that is not preloaded (./source-serif-cyrillic.css).
@@ -24,7 +22,7 @@ export const fontSourceSerif = localFont({
       weight: "300",
     },
   ],
-  // `block`, not Playfair's `optional`: the headlines must be set in the
+  // `block`, not `optional`: the headlines must be set in the
   // mockup's face. `optional` gives the font 100ms and then
   // keeps Georgia for the whole view, and a cold visit does not make 100ms.
   // `block` holds the text invisible until the preloaded 170 KB file arrives

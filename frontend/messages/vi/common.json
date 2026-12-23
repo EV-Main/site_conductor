@@ -163,17 +163,17 @@
     "en": "Skip to content",
     "t": "Chuyển đến nội dung"
   },
-  "contact.channel.general": {
-    "en": "Email",
-    "t": "Email"
-  },
-  "contact.eyebrow": {
-    "en": "Contact",
-    "t": "Liên hệ"
-  },
   "contact.form.email.placeholder": {
     "en": "jane@example.com",
     "t": "an@example.com"
+  },
+  "contact.form.footnote": {
+    "en": "We reply personally, usually within two business days.",
+    "t": "Chúng tôi trả lời trực tiếp, thường trong hai ngày làm việc."
+  },
+  "contact.form.intro": {
+    "en": "Prefer email? Write to us directly.",
+    "t": "Bạn muốn dùng email? Hãy viết trực tiếp cho chúng tôi."
   },
   "contact.form.message.label": {
     "en": "Message",
@@ -203,25 +203,9 @@
     "en": "Questions about a role, an investment, or one of our coastal developments? Send a note and a person — not a bot — will reply.",
     "t": "Bạn có câu hỏi về một vị trí, một khoản đầu tư, hay một trong những dự án ven biển của chúng tôi? Hãy gửi tin nhắn — một con người, không phải bot, sẽ trả lời."
   },
-  "contact.office.hcmc.city": {
-    "en": "Ho Chi Minh City",
-    "t": "Thành phố Hồ Chí Minh"
-  },
-  "contact.office.hcmc.line": {
-    "en": "Investor relations · District 1",
-    "t": "Quan hệ nhà đầu tư · Quận 1"
-  },
-  "contact.office.hq.city": {
-    "en": "Quy Nhơn",
-    "t": "Quy Nhơn"
-  },
-  "contact.office.hq.line": {
-    "en": "Coastal HQ · Bình Định, Vietnam",
-    "t": "Trụ sở ven biển · Bình Định, Việt Nam"
-  },
   "contact.title": {
-    "en": "Let's *talk*.",
-    "t": "Hãy *trò chuyện*."
+    "en": "Let's talk.",
+    "t": "Hãy trò chuyện."
   },
   "document.downloadAria": {
     "en": "Download {title} as PDF",
@@ -799,10 +783,6 @@
     "en": "Effective date",
     "t": "Ngày hiệu lực"
   },
-  "legal.eyebrow": {
-    "en": "Legal",
-    "t": "Pháp lý"
-  },
   "legal.privacy.controller.title": {
     "en": "Who is responsible",
     "t": "Ai chịu trách nhiệm"
@@ -944,16 +924,16 @@
     "t": "Xác minh danh tính"
   },
   "meta.contact.description": {
-    "en": "Get in touch with EV Investment — hiring, investment, and our coastal developments in Quy Nhơn, Vietnam.",
-    "t": "Liên hệ với EV Investment — tuyển dụng, đầu tư và các dự án ven biển của chúng tôi tại Quy Nhơn, Việt Nam."
+    "en": "Contact EV Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City.",
+    "t": "Liên hệ EV Investment qua biểu mẫu hoặc email. Văn phòng tại Quy Nhơn và TP. Hồ Chí Minh."
   },
   "meta.contact.title": {
     "en": "Contact",
     "t": "Liên hệ"
   },
   "meta.hiring.description": {
-    "en": "Join EV Investment — senior roles across investment, development, and client advisory for premium coastal developments in Quy Nhơn, Vietnam.",
-    "t": "Gia nhập EV Investment — các vị trí cấp cao về đầu tư, phát triển dự án và tư vấn khách hàng cho những dự án ven biển cao cấp tại Quy Nhơn, Việt Nam."
+    "en": "We hire senior people across investment, development and client advisory — in Quy Nhon and Ho Chi Minh City.",
+    "t": "Chúng tôi tuyển nhân sự cấp cao cho các mảng đầu tư, phát triển dự án và tư vấn khách hàng — tại Quy Nhơn và Thành phố Hồ Chí Minh."
   },
   "meta.hiring.title": {
     "en": "Hiring",
@@ -980,12 +960,12 @@
     "t": "Không tìm thấy ấn phẩm"
   },
   "meta.publications.description": {
-    "en": "EV Investment publications — field notes filmed in Quy Nhơn and institutional research on Vietnam coastal real estate.",
-    "t": "Ấn phẩm của EV Investment — ghi chép thực địa quay tại Quy Nhơn và nghiên cứu theo chuẩn tổ chức về bất động sản ven biển Việt Nam."
+    "en": "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from EV Investment.",
+    "t": "Nghiên cứu, ghi chép thực địa và sách trắng của EV Investment về bất động sản ven biển Việt Nam."
   },
   "meta.publications.title": {
-    "en": "Field Notes & Research",
-    "t": "Ghi chép thực địa & nghiên cứu"
+    "en": "Publications",
+    "t": "Ấn phẩm"
   },
   "meta.risk.description": {
     "en": "The risks of investing through EV Investment — read before subscribing.",
@@ -996,8 +976,8 @@
     "t": "Công bố rủi ro"
   },
   "meta.team.description": {
-    "en": "The cross-border investment, risk and development team behind EV Investment — a Quy Nhơn–based fund building institutional access to Vietnam's premium coastal real estate.",
-    "t": "Đội ngũ đầu tư xuyên biên giới, quản trị rủi ro và phát triển dự án đứng sau EV Investment — quỹ đặt tại Quy Nhơn, xây dựng kênh tiếp cận bất động sản ven biển cao cấp của Việt Nam theo chuẩn tổ chức."
+    "en": "Investment, risk and technology specialists building institutional access to Vietnam’s coastal real estate — from an office in Quy Nhon.",
+    "t": "Các chuyên gia đầu tư, rủi ro và công nghệ đang xây dựng kênh tiếp cận chuẩn định chế vào bất động sản ven biển Việt Nam — từ văn phòng tại Quy Nhơn."
   },
   "meta.team.title": {
     "en": "Team",
@@ -1020,12 +1000,16 @@
     "t": "{title} — Tuyển dụng"
   },
   "meta.whitepaper.description": {
-    "en": "EV Investment whitepaper — our institutional thesis on coastal real estate in Quy Nhơn, Vietnam.",
-    "t": "Sách trắng của EV Investment — luận điểm đầu tư theo chuẩn tổ chức về bất động sản ven biển tại Quy Nhơn, Việt Nam."
+    "en": "The EV Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam.",
+    "t": "Sách trắng của EV Investment: luận điểm nền tảng về bất động sản ven biển tại Quy Nhơn, Việt Nam."
   },
   "meta.whitepaper.title": {
     "en": "Whitepaper",
     "t": "Sách trắng"
+  },
+  "nav.contact": {
+    "en": "Contact",
+    "t": "Liên hệ"
   },
   "nav.publications": {
     "en": "Publications",

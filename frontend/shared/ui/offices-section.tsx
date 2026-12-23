@@ -11,15 +11,15 @@ const officeRoles = (t: Translate): Record<string, string> => ({
   hcmc: t("team.offices.hcmc.role", "Investor relations"),
 });
 
-export function TeamOffices({ locale }: { locale: Locale }) {
+export function OfficesSection({ locale }: { locale: Locale }) {
   const t = translate(locale);
   const names = officeNames(t);
   const roles = officeRoles(t);
   const countries = new Intl.DisplayNames([locale], { type: "region" });
   return (
-    <section aria-labelledby="team-offices" className="py-(--band-py)">
+    <section aria-labelledby="offices" className="py-(--band-py)">
       <Container className="flex flex-col gap-4 lg:gap-5">
-        <h2 id="team-offices" className="type-label text-ink-soft">
+        <h2 id="offices" className="type-label text-ink-soft">
           {t("team.offices.eyebrow", "Offices")}
         </h2>
         <ul className="grid grid-cols-(--layout-cols) gap-x-(--layout-gap)">
