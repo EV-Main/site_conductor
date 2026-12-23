@@ -18,6 +18,8 @@ export type ResearchReport = {
   facts: string;
   summary: string;
   summaryId: string;
+  /** The publication's own cover as a still, for the panel. */
+  cover?: string;
 };
 
 /** The rows, and beside them the panel with the report last pointed at. */

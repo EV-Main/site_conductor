@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { cn } from "@/shared/lib/utils";
 import { ArrowLink } from "@/shared/ui/arrow-link";
 
@@ -20,7 +22,7 @@ export function ResearchPreview({
   readLabel: string;
 }) {
   return (
-    <div aria-hidden className="hidden bg-secondary p-8 desk:grid">
+    <div aria-hidden className="hidden bg-ink/5 p-8 desk:grid">
       {reports.map((report, i) => (
         <div
           key={report.href}
@@ -29,6 +31,18 @@ export function ResearchPreview({
             i === active ? "opacity-100" : "invisible opacity-0"
           )}
         >
+          {report.cover && (
+            <div className="relative aspect-video">
+              {/* The row beside the panel names the report. */}
+              <Image
+                src={report.cover}
+                alt=""
+                fill
+                sizes="(min-width: 80rem) 23rem, 18rem"
+                className="object-cover"
+              />
+            </div>
+          )}
           <div className="flex justify-between gap-6 type-label text-ink-soft">
             <p>{report.category}</p>
             <p>{report.facts}</p>

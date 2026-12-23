@@ -5,10 +5,16 @@ import { translate } from "@/shared/config/i18n";
 import { SectionTitle } from "@/shared/ui/section-title";
 import { Reveal } from "@/shared/ui/motion";
 
+import { WhyNow } from "./why-now";
+
 export function Thesis({ locale }: { locale: Locale }) {
   const t = translate(locale);
   return (
-    <section aria-labelledby="home-thesis" className="py-(--band-py)">
+    <section
+      aria-labelledby="home-thesis"
+      data-surface="paper"
+      className="bg-background py-(--band-py) text-ink"
+    >
       <Container className="grid grid-cols-(--layout-cols) gap-x-(--layout-gap) gap-y-7">
         <div className="col-span-full lg:col-span-6">
           <SectionTitle
@@ -34,6 +40,7 @@ export function Thesis({ locale }: { locale: Locale }) {
               "Quy Nhon is one of those cities, and it is where we live and underwrite. We buy land and operating estates in one district, and we rent them."
             )}
           </p>
+          <WhyNow locale={locale} />
         </Reveal>
       </Container>
     </section>

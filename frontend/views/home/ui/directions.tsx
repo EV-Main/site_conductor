@@ -14,7 +14,7 @@ export function Directions({ locale }: { locale: Locale }) {
   return (
     <section
       aria-labelledby="home-directions"
-      className="overflow-hidden pb-(--band-py)"
+      className="overflow-hidden py-(--band-py)"
     >
       <Container>
         <PeekCarousel

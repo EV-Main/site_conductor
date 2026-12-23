@@ -623,6 +623,26 @@
     "en": "Capital leaving China is landing on Vietnam’s coast.",
     "t": "Kapital, das China verlässt, landet an Vietnams Küste."
   },
+  "home.thesis.whyNow.approvals": {
+    "en": "Coastal land-use approvals, 2019–2026",
+    "t": "Genehmigungen zur Landnutzung an der Küste, 2019–2026"
+  },
+  "home.thesis.whyNow.arrivals": {
+    "en": "International arrivals, Quy Nhon, 2025",
+    "t": "Internationale Ankünfte, Quy Nhon, 2025"
+  },
+  "home.thesis.whyNow.fdi": {
+    "en": "FDI registered in Vietnam, 2025",
+    "t": "In Vietnam registrierte ausländische Direktinvestitionen, 2025"
+  },
+  "home.thesis.whyNow.source": {
+    "en": "[3] Source: Vietnam Coastal Macro Report 2026 (EV Research, May 2026).",
+    "t": "[3] Quelle: Vietnam Coastal Macro Report 2026 (EV Research, Mai 2026)."
+  },
+  "home.thesis.whyNow.title": {
+    "en": "Why now",
+    "t": "Warum jetzt"
+  },
   "home.tour.close": {
     "en": "Close",
     "t": "Schließen"
