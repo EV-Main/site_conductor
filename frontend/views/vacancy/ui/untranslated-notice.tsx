@@ -1,4 +1,3 @@
-import { Languages } from "lucide-react";
 import type { Locale } from "@evinvest/i18n";
 
 import { translate } from "@/shared/config/i18n";
@@ -32,18 +31,12 @@ export function UntranslatedNotice({ locale }: { locale: Locale }) {
   return (
     <p
       role="note"
-      className="mt-7 flex max-w-xl items-start gap-2.5 rounded-lg border border-white/10 bg-card/40 px-3.5 py-2.5 text-xs leading-relaxed text-ink/60"
+      className="max-w-160 border border-border p-3.5 type-caption text-ink-mid"
     >
-      <Languages
-        aria-hidden
-        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-ink"
-      />
-      <span>
-        {t(
-          "vacancy.untranslated",
-          "Shown in English — this role hasn't been translated into your language yet."
-        )}
-      </span>
+      {t(
+        "vacancy.untranslated",
+        "Shown in English — this role hasn't been translated into your language yet."
+      )}
     </p>
   );
 }

@@ -7,3 +7,7 @@
 // from `sm` up (where the behaviour doesn't exist) the text is 14px.
 export const INPUT_CLASS =
   "w-full border border-border bg-background px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-soft transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring";
+
+// The hiring mockup's underline control. 16px at every width, so no iOS zoom.
+export const INPUT_UNDERLINE_CLASS =
+  "w-full border-b border-ink-soft bg-transparent pt-2.5 pb-3 type-body text-base text-ink placeholder:text-ink-soft transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-accent-error";

@@ -3,17 +3,9 @@
     "en": "jane@fund.com",
     "t": "jean@fund.com"
   },
-  "apply.form.eyebrow": {
-    "en": "Open application",
-    "t": "Candidature spontanée"
-  },
   "apply.form.footnote": {
-    "en": "Reply within ~2 weeks · Quy Nhơn · HCMC",
-    "t": "Réponse sous ~2 semaines · Quy Nhơn · HCMV"
-  },
-  "apply.form.formTag": {
-    "en": "Form · EV-Hiring",
-    "t": "Formulaire · EV-Hiring"
+    "en": "Reply within about two weeks · Quy Nhon · Ho Chi Minh City",
+    "t": "Réponse sous environ deux semaines · Quy Nhơn · Hô Chi Minh-Ville"
   },
   "apply.form.heading": {
     "en": "Tell us where you fit.",
@@ -39,9 +31,13 @@
     "en": "https://…",
     "t": "https://…"
   },
-  "apply.form.roleTag": {
-    "en": "Role · {title}",
-    "t": "Poste · {title}"
+  "apply.form.privacy": {
+    "en": "Used only to assess this application.",
+    "t": "Utilisé uniquement pour évaluer cette candidature."
+  },
+  "apply.form.privacyLink": {
+    "en": "See Privacy.",
+    "t": "Voir la confidentialité."
   },
   "apply.form.sent.body": {
     "en": "Your application has reached our team. We read every one and will be in touch.",
@@ -255,10 +251,6 @@
     "en": "Something went wrong. Please try again.",
     "t": "Une erreur est survenue. Veuillez réessayer."
   },
-  "hiring.board.allRoles": {
-    "en": "All roles",
-    "t": "Tous les postes"
-  },
   "hiring.board.clear": {
     "en": "Clear filters",
     "t": "Effacer les filtres"
@@ -275,6 +267,14 @@
     "en": "Open roles",
     "t": "Postes ouverts"
   },
+  "hiring.board.filterAria": {
+    "en": "Filter roles by team",
+    "t": "Filtrer les postes par équipe"
+  },
+  "hiring.board.head.role": {
+    "en": "Role",
+    "t": "Poste"
+  },
   "hiring.board.search": {
     "en": "Search roles, teams, or locations…",
     "t": "Rechercher un poste, une équipe ou un lieu…"
@@ -282,14 +282,6 @@
   "hiring.board.searchLabel": {
     "en": "Search roles",
     "t": "Rechercher des postes"
-  },
-  "hiring.board.title": {
-    "en": "Where we're *hiring*.",
-    "t": "Où nous *recrutons*."
-  },
-  "hiring.board.viewRole": {
-    "en": "View role",
-    "t": "Voir le poste"
   },
   "hiring.category.advisory": {
     "en": "Advisory",
@@ -315,32 +307,12 @@
     "en": "View open roles",
     "t": "Voir les postes ouverts"
   },
-  "hiring.hero.eyebrow": {
-    "en": "Hiring · Join the fund",
-    "t": "Recrutement · Rejoignez le fonds"
-  },
   "hiring.hero.intro": {
-    "en": "EV Investment develops premium coastal assets in Quy Nhơn — and we're hiring senior people across investment, development, and client advisory. Find your role below.",
-    "t": "EV Investment développe des actifs côtiers premium à Quy Nhơn — et nous recrutons des profils seniors en investissement, développement et conseil clients. Trouvez votre poste ci-dessous."
-  },
-  "hiring.hero.stat.offices": {
-    "en": "Office locations",
-    "t": "Implantations"
-  },
-  "hiring.hero.stat.roles": {
-    "en": "Open roles",
-    "t": "Postes ouverts"
-  },
-  "hiring.hero.stat.teams": {
-    "en": "Teams hiring",
-    "t": "Équipes qui recrutent"
-  },
-  "hiring.hero.title": {
-    "en": "Build coastal Vietnam's *next decade* with us.",
-    "t": "Construisez avec nous la *prochaine décennie* du littoral vietnamien."
+    "en": "We hire senior people across investment, development and client advisory — in Quy Nhon and Ho Chi Minh City.",
+    "t": "Nous recrutons des profils seniors en investissement, en développement et en conseil aux clients — à Quy Nhơn et à Hô Chi Minh-Ville."
   },
   "hiring.process.deep.body": {
-    "en": "A real problem from our actual pipeline — no whiteboard puzzles.",
+    "en": "A real problem from our pipeline — no whiteboard puzzles.",
     "t": "Un cas réel issu de notre pipeline — pas d'énigmes au tableau."
   },
   "hiring.process.deep.title": {
@@ -348,8 +320,8 @@
     "t": "Étude approfondie"
   },
   "hiring.process.eyebrow": {
-    "en": "How we hire",
-    "t": "Notre processus de recrutement"
+    "en": "Process",
+    "t": "Processus"
   },
   "hiring.process.intro.body": {
     "en": "A 30-minute conversation about you and us — no scripts.",
@@ -360,7 +332,7 @@
     "t": "Premier échange"
   },
   "hiring.process.meet.body": {
-    "en": "Time with the people you'd work beside, in Quy Nhơn or remote.",
+    "en": "Time with the people you'd work beside, in Quy Nhon or remote.",
     "t": "Du temps avec celles et ceux à vos côtés, à Quy Nhơn ou à distance."
   },
   "hiring.process.meet.title": {
@@ -368,16 +340,16 @@
     "t": "Rencontre avec l'équipe"
   },
   "hiring.process.offer.body": {
-    "en": "Fast, clear, and senior — usually within two weeks.",
-    "t": "Rapide, claire et senior — généralement sous deux semaines."
+    "en": "Clear and senior — usually within two weeks.",
+    "t": "Claire et à la hauteur — généralement sous deux semaines."
   },
   "hiring.process.offer.title": {
     "en": "Offer",
     "t": "Offre"
   },
   "hiring.process.title": {
-    "en": "A short, *honest* process.",
-    "t": "Un processus court et *honnête*."
+    "en": "A short, honest process.",
+    "t": "Un processus court et honnête."
   },
   "hiring.team.advisory": {
     "en": "Client Advisory",
@@ -395,13 +367,17 @@
     "en": "Operations",
     "t": "Opérations"
   },
+  "hiring.title": {
+    "en": "Hiring",
+    "t": "Recrutement"
+  },
   "hiring.why.eyebrow": {
-    "en": "Why EV",
-    "t": "Pourquoi EV"
+    "en": "Why join",
+    "t": "Pourquoi nous rejoindre"
   },
   "hiring.why.focus.body": {
-    "en": "A focused thesis: 100% concentration and expertise in today's most promising emerging market.",
-    "t": "Une thèse concentrée : 100 % de concentration et d'expertise sur le marché émergent le plus prometteur du moment."
+    "en": "One thesis, one market: full concentration on coastal Vietnam.",
+    "t": "Une thèse, un marché : une concentration totale sur le littoral vietnamien."
   },
   "hiring.why.focus.title": {
     "en": "Focus",
@@ -412,7 +388,7 @@
     "t": "Recherche et souscription fondées sur les données, portant sur des actifs devant lesquels on peut se tenir."
   },
   "hiring.why.rigor.title": {
-    "en": "Institutional rigor",
+    "en": "Institutional rigour",
     "t": "Rigueur institutionnelle"
   },
   "hiring.why.scale.body": {
@@ -424,8 +400,8 @@
     "t": "Croissance dès le départ"
   },
   "hiring.why.title": {
-    "en": "Why join *now*.",
-    "t": "Pourquoi nous rejoindre *maintenant*."
+    "en": "Why join now.",
+    "t": "Pourquoi nous rejoindre maintenant."
   },
   "hiring.why.upside.body": {
     "en": "Senior contributors share in the carry they help create.",
@@ -1439,10 +1415,6 @@
     "en": "Team",
     "t": "Équipe"
   },
-  "vacancy.apply.eyebrow": {
-    "en": "Apply",
-    "t": "Candidature"
-  },
   "vacancy.apply.intro": {
     "en": "Tell us where you'd fit on the {role} role. A few lines is enough — we read every note and reply within about two weeks.",
     "t": "Dites-nous où vous vous situeriez sur le poste {role}. Quelques lignes suffisent — nous lisons chaque message et répondons sous deux semaines environ."
@@ -1460,8 +1432,8 @@
     "t": "Des questions d'abord ? admin@evinvest.ltd"
   },
   "vacancy.apply.title": {
-    "en": "Send your *application*.",
-    "t": "Envoyez votre *candidature*."
+    "en": "Send your application.",
+    "t": "Envoyez votre candidature."
   },
   "vacancy.applyCta": {
     "en": "Apply for this role",
