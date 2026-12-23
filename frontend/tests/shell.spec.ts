@@ -128,14 +128,19 @@ test.describe("footer", () => {
       const footer = page.getByRole("contentinfo");
       const headings = footer.getByRole("heading", { level: 2 });
 
-      // "Investors" has no links yet, so its heading must be absent.
-      await expect(headings).toHaveText(["Fund", "Company", "Legal"]);
+      await expect(headings).toHaveText([
+        "Fund",
+        "Company",
+        "Investors",
+        "Legal",
+      ]);
       const linksPerColumn = await headings.evaluateAll(nodes =>
         nodes.map(
           node => node.parentElement?.querySelectorAll("a[href]").length ?? 0
         )
       );
-      expect(linksPerColumn).not.toContain(0);
+      // "Portfolio" has no page, so "Fund" lists three of its four entries.
+      expect(linksPerColumn).toEqual([3, 3, 2, 3]);
       const hrefs = await footer
         .getByRole("link")
         .evaluateAll(links => links.map(link => link.getAttribute("href")));
@@ -162,6 +167,102 @@ test.describe("footer", () => {
     }
   );
 });
+
+// The cabinet is another origin: the tests read the link and never follow it.
+// The URL is written out, so that a change of CABINET_LOGIN_URL
+// (shared/config/site.ts) is seen here.
+const CABINET = "https://invest.evinvest.ltd/cabinet?login";
+
+async function expectCabinetLinks(scope: Locator) {
+  for (const name of ["Investor login", "Open an account"]) {
+    const link = scope.getByRole("link", { name });
+
+    await expect(link).toHaveAttribute("href", CABINET);
+    await expect(link).not.toHaveAttribute("target");
+  }
+}
+
+test.describe("cabinet links", () => {
+  test.describe("in the wide header", () => {
+    test.use({ viewport: { width: 1440, height: 900 } });
+
+    test(
+      "should point to the cabinet login in the same tab",
+      { tag: "@desktop" },
+      async ({ page }) => {
+        await page.goto("/contact");
+
+        await expectCabinetLinks(page.getByRole("banner"));
+      }
+    );
+  });
+
+  test(
+    "should point to the cabinet login from the footer",
+    { tag: ["@desktop", "@mobile"] },
+    async ({ page }) => {
+      await page.goto("/contact");
+
+      await expectCabinetLinks(page.getByRole("contentinfo"));
+    }
+  );
+
+  test(
+    "should point to the cabinet login from the mobile menu",
+    { tag: "@mobile" },
+    async ({ page }) => {
+      await page.goto("/contact");
+      const menu = page.getByRole("dialog", { name: "Site menu" });
+      await clickUntilVisible(
+        page.getByRole("button", { name: "Menu", exact: true }),
+        menu
+      );
+
+      await expectCabinetLinks(menu);
+    }
+  );
+});
+
+const STRATEGY = [
+  {
+    home: "/",
+    nav: "Main",
+    strategy: "Strategy",
+    others: ["Publications", "Team", "Hiring", "Contact"],
+    whitepaper: "/publications/whitepaper",
+  },
+  {
+    home: "/ru",
+    nav: "Основная навигация",
+    strategy: "Стратегия",
+    others: ["Публикации", "Команда", "Вакансии", "Контакты"],
+    whitepaper: "/ru/publications/whitepaper",
+  },
+];
+
+for (const { home, nav, strategy, others, whitepaper } of STRATEGY) {
+  test(
+    `should lead from Strategy to the whitepaper and mark only it on ${home}`,
+    { tag: "@desktop" },
+    async ({ page }) => {
+      await page.goto(home);
+      const header = page.getByRole("navigation", { name: nav });
+      const link = header.getByRole("link", { name: strategy });
+      await expect(link).toHaveAttribute("href", whitepaper);
+
+      await link.click();
+
+      await expect(page).toHaveURL(whitepaper);
+      await expect(link).toHaveAttribute("aria-current", "page");
+      // "Publications" is the parent path, so it must not be marked as well.
+      for (const name of others) {
+        await expect(header.getByRole("link", { name })).not.toHaveAttribute(
+          "aria-current"
+        );
+      }
+    }
+  );
+}
 
 test(
   "should move focus to main through the skip link",
@@ -195,7 +296,7 @@ for (const { path, title } of TITLES) {
     async ({ page }) => {
       await page.goto(path);
 
-      await expect(page).toHaveTitle(`${title} | EV Investment Fund`);
+      await expect(page).toHaveTitle(`${title} | Expected Value Investment`);
     }
   );
 }
