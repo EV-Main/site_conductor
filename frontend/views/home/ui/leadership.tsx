@@ -16,7 +16,7 @@ export function Leadership({ locale }: { locale: Locale }) {
     </ArrowLink>
   );
   return (
-    <section aria-labelledby="home-leadership" className="pb-(--band-py)">
+    <section aria-labelledby="home-leadership" className="py-(--band-py)">
       <Container className="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex flex-col gap-4">
           <SectionTitle

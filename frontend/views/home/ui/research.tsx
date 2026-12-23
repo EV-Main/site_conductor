@@ -1,7 +1,7 @@
 import { Container } from "@evinvest/uikit";
 import { localePath, type Locale } from "@evinvest/i18n";
 
-import { publicationsByKind } from "@/entities/publication";
+import { coverStill, publicationsByKind } from "@/entities/publication";
 import { translate } from "@/shared/config/i18n";
 import { formatCalendarDate } from "@/shared/lib/intl";
 import { ArrowLink } from "@/shared/ui/arrow-link";
@@ -29,6 +29,7 @@ export function Research({ locale }: { locale: Locale }) {
         facts: [pages, minutes].filter(Boolean).join(" · "),
         summary: report.dek,
         summaryId: `home-report-${report.slug}`,
+        cover: coverStill(report)?.url,
       };
     });
   const all = (
@@ -37,7 +38,11 @@ export function Research({ locale }: { locale: Locale }) {
     </ArrowLink>
   );
   return (
-    <section aria-labelledby="home-research" className="pb-(--band-py)">
+    <section
+      aria-labelledby="home-research"
+      data-surface="paper"
+      className="bg-background py-(--band-py) text-ink"
+    >
       <Container className="flex flex-col gap-7 lg:gap-12">
         <div className="flex items-end justify-between gap-6">
           <SectionTitle
