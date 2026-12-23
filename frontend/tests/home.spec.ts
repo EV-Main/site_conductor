@@ -53,7 +53,13 @@ test.describe("cabinet tour", () => {
 
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
-    await clickUntilVisible(trigger(page), tour(page));
+    // The drawn terrain label means the client has hydrated the page. A retried
+    // click would not do: once the dialog is open it covers the trigger.
+    await expect(page.getByRole("main").locator("[data-on]")).toBeVisible({
+      timeout: 15_000,
+    });
+    await trigger(page).click();
+    await expect(tour(page)).toBeVisible();
   });
 
   test(
@@ -174,6 +180,44 @@ test(
   }
 );
 
+const PAPER_SECTIONS = [
+  "Capital leaving China is landing on Vietnam’s coast.",
+  "From the research desk.",
+];
+
+for (const name of PAPER_SECTIONS) {
+  test(
+    `should put "${name}" on the paper surface`,
+    { tag: ["@desktop", "@mobile"] },
+    async ({ page }) => {
+      await page.goto("/");
+
+      await expect(page.getByRole("region", { name })).toHaveAttribute(
+        "data-surface",
+        "paper"
+      );
+    }
+  );
+}
+
+// The figures have no values yet (views/home/model/why-now.ts): neither the
+// block, a placeholder nor its footnote mark may reach a reader.
+test(
+  'should show no "Why now" block while its figures have no values',
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await page.goto("/");
+    const main = page.getByRole("main");
+    await expect(
+      main.getByRole("region", { name: PAPER_SECTIONS[0] })
+    ).toBeVisible();
+
+    await expect(main.getByText(/why now/i)).toHaveCount(0);
+    await expect(main.getByText(/\[figure\]/i)).toHaveCount(0);
+    await expect(main.getByText(/\[3\]/)).toHaveCount(0);
+  }
+);
+
 test.describe("research list", () => {
   const TAIL_RISK_DEK = /^The four exposures we model/;
   const YIELD_DEK = /^Operating data from eleven coastal estates/;
@@ -219,6 +263,31 @@ test.describe("research list", () => {
       // tab stop.
       await expect(page.locator(":focus")).toHaveCount(1);
       await expect(section.locator(":focus")).toHaveCount(0);
+    }
+  );
+
+  // The seed catalogue has no covers, so this bites once a cover is shipped.
+  test(
+    "should show no broken image in the preview panel",
+    { tag: "@desktop" },
+    async ({ page }) => {
+      const section = research(page);
+      await section.scrollIntoViewIfNeeded();
+      await expect(row(page, "Vietnam Tail Risk Analysis")).toBeVisible();
+
+      // The panel is `aria-hidden` and a cover has no alt text, so the images
+      // have no role to be located by.
+      await expect
+        .poll(() =>
+          section
+            .locator("img")
+            .evaluateAll(images =>
+              (images as HTMLImageElement[])
+                .filter(image => !image.complete || image.naturalWidth === 0)
+                .map(image => image.src)
+            )
+        )
+        .toEqual([]);
     }
   );
 
