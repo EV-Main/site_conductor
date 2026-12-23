@@ -15,7 +15,7 @@ describeShellPage("/publications", {
 const MACRO = "Vietnam Coastal Macro Report 2026";
 const TAIL_RISK = "Vietnam Tail Risk Analysis";
 const YIELD = "Post-Pandemic Hospitality Yield Shifts";
-const WHITEPAPER = "EV Investment — Fund Whitepaper";
+const WHITEPAPER = "Expected Value Investment — Fund Whitepaper";
 
 const titles = (page: Page) =>
   page.getByRole("main").getByRole("article").getByRole("heading");

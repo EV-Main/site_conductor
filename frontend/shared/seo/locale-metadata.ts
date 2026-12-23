@@ -46,42 +46,42 @@ const META = (t: Translate) => ({
     title: t("meta.contact.title", "Contact"),
     description: t(
       "meta.contact.description",
-      "Contact EV Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City."
+      "Contact Expected Value Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City."
     ),
   },
   publications: {
     title: t("meta.publications.title", "Publications"),
     description: t(
       "meta.publications.description",
-      "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from EV Investment."
+      "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from Expected Value Investment."
     ),
   },
   whitepaper: {
     title: t("meta.whitepaper.title", "Whitepaper"),
     description: t(
       "meta.whitepaper.description",
-      "The EV Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam."
+      "The Expected Value Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam."
     ),
   },
   terms: {
     title: t("meta.terms.title", "Terms of Service"),
     description: t(
       "meta.terms.description",
-      "The terms on which EV Investment provides its website and investor cabinet."
+      "The terms on which Expected Value Investment provides its website and investor cabinet."
     ),
   },
   privacy: {
     title: t("meta.privacy.title", "Privacy Policy"),
     description: t(
       "meta.privacy.description",
-      "What personal data EV Investment collects, why, who processes it, and your rights over it."
+      "What personal data Expected Value Investment collects, why, who processes it, and your rights over it."
     ),
   },
   risk: {
     title: t("meta.risk.title", "Risk Disclosure"),
     description: t(
       "meta.risk.description",
-      "The risks of investing through EV Investment — read before subscribing."
+      "The risks of investing through Expected Value Investment — read before subscribing."
     ),
   },
 });

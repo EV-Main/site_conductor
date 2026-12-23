@@ -451,6 +451,10 @@
     "en": "02 — Trading",
     "t": "02 — Giao dịch"
   },
+  "home.directions.trading.link": {
+    "en": "Read the strategy note",
+    "t": "Đọc bản ghi chú chiến lược"
+  },
   "home.directions.trading.title": {
     "en": "Trading.",
     "t": "Giao dịch."
@@ -502,6 +506,10 @@
   "home.facts.strategy.value": {
     "en": "Rentals",
     "t": "Cho thuê"
+  },
+  "home.hero.cabinet": {
+    "en": "Open the cabinet",
+    "t": "Mở trang nhà đầu tư"
   },
   "home.hero.evNote": {
     "en": "expected value",
@@ -796,8 +804,8 @@
     "t": "Chúng tôi thu thập gì"
   },
   "legal.privacy.lede": {
-    "en": "What personal data EV Investment collects, why, who processes it, and the rights you have over it.",
-    "t": "EV Investment thu thập dữ liệu cá nhân nào, vì sao, ai xử lý và bạn có những quyền gì đối với dữ liệu đó."
+    "en": "What personal data Expected Value Investment collects, why, who processes it, and the rights you have over it.",
+    "t": "Expected Value Investment thu thập dữ liệu cá nhân nào, vì sao, ai xử lý và bạn có những quyền gì đối với dữ liệu đó."
   },
   "legal.privacy.purposes.title": {
     "en": "Why we use it",
@@ -844,8 +852,8 @@
     "t": "Stablecoin, mạng lưới và lưu ký"
   },
   "legal.risk.lede": {
-    "en": "What can go wrong with an investment through EV Investment. Read it before you subscribe.",
-    "t": "Điều gì có thể xảy ra khi đầu tư qua EV Investment. Hãy đọc trước khi đăng ký mua."
+    "en": "What can go wrong with an investment through Expected Value Investment. Read it before you subscribe.",
+    "t": "Điều gì có thể xảy ra khi đầu tư qua Expected Value Investment. Hãy đọc trước khi đăng ký mua."
   },
   "legal.risk.liquidity.title": {
     "en": "Liquidity and redemption",
@@ -892,8 +900,8 @@
     "t": "Thay đổi, luật điều chỉnh và tranh chấp"
   },
   "legal.terms.lede": {
-    "en": "The agreement between you and EV Investment for using this website and the investor cabinet.",
-    "t": "Thỏa thuận giữa bạn và EV Investment về việc sử dụng trang web này và tài khoản nhà đầu tư."
+    "en": "The agreement between you and Expected Value Investment for using this website and the investor cabinet.",
+    "t": "Thỏa thuận giữa bạn và Expected Value Investment về việc sử dụng trang web này và tài khoản nhà đầu tư."
   },
   "legal.terms.liability.title": {
     "en": "Liability",
@@ -924,8 +932,8 @@
     "t": "Xác minh danh tính"
   },
   "meta.contact.description": {
-    "en": "Contact EV Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City.",
-    "t": "Liên hệ EV Investment qua biểu mẫu hoặc email. Văn phòng tại Quy Nhơn và TP. Hồ Chí Minh."
+    "en": "Contact Expected Value Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City.",
+    "t": "Liên hệ Expected Value Investment qua biểu mẫu hoặc email. Văn phòng tại Quy Nhơn và TP. Hồ Chí Minh."
   },
   "meta.contact.title": {
     "en": "Contact",
@@ -948,8 +956,8 @@
     "t": "Bất động sản ven biển tại Quy Nhơn, Việt Nam"
   },
   "meta.privacy.description": {
-    "en": "What personal data EV Investment collects, why, who processes it, and your rights over it.",
-    "t": "EV Investment thu thập dữ liệu cá nhân nào, vì sao, ai xử lý và quyền của bạn đối với dữ liệu đó."
+    "en": "What personal data Expected Value Investment collects, why, who processes it, and your rights over it.",
+    "t": "Expected Value Investment thu thập dữ liệu cá nhân nào, vì sao, ai xử lý và quyền của bạn đối với dữ liệu đó."
   },
   "meta.privacy.title": {
     "en": "Privacy Policy",
@@ -960,16 +968,16 @@
     "t": "Không tìm thấy ấn phẩm"
   },
   "meta.publications.description": {
-    "en": "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from EV Investment.",
-    "t": "Nghiên cứu, ghi chép thực địa và sách trắng của EV Investment về bất động sản ven biển Việt Nam."
+    "en": "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from Expected Value Investment.",
+    "t": "Nghiên cứu, ghi chép thực địa và sách trắng của Expected Value Investment về bất động sản ven biển Việt Nam."
   },
   "meta.publications.title": {
     "en": "Publications",
     "t": "Ấn phẩm"
   },
   "meta.risk.description": {
-    "en": "The risks of investing through EV Investment — read before subscribing.",
-    "t": "Rủi ro khi đầu tư qua EV Investment — đọc trước khi đăng ký mua."
+    "en": "The risks of investing through Expected Value Investment — read before subscribing.",
+    "t": "Rủi ro khi đầu tư qua Expected Value Investment — đọc trước khi đăng ký mua."
   },
   "meta.risk.title": {
     "en": "Risk Disclosure",
@@ -984,8 +992,8 @@
     "t": "Đội ngũ"
   },
   "meta.terms.description": {
-    "en": "The terms on which EV Investment provides its website and investor cabinet.",
-    "t": "Các điều khoản theo đó EV Investment cung cấp trang web và tài khoản nhà đầu tư."
+    "en": "The terms on which Expected Value Investment provides its website and investor cabinet.",
+    "t": "Các điều khoản theo đó Expected Value Investment cung cấp trang web và tài khoản nhà đầu tư."
   },
   "meta.terms.title": {
     "en": "Terms of Service",
@@ -1000,8 +1008,8 @@
     "t": "{title} — Tuyển dụng"
   },
   "meta.whitepaper.description": {
-    "en": "The EV Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam.",
-    "t": "Sách trắng của EV Investment: luận điểm nền tảng về bất động sản ven biển tại Quy Nhơn, Việt Nam."
+    "en": "The Expected Value Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam.",
+    "t": "Sách trắng của Expected Value Investment: luận điểm nền tảng về bất động sản ven biển tại Quy Nhơn, Việt Nam."
   },
   "meta.whitepaper.title": {
     "en": "Whitepaper",
@@ -1476,7 +1484,7 @@
     "t": "Whitepaper"
   },
   "whitepaper.title": {
-    "en": "EV Investment Whitepaper",
-    "t": "Whitepaper của EV Investment"
+    "en": "Expected Value Investment Whitepaper",
+    "t": "Whitepaper của Expected Value Investment"
   }
 }

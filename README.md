@@ -3,7 +3,7 @@
 ![Build time](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/valeratrades/b48e6f02c61942200e7d1e3eeabf9bcb/raw/main-site-conductor-build.json)
 ![Test time](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/valeratrades/b48e6f02c61942200e7d1e3eeabf9bcb/raw/main-site-conductor-test.json)
 
-`site_conductor` is the umbrella site of **EV Investment** at `evinvest.ltd`: a
+`site_conductor` is the umbrella site of **Expected Value Investment** at `evinvest.ltd`: a
 "coming soon" page at `/` linking out to each EV project —
 [EV Estate](https://estate.evinvest.ltd) (the real-estate fund's landing,
 EV-Estate/landing), [Service-Arb](https://sa.evinvest.ltd) and the

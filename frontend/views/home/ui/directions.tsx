@@ -1,8 +1,9 @@
 import { Container } from "@evinvest/uikit";
-import type { Locale } from "@evinvest/i18n";
+import { localePath, type Locale } from "@evinvest/i18n";
 
 import { ASSETS } from "@/shared/config/assets";
 import { translate } from "@/shared/config/i18n";
+import { ArrowLink } from "@/shared/ui/arrow-link";
 import { PeekCarousel } from "@/shared/ui/peek-carousel";
 import { SectionTitle } from "@/shared/ui/section-title";
 
@@ -60,6 +61,14 @@ export function Directions({ locale }: { locale: Locale }) {
               "home.directions.trading.body",
               "A second, liquid sleeve of the fund; details to follow."
             )}
+            action={
+              <ArrowLink
+                href={localePath(locale, "/publications/whitepaper")}
+                className="min-h-11"
+              >
+                {t("home.directions.trading.link", "Read the strategy note")}
+              </ArrowLink>
+            }
           />
         </PeekCarousel>
       </Container>

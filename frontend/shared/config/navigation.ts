@@ -3,8 +3,10 @@
 
 import { localePath, type Locale, type Translate } from "@evinvest/i18n";
 
+import { CABINET_LOGIN_URL } from "./site";
+
 export type NavEntry = {
-  /** Absent until the owner names the target; the entry is then not rendered. */
+  /** Absent while no page exists for it; the entry is then not rendered. */
   href?: string;
   label: (t: Translate) => string;
 };
@@ -33,15 +35,18 @@ const contact: NavEntry = {
 };
 
 const strategy: NavEntry = {
+  href: "/publications/whitepaper",
   label: t => t("chrome.nav.strategy", "Strategy"),
 };
 const portfolio: NavEntry = {
   label: t => t("chrome.nav.portfolio", "Portfolio"),
 };
 export const INVESTOR_LOGIN: NavEntry = {
+  href: CABINET_LOGIN_URL,
   label: t => t("chrome.nav.investorLogin", "Investor login"),
 };
 export const OPEN_ACCOUNT: NavEntry = {
+  href: CABINET_LOGIN_URL,
   label: t => t("chrome.nav.openAccount", "Open an account"),
 };
 

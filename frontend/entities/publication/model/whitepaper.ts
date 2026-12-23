@@ -15,7 +15,7 @@ import type { Publication } from "./types";
  */
 export const WHITEPAPER: Publication = {
   slug: "whitepaper",
-  title: "EV Investment — Fund Whitepaper",
+  title: "Expected Value Investment — Fund Whitepaper",
   date: "2026-02-01",
   kind: "whitepaper",
   category: "Fund",

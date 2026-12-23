@@ -16,13 +16,13 @@ export const privacyDocument = (t: Translate): LegalDocument => ({
   title: t("legal.privacy.title", "Privacy Policy"),
   lede: t(
     "legal.privacy.lede",
-    "What personal data EV Investment collects, why, who processes it, and the rights you have over it."
+    "What personal data Expected Value Investment collects, why, who processes it, and the rights you have over it."
   ),
   sections: [
     {
       title: t("legal.privacy.controller.title", "Who is responsible"),
       paragraphs: [
-        "The controller of your personal data is EV Investment Fund Ltd., 01 Nguyễn Tất Thành, Quy Nhơn, Gia Lai 590000, Vietnam. Privacy questions and requests go to admin@evinvest.ltd.",
+        "The controller of your personal data is Expected Value Investment Ltd., 01 Nguyễn Tất Thành, Quy Nhơn, Gia Lai 590000, Vietnam. Privacy questions and requests go to admin@evinvest.ltd.",
       ],
     },
     {
@@ -64,7 +64,7 @@ export const privacyDocument = (t: Translate): LegalDocument => ({
         "Where it goes and how long we keep it"
       ),
       paragraphs: [
-        "EV Investment operates between the European Union and Vietnam, and several of the providers above process data outside your country — this includes transfers of EU/EEA personal data to Vietnam and to other countries where our providers run their infrastructure. Where we transfer personal data out of the EU or EEA to a country the European Commission has not found to offer adequate protection, we rely on the appropriate safeguards permitted by Chapter V of the GDPR, such as the Commission's Standard Contractual Clauses, and you may ask us for a copy of the safeguard in place. Personal data of investors located in Vietnam is handled in line with Vietnam's Decree on Personal Data Protection (Decree 13/2023/ND-CP).",
+        "Expected Value Investment operates between the European Union and Vietnam, and several of the providers above process data outside your country — this includes transfers of EU/EEA personal data to Vietnam and to other countries where our providers run their infrastructure. Where we transfer personal data out of the EU or EEA to a country the European Commission has not found to offer adequate protection, we rely on the appropriate safeguards permitted by Chapter V of the GDPR, such as the Commission's Standard Contractual Clauses, and you may ask us for a copy of the safeguard in place. Personal data of investors located in Vietnam is handled in line with Vietnam's Decree on Personal Data Protection (Decree 13/2023/ND-CP).",
         "We keep account and transaction records for as long as your account is open and afterwards for as long as financial and anti-money-laundering law requires; analytics data is kept in the form our analytics provider retains it; newsletter data until you unsubscribe.",
       ],
     },

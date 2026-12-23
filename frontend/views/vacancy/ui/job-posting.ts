@@ -95,7 +95,7 @@ export function jobPostingNode(
       teamLabels(t)[vacancy.category] ?? vacancy.category_label,
     identifier: {
       "@type": "PropertyValue",
-      name: "EV Investment",
+      name: "Expected Value Investment",
       value: vacancy.id,
     },
     // `compensation` is always the literal "Negotiable" (see VacancyDetail), so

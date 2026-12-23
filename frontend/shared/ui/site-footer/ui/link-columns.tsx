@@ -22,11 +22,12 @@ export function LinkColumns({ locale }: { locale: Locale }) {
           {/* 44px hit areas below lg; from lg the mockup's 33px line step. */}
           <ul className="flex flex-col lg:gap-2">
             {column.links.map(link => (
-              <li key={link.path}>
+              <li key={link.label}>
                 <Link
                   href={link.href}
                   className={cn(
-                    "inline-block py-3 type-nav text-ink-mid hover:text-ink lg:py-0.5",
+                    // Half of a 320px screen is narrower than some legal terms.
+                    "inline-block py-3 type-nav wrap-break-word hyphens-auto text-ink-mid hover:text-ink lg:py-0.5",
                     FOCUS_RING
                   )}
                 >

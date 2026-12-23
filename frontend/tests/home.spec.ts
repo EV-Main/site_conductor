@@ -114,6 +114,19 @@ test.describe("cabinet tour", () => {
   );
 });
 
+// The cabinet is another origin: the link is read, not followed.
+test(
+  "should link Open the cabinet to the cabinet login",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await page.goto("/");
+
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Open the cabinet" })
+    ).toHaveAttribute("href", "https://invest.evinvest.ltd/cabinet?login");
+  }
+);
+
 test(
   "should have exactly one h1",
   { tag: ["@desktop", "@mobile"] },

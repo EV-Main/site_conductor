@@ -2,7 +2,9 @@ import Link from "next/link";
 import { localePath, type Locale } from "@evinvest/i18n";
 
 import { translate } from "@/shared/config/i18n";
+import { CABINET_LOGIN_URL } from "@/shared/config/site";
 import { cn } from "@/shared/lib/utils";
+import { ArrowLink } from "@/shared/ui/arrow-link";
 import { FOCUS_RING } from "@/shared/ui/focus";
 
 import { Headline } from "./headline";
@@ -52,16 +54,24 @@ export function Hero({ locale }: { locale: Locale }) {
               )}
               <sup className="type-caption text-ink-soft">[1]</sup>
             </p>
-            <Link
-              href={localePath(locale, "/publications/whitepaper")}
-              className={cn(
-                "inline-flex min-h-11 items-center gap-2.5 border-b border-border type-nav text-ink-mid hover:text-ink",
-                FOCUS_RING
-              )}
-            >
-              {t("home.hero.whitepaper", "Read the whitepaper")}
-              <span aria-hidden>→</span>
-            </Link>
+            <div className="flex flex-wrap gap-x-10 gap-y-3.5">
+              <ArrowLink
+                href={CABINET_LOGIN_URL}
+                className="min-h-11"
+              >
+                {t("home.hero.cabinet", "Open the cabinet")}
+              </ArrowLink>
+              <Link
+                href={localePath(locale, "/publications/whitepaper")}
+                className={cn(
+                  "inline-flex min-h-11 items-center gap-2.5 border-b border-border pb-1.5 type-nav text-ink-mid hover:text-ink",
+                  FOCUS_RING
+                )}
+              >
+                {t("home.hero.whitepaper", "Read the whitepaper")}
+                <span aria-hidden>→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </TerrainHero>
