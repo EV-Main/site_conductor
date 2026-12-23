@@ -1,40 +1,13 @@
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Banknote,
-  Briefcase,
-  Clock,
-  MapPin,
-  type LucideIcon,
-} from "lucide-react";
 import { Container } from "@evinvest/uikit";
 import { localePath, type Locale } from "@evinvest/i18n";
 import { type VacancyDetail, teamLabels } from "@/entities/vacancy";
 import { translate } from "@/shared/config/i18n";
+import { cn } from "@/shared/lib/utils";
+import { FOCUS_RING } from "@/shared/ui/focus";
+import { OutlineButtonLink } from "@/shared/ui/outline-button-link";
 import { ShareButton } from "./share-button";
 import { UntranslatedNotice } from "./untranslated-notice";
-
-// The dot said nothing; the icon says which fact the pill carries. Decorative —
-// the translated `label` beside it is the accessible name.
-function Pill({
-  icon: Icon,
-  label,
-  value,
-}: {
-  icon: LucideIcon;
-  label: string;
-  value: string;
-}) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-card/40 px-3.5 py-1.5">
-      <Icon aria-hidden className="size-3.5 text-primary-ink/80" />
-      <span className="font-mono-tech text-[9px] uppercase tracking-[0.16em] text-ink/45">
-        {label}
-      </span>
-      <span className="text-xs text-ink/85">{value}</span>
-    </span>
-  );
-}
 
 export function VacancyHero({
   vacancy,
@@ -45,57 +18,55 @@ export function VacancyHero({
 }) {
   const t = translate(locale);
   const team = teamLabels(t)[vacancy.category] ?? vacancy.category_label;
+  const facts = [
+    { label: t("vacancy.pill.location", "Location"), value: vacancy.location },
+    { label: t("vacancy.pill.type", "Type"), value: vacancy.employment_type },
+    { label: t("vacancy.pill.team", "Team"), value: team },
+    {
+      label: t("vacancy.pill.compensation", "Compensation"),
+      value: vacancy.compensation,
+    },
+  ];
   return (
-    <section className="bg-background pt-32 pb-10">
-      <Container>
+    <section className="pt-8 pb-16 lg:pt-12 lg:pb-30">
+      <Container className="flex flex-col items-start gap-5 lg:gap-8">
         <Link
           href={localePath(locale, "/hiring")}
-          className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-ink/45 transition-colors hover:text-ink/80"
+          className={cn(
+            "inline-flex min-h-11 items-center gap-2.5 text-ink-mid hover:text-ink",
+            FOCUS_RING
+          )}
         >
-          <ArrowLeft className="h-3.5 w-3.5" />{" "}
-          {t("vacancy.back", "All open roles")}
+          <span aria-hidden>←</span>
+          <span className="type-nav">
+            {t("vacancy.back", "All open roles")}
+          </span>
         </Link>
         {!vacancy.translated && <UntranslatedNotice locale={locale} />}
-        <p className="mt-7 font-mono-tech text-[11px] uppercase tracking-[0.3em] text-primary-ink">
+        <p className="type-label text-ink-soft">
           {team} · {vacancy.employment_type}
         </p>
-        <h1 className="mt-3 font-serif-display text-4xl text-white sm:text-5xl">
+        <h1 className="max-w-240 type-h1 break-words text-ink">
           {vacancy.title}
         </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/60 sm:text-base">
-          {vacancy.summary}
-        </p>
+        <p className="max-w-180 type-lead text-ink-mid">{vacancy.summary}</p>
 
-        <div className="mt-6 flex flex-wrap gap-2.5">
-          <Pill
-            icon={MapPin}
-            label={t("vacancy.pill.location", "Location")}
-            value={vacancy.location}
-          />
-          <Pill
-            icon={Clock}
-            label={t("vacancy.pill.type", "Type")}
-            value={vacancy.employment_type}
-          />
-          <Pill
-            icon={Briefcase}
-            label={t("vacancy.pill.team", "Team")}
-            value={team}
-          />
-          <Pill
-            icon={Banknote}
-            label={t("vacancy.pill.compensation", "Compensation")}
-            value={vacancy.compensation}
-          />
-        </div>
+        <dl className="grid w-full grid-cols-(--layout-cols) gap-x-(--layout-gap)">
+          {facts.map(fact => (
+            <div
+              key={fact.label}
+              className="col-span-2 min-w-0 border-t border-border pt-4 pb-2 lg:col-span-3"
+            >
+              <dt className="type-label text-ink-soft">{fact.label}</dt>
+              <dd className="type-body break-words text-ink">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#apply"
-            className="inline-flex items-center rounded-md bg-primary px-6 py-3 font-mono-tech text-xs uppercase tracking-widest text-on-primary transition-colors hover:bg-primary/90"
-          >
+        <div className="flex flex-wrap gap-3">
+          <OutlineButtonLink href="#apply">
             {t("vacancy.applyCta", "Apply for this role")}
-          </a>
+          </OutlineButtonLink>
           <ShareButton />
         </div>
       </Container>

@@ -1,5 +1,6 @@
 import { locale as rootLocale } from "next/root-params";
 import { DEFAULT_LOCALE, isLocale } from "@evinvest/i18n";
+import { SiteShell } from "@/application/layout";
 import { LocalisedStatus } from "@/views/status";
 
 // Next's `forbidden.tsx` file convention (experimental `authInterrupts`):
@@ -10,5 +11,10 @@ import { LocalisedStatus } from "@/views/status";
 // Locale via `next/root-params` for the same reason as `not-found.tsx`.
 export default async function ForbiddenPage() {
   const l = await rootLocale();
-  return <LocalisedStatus kind="forbidden" locale={isLocale(l) ? l : DEFAULT_LOCALE} />;
+  const locale = isLocale(l) ? l : DEFAULT_LOCALE;
+  return (
+    <SiteShell locale={locale}>
+      <LocalisedStatus kind="forbidden" locale={locale} />
+    </SiteShell>
+  );
 }

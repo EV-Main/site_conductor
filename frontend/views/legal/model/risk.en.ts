@@ -5,14 +5,17 @@
 // or a regulatory protection.
 import type { Translate } from "@evinvest/i18n";
 
-import type { LegalDocument } from "./document";
+import type { LegalDocument, LegalStatus } from "./document";
+
+// The page banner, robots meta and sitemap entry all follow this.
+export const riskStatus: LegalStatus = "draft";
 
 export const riskDocument = (t: Translate): LegalDocument => ({
-  status: "draft",
+  status: riskStatus,
   title: t("legal.risk.title", "Risk Disclosure"),
   lede: t(
     "legal.risk.lede",
-    "What can go wrong with an investment through EV Investment. Read it before you subscribe."
+    "What can go wrong with an investment through Expected Value Investment. Read it before you subscribe."
   ),
   sections: [
     {
@@ -72,7 +75,7 @@ export const riskDocument = (t: Translate): LegalDocument => ({
     {
       title: t("legal.risk.advice.title", "This is not advice — get your own"),
       paragraphs: [
-        "Nothing on the Platform is investment, legal or tax advice, and no one at EV Investment is acting as your adviser. Whether this investment suits you depends on your own circumstances, which we do not assess. Before you subscribe, consider taking independent financial, legal and tax advice, and do not invest money you cannot afford to lose.",
+        "Nothing on the Platform is investment, legal or tax advice, and no one at Expected Value Investment is acting as your adviser. Whether this investment suits you depends on your own circumstances, which we do not assess. Before you subscribe, consider taking independent financial, legal and tax advice, and do not invest money you cannot afford to lose.",
       ],
     },
   ],

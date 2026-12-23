@@ -1,10 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { localePath, type Locale } from "@evinvest/i18n";
 import { useT } from "@evinvest/i18n/react";
 import { type VacancySummary, teamLabels } from "@/entities/vacancy";
+import { cn } from "@/shared/lib/utils";
+import { FOCUS_RING } from "@/shared/ui/focus";
+
+/** Shared with the column captions above the list, so they stay aligned. */
+export const ROW_GRID = "lg:grid-cols-(--layout-cols) lg:gap-x-(--layout-gap)";
 
 export function RoleRow({
   vacancy,
@@ -17,32 +21,27 @@ export function RoleRow({
   return (
     <Link
       href={localePath(locale, `/hiring/${vacancy.slug}`)}
-      className="group flex items-center justify-between gap-6 rounded-2xl border border-white/[0.06] bg-card/30 p-6 transition-colors hover:border-primary-ink/30 hover:bg-card/50 sm:p-7"
+      className={cn(
+        "group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-2 py-4.5 hover:bg-ink/5 lg:py-7",
+        ROW_GRID,
+        FOCUS_RING
+      )}
     >
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-3">
-          <h3 className="font-serif-display text-xl text-white sm:text-2xl">
-            {vacancy.title}
-          </h3>
-          <span className="rounded bg-primary-ink/10 px-2 py-0.5 font-mono-tech text-[9px] uppercase tracking-[0.16em] text-primary-ink">
-            {teamLabels(t)[vacancy.category] ?? vacancy.category_label}
-          </span>
-        </div>
-        <p className="mt-2 text-sm text-ink/60">{vacancy.summary}</p>
-        <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-ink/40">
-          <span className="flex items-center gap-1.5">
-            <MapPin aria-hidden className="size-3" />
-            {vacancy.location}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Clock aria-hidden className="size-3" />
-            {vacancy.employment_type}
-          </span>
-        </p>
-      </div>
-      <span className="hidden shrink-0 items-center gap-2 rounded-md border border-primary-ink/30 px-4 py-2 font-mono-tech text-[11px] uppercase tracking-widest text-primary-ink transition-colors group-hover:bg-primary-ink/10 sm:inline-flex">
-        {t("hiring.board.viewRole", "View role")}{" "}
-        <ArrowRight className="h-3.5 w-3.5" />
+      <h3 className="min-w-0 type-h3 break-words text-ink underline-offset-4 group-hover:underline lg:col-span-6">
+        {vacancy.title}
+      </h3>
+      <p className="col-span-full row-start-2 type-caption text-ink-soft lg:col-span-5 lg:col-start-7 lg:row-start-1 lg:grid lg:grid-cols-5 lg:gap-x-(--layout-gap) lg:type-body lg:text-ink-mid">
+        <span className="lg:col-span-3">
+          {teamLabels(t)[vacancy.category] ?? vacancy.category_label}
+        </span>
+        <span className="lg:hidden"> · </span>
+        <span className="lg:col-span-2">{vacancy.location}</span>
+      </p>
+      <span
+        aria-hidden
+        className="col-start-2 row-start-1 type-lead text-ink-mid lg:col-start-12 lg:justify-self-end"
+      >
+        →
       </span>
     </Link>
   );

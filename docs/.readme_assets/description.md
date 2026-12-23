@@ -1,4 +1,4 @@
-`site_conductor` is the umbrella site of **EV Investment** at `evinvest.ltd`: a
+`site_conductor` is the umbrella site of **Expected Value Investment** at `evinvest.ltd`: a
 "coming soon" page at `/` linking out to each EV project —
 [EV Estate](https://estate.evinvest.ltd) (the real-estate fund's landing,
 EV-Estate/landing), [Service-Arb](https://sa.evinvest.ltd) and the

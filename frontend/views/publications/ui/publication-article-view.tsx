@@ -32,44 +32,47 @@ export function PublicationArticleView({
   const t = translate(locale);
   const cover = toPlateCover(publication);
 
+  // One reading column for the header, the cover, the note and the document.
+  const column = "col-span-full mx-auto w-full max-w-3xl min-w-0";
+  const grid = "grid grid-cols-(--layout-cols) gap-x-(--layout-gap)";
+
   return (
-    <main className="min-h-screen bg-background pt-32 text-ink">
+    <div className="pt-8 text-ink lg:pt-18">
       <PublicationStructuredData publication={publication} />
-      <Container>
-        <PublicationArticleHeader publication={publication} locale={locale} />
+      <Container className={grid}>
+        <div className={column}>
+          <PublicationArticleHeader publication={publication} locale={locale} />
 
-        {cover && (
-          <div className="mt-12">
-            <MediaPlate
-              cover={cover}
-              size="wide"
-              caption={publication.cover?.caption}
-              plateLabel={t("publications.plate", "Plate {n}", { n: "01" })}
-              className="mx-auto"
-            />
-          </div>
-        )}
+          {cover && (
+            <div className="mt-8 lg:mt-12">
+              <MediaPlate
+                cover={cover}
+                size="wide"
+                caption={publication.cover?.caption}
+                plateLabel={t("publications.plate", "Plate {n}", { n: "01" })}
+              />
+            </div>
+          )}
+
+          {/* Sits exactly at the seam: everything above is translated card copy,
+              everything below is the compiled report, which is English. Saying
+              so here is what keeps the translated heading from implying a
+              translated document — and it disappears on its own once the blog
+              build publishes a translated document and declares it in
+              `locales`. */}
+          {!hasTranslatedDocument(publication, locale) && (
+            <p
+              role="note"
+              className="mt-8 border-t border-border pt-4 type-caption text-ink-soft lg:mt-12"
+            >
+              {t(
+                "publications.documentInEnglish",
+                "This summary is translated; the report itself is in English."
+              )}
+            </p>
+          )}
+        </div>
       </Container>
-
-      {/* Sits exactly at the seam: everything above is translated card copy,
-          everything below is the compiled report, which is English. Saying so
-          here is what keeps the translated heading from implying a translated
-          document — and it disappears on its own once the blog build publishes
-          a translated document and declares it in `locales`. */}
-      {!hasTranslatedDocument(publication, locale) && (
-        <Container>
-          <p
-            role="note"
-            className="mx-auto mt-12 max-w-3xl border-t border-ink/12 pt-5 text-xs text-ink/55"
-          >
-            {t(
-              "publications.documentInEnglish",
-              "This summary is translated; the report itself is in English."
-            )}
-          </p>
-        </Container>
-      )}
-
       <DocumentReader
         title={publication.title}
         // PublicationArticleHeader above already rendered the page's visible
@@ -85,9 +88,9 @@ export function PublicationArticleView({
         )}
         htmlSrc={`/publications/${publication.slug}.dark.html`}
         pdfSrc={pdfHref(publication)}
-        bodyClassName="prose prose-invert mx-auto max-w-3xl px-6 py-16 prose-headings:font-serif-display prose-headings:text-white prose-a:text-primary-ink prose-strong:text-ink"
+        bodyClassName="prose prose-invert mx-auto max-w-[calc(48rem+2*var(--page-px))] px-(--page-px) py-12 break-words prose-headings:font-light prose-headings:text-ink prose-a:text-primary-ink prose-strong:text-ink lg:py-18"
         fallback={
-          <p className="mx-auto max-w-3xl px-6 py-16 text-ink/60">
+          <p className="mx-auto max-w-[calc(48rem+2*var(--page-px))] px-(--page-px) py-12 type-body text-ink-mid lg:py-18">
             {t(
               "publications.unavailable",
               "This publication isn’t available right now —"
@@ -102,6 +105,6 @@ export function PublicationArticleView({
           </p>
         }
       />
-    </main>
+    </div>
   );
 }

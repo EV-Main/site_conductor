@@ -22,71 +22,77 @@ import { pageMetadata } from "@/shared/seo/page-metadata";
 /// lookup could not enforce.
 const META = (t: Translate) => ({
   home: {
-    title: t("meta.home.tagline", "Invest in China+1 narrative"),
+    title: t("meta.home.title", "Coastal real estate in Quy Nhon, Vietnam"),
     description: t(
       "meta.home.description",
-      "Through Vietnam, with Quy-Nhon based fund, - we have direct pulse on Real Estate and tourist flows. Follow the money."
+      "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate."
     ),
   },
   team: {
     title: t("meta.team.title", "Team"),
     description: t(
       "meta.team.description",
-      "The cross-border investment, risk and development team behind EV Investment — a Quy Nhơn–based fund building institutional access to Vietnam's premium coastal real estate."
+      "Investment, risk and technology specialists building institutional access to Vietnam’s coastal real estate — from an office in Quy Nhon."
     ),
   },
   hiring: {
     title: t("meta.hiring.title", "Hiring"),
     description: t(
       "meta.hiring.description",
-      "Join EV Investment — senior roles across investment, development, and client advisory for premium coastal developments in Quy Nhơn, Vietnam."
+      "We hire senior people across investment, development and client advisory — in Quy Nhon and Ho Chi Minh City."
     ),
   },
   contact: {
     title: t("meta.contact.title", "Contact"),
     description: t(
       "meta.contact.description",
-      "Get in touch with EV Investment — hiring, investment, and our coastal developments in Quy Nhơn, Vietnam."
+      "Contact Expected Value Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City."
     ),
   },
   publications: {
-    title: t("meta.publications.title", "Field Notes & Research"),
+    title: t("meta.publications.title", "Publications"),
     description: t(
       "meta.publications.description",
-      "EV Investment publications — field notes filmed in Quy Nhơn and institutional research on Vietnam coastal real estate."
+      "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from Expected Value Investment."
     ),
   },
   whitepaper: {
     title: t("meta.whitepaper.title", "Whitepaper"),
     description: t(
       "meta.whitepaper.description",
-      "EV Investment whitepaper — our institutional thesis on coastal real estate in Quy Nhơn, Vietnam."
+      "The Expected Value Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam."
     ),
   },
   terms: {
     title: t("meta.terms.title", "Terms of Service"),
     description: t(
       "meta.terms.description",
-      "The terms on which EV Investment provides its website and investor cabinet."
+      "The terms on which Expected Value Investment provides its website and investor cabinet."
     ),
   },
   privacy: {
     title: t("meta.privacy.title", "Privacy Policy"),
     description: t(
       "meta.privacy.description",
-      "What personal data EV Investment collects, why, who processes it, and your rights over it."
+      "What personal data Expected Value Investment collects, why, who processes it, and your rights over it."
     ),
   },
   risk: {
     title: t("meta.risk.title", "Risk Disclosure"),
     description: t(
       "meta.risk.description",
-      "The risks of investing through EV Investment — read before subscribing."
+      "The risks of investing through Expected Value Investment — read before subscribing."
     ),
   },
 });
 
 export type MetaNamespace = keyof ReturnType<typeof META>;
+
+/// The English copy of a page, for its JSON-LD: the graph is English in every
+/// locale, and reading it from here keeps it in step with the metadata.
+export function englishMeta(ns: MetaNamespace) {
+  return META(translate(DEFAULT_LOCALE))[ns];
+}
 
 /// The metadata itself, for pages that need to extend the result (e.g.
 /// /publications spreads an RSS `alternates.types` onto it).

@@ -33,8 +33,8 @@ code into the client bundle):
 
 - **`children` / props slot** — a Client Component renders `{children}`; the
   Server Component passes server-rendered elements in.
-  Example: `ExperimentTracker` (client) wraps the server-rendered variant in
-  `entities/team/ui/leadership-intro.tsx`.
+  Example: `Stagger` (client) wraps the server-rendered member cards in
+  `views/home/ui/leadership.tsx`.
 - **Extract the interactive leaf** — pull just the handler into a tiny client
   component and render it from the server parent.
 
@@ -142,7 +142,7 @@ Practical split strategies:
 ## 5. FSD layering (where things go)
 
 - `app/` — routing, root layout. Server by default.
-- `views/` — page composition (e.g. `ComingSoonView`). Agnostic of A/B.
+- `views/` — page composition (e.g. `HomeView`). Agnostic of A/B.
 - `features/` — behaviour slices: `analytics`, `ab-variant`, `error-monitoring`,
   `contact-message`, `job-application`, `publication-search`.
 - `entities/` — domain data (`team`, …).
@@ -266,3 +266,42 @@ to have nothing one-shot still running — Playwright's `animations: "disabled"`
 only freezes CSS animations, and `motion` drives these through the WAAPI. Adding
 a reveal to a section needs no test change; adding a *looping* decoration does
 (it is excluded by its infinite iteration count).
+
+---
+
+## 10. Redesigned site — shell, scope, type
+
+- **Shell.** `SiteShell` (`application/layout`) renders the skip link, `SiteHeader`,
+  `<main id="main">` and `SiteFooter`. The `app/[locale]/(site)` route group applies
+  it without changing URLs. The 404, 403 and 401 files wrap themselves in it. The home
+  page is in the group.
+- **One `<main>`.** It is the shell's. A view renders no `<main>`, site header or
+  site footer of its own. The header takes layout space, so a page adds no offset
+  for it. A route puts its own control into the header with `HeaderAction`.
+- **Scope.** The `data-redesign` attribute gives the subtree the gutter, section
+  padding, grid, zero radius and no shadows
+  (`application/styles/redesign.css`, see its header comment). A portal renders
+  outside the scope, so it needs the attribute again, as the mobile menu does.
+- **Fonts.** Inter for text and Source Serif 4 for headings, both on `<html>`
+  (`application/layout/site-document.tsx`). The Source Serif Cyrillic faces are
+  separate files with a `unicode-range`, so only a page with Cyrillic text
+  downloads them.
+- **Type.** Use the `type-*` utilities (`type-h1`, `type-body`, `type-nav`, …), not
+  `text-*` sizes.
+- **Page frame.** A page opens with `shared/ui/page-hero.tsx` (the one h1 and the
+  lead). Form bands use `shared/ui/application-section.tsx` (`flushTop` right under the hero), offices use
+  `shared/ui/offices-section.tsx`. Form controls are the underline `TextField` and
+  `SubmitButton`. A link is an `ArrowLink` or an `OutlineButtonLink`.
+- **Offices.** `shared/config/office-format.ts` formats every address on screen,
+  from `OFFICES` in `shared/config/site.ts`.
+- **Navigation lists.** `shared/config/navigation.ts` holds the header and footer
+  links, with locale-free hrefs. An entry without `href` is not rendered;
+  `resolveNav` applies that and `localePath`.
+- **Logo.** `shared/ui/brand-logo.tsx` sets the wordmark as text in the heading
+  face.
+- **Status pages.** `shared/ui/status-page.tsx` is the body of the 404, 403, 401 and
+  500 screens. `views/status` fills it for the first three; `error.tsx` takes its
+  copy from `StatusCopyProvider`.
+
+- **Paper band.** `data-surface="paper"` with `bg-background text-ink` turns a
+  band inside the scope to ink on paper. Tokens keep their names.

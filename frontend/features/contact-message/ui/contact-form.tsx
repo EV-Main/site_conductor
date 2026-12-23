@@ -1,9 +1,9 @@
 "use client";
 
-import { Send } from "lucide-react";
 import { useT } from "@evinvest/i18n/react";
 import { LIMITS, validationCopy } from "@/shared/lib/validation";
 import { SentPanel } from "@/shared/ui/sent-panel";
+import { SubmitButton } from "@/shared/ui/submit-button";
 import { TextField } from "@/shared/ui/text-field";
 import { useContactForm } from "./use-contact-form";
 
@@ -38,13 +38,10 @@ export function ContactForm() {
   }
 
   return (
-    <form
-      onSubmit={submit}
-      noValidate
-      className="rounded-xl border border-white/10 bg-card/40 p-6"
-    >
-      <div className="space-y-4">
+    <form onSubmit={submit} noValidate>
+      <div className="flex flex-col gap-6 lg:gap-8">
         <TextField
+          variant="underline"
           label={t("form.name.label", "Your name")}
           value={fields.name}
           onChange={edit("name")}
@@ -54,6 +51,7 @@ export function ContactForm() {
           placeholder={t("form.name.placeholder", "Jane Doe")}
         />
         <TextField
+          variant="underline"
           label={t("form.email.label", "Email")}
           type="email"
           value={fields.email}
@@ -64,6 +62,7 @@ export function ContactForm() {
           placeholder={t("contact.form.email.placeholder", "jane@example.com")}
         />
         <TextField
+          variant="underline"
           label={t("contact.form.message.label", "Message")}
           rows={5}
           value={fields.message}
@@ -79,28 +78,20 @@ export function ContactForm() {
       </div>
 
       {status === "error" && failure && (
-        <p role="alert" className="mt-3 text-xs text-accent-error">
+        <p role="alert" className="mt-4 type-caption text-accent-error">
           {failure === "network"
             ? t("form.networkError", "Network error — please try again.")
             : t("form.submitError", "Something went wrong. Please try again.")}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        aria-busy={status === "sending"}
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-mono-tech text-xs uppercase tracking-widest text-on-primary transition-colors hover:bg-primary/90 disabled:opacity-60"
-      >
-        {status === "sending" ? (
-          t("form.sending", "Sending…")
-        ) : (
-          <>
-            {t("contact.form.submit", "Send message")}{" "}
-            <Send className="h-4 w-4" />
-          </>
-        )}
-      </button>
+      <div className="mt-8 lg:mt-10">
+        <SubmitButton sending={status === "sending"}>
+          {status === "sending"
+            ? t("form.sending", "Sending…")
+            : t("contact.form.submit", "Send message")}
+        </SubmitButton>
+      </div>
     </form>
   );
 }

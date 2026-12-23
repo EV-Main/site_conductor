@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_LOCALE } from "@evinvest/i18n";
-import { NotFound } from "@evinvest/uikit";
-import { SiteDocument } from "@/application/layout";
+import { SiteDocument, SiteShell } from "@/application/layout";
+import { LocalisedStatus } from "@/views/status";
 
 // The 404 for URLs that match no route at all — `/nope`, `/team/nope`, a stale
 // deep link, a scanner probing for /wp-admin. This is the one that was serving
@@ -19,9 +19,8 @@ import { SiteDocument } from "@/application/layout";
 // `app/[locale]/not-found.tsx` still handles the other half — a `notFound()`
 // thrown from a route that *did* match, e.g. a retired /publications/<slug>.
 //
-// Copy is English-only because the uikit status pages bake their copy in, and
-// an unrouted URL carries no reliable locale to read (the `fallback` rewrite
-// resolves them as English).
+// English only: an unrouted URL carries no reliable locale to read (the
+// `fallback` rewrite resolves them as English).
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false },
@@ -30,7 +29,9 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <SiteDocument locale={DEFAULT_LOCALE}>
-      <NotFound />
+      <SiteShell locale={DEFAULT_LOCALE}>
+        <LocalisedStatus kind="notFound" locale={DEFAULT_LOCALE} />
+      </SiteShell>
     </SiteDocument>
   );
 }

@@ -11,9 +11,10 @@ export interface LegalSection {
 
 /**
  * Where a document sits in its lifecycle. "draft" makes the page render a
- * visible "pending legal review" banner and marks the text non-binding;
- * "final" is set only once counsel has signed it off. Grep `status: "draft"`
- * to find every document still awaiting review (site_conductor #204).
+ * visible "pending legal review" banner, marks the text non-binding and keeps
+ * the page out of search indexes; "final" is set only once counsel has signed it
+ * off. Grep `LegalStatus = "draft"` to find every document still awaiting review
+ * (site_conductor #204).
  */
 export type LegalStatus = "draft" | "final";
 

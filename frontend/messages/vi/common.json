@@ -3,17 +3,9 @@
     "en": "jane@fund.com",
     "t": "an@fund.com"
   },
-  "apply.form.eyebrow": {
-    "en": "Open application",
-    "t": "Ứng tuyển tự do"
-  },
   "apply.form.footnote": {
-    "en": "Reply within ~2 weeks · Quy Nhơn · HCMC",
-    "t": "Phản hồi trong khoảng 2 tuần · Quy Nhơn · TP.HCM"
-  },
-  "apply.form.formTag": {
-    "en": "Form · EV-Hiring",
-    "t": "Biểu mẫu · EV-Hiring"
+    "en": "Reply within about two weeks · Quy Nhon · Ho Chi Minh City",
+    "t": "Phản hồi trong khoảng hai tuần · Quy Nhơn · Thành phố Hồ Chí Minh"
   },
   "apply.form.heading": {
     "en": "Tell us where you fit.",
@@ -39,9 +31,13 @@
     "en": "https://…",
     "t": "https://…"
   },
-  "apply.form.roleTag": {
-    "en": "Role · {title}",
-    "t": "Vị trí · {title}"
+  "apply.form.privacy": {
+    "en": "Used only to assess this application.",
+    "t": "Chỉ dùng để đánh giá hồ sơ ứng tuyển này."
+  },
+  "apply.form.privacyLink": {
+    "en": "See Privacy.",
+    "t": "Xem Quyền riêng tư."
   },
   "apply.form.sent.body": {
     "en": "Your application has reached our team. We read every one and will be in touch.",
@@ -71,37 +67,113 @@
     "en": "Which of these describe you?",
     "t": "Điều nào dưới đây đúng với bạn?"
   },
-  "comingSoon.evNote": {
-    "en": "expected value",
-    "t": "giá trị kỳ vọng"
+  "chrome.footer.company": {
+    "en": "Company",
+    "t": "Công ty"
   },
-  "comingSoon.link.estate": {
-    "en": "real-estate fund",
-    "t": "quỹ bất động sản"
+  "chrome.footer.copyright": {
+    "en": "© {year} {name}. All rights reserved.",
+    "t": "© {year} {name}. Bảo lưu mọi quyền."
   },
-  "comingSoon.link.github": {
-    "en": "source code",
-    "t": "mã nguồn"
+  "chrome.footer.fund": {
+    "en": "Fund",
+    "t": "Quỹ"
   },
-  "comingSoon.link.label": {
-    "en": "EV projects",
-    "t": "Các dự án EV"
+  "chrome.footer.investors": {
+    "en": "Investors",
+    "t": "Nhà đầu tư"
   },
-  "comingSoon.link.sa": {
-    "en": "operations panel",
-    "t": "bảng điều hành"
+  "chrome.footer.legal": {
+    "en": "Legal",
+    "t": "Pháp lý"
   },
-  "contact.channel.general": {
-    "en": "Email",
-    "t": "Email"
+  "chrome.footer.riskDisclaimer": {
+    "en": "Target returns, including the target IRR shown on this site, are objectives — not forecasts or guarantees. Units are illiquid and redemptions may be restricted. NAV is an accounting mark posted by the fund. Nothing here is an offer or solicitation where it would be unlawful.",
+    "t": "Lợi nhuận mục tiêu, bao gồm IRR mục tiêu nêu trên trang này, là mục tiêu, không phải dự báo hay bảo đảm. Các đơn vị quỹ có tính thanh khoản thấp và việc mua lại có thể bị hạn chế. NAV là giá trị kế toán do quỹ công bố. Không nội dung nào ở đây là lời chào mời hay đề nghị tại nơi mà điều đó là trái pháp luật."
   },
-  "contact.eyebrow": {
+  "chrome.footer.riskHeadline": {
+    "en": "Investing involves risk, including loss of capital.",
+    "t": "Đầu tư luôn có rủi ro, bao gồm cả khả năng mất vốn."
+  },
+  "chrome.footer.riskLink": {
+    "en": "Read the risk disclosure",
+    "t": "Đọc công bố rủi ro"
+  },
+  "chrome.header.close": {
+    "en": "Close",
+    "t": "Đóng"
+  },
+  "chrome.header.mainNav": {
+    "en": "Main",
+    "t": "Điều hướng chính"
+  },
+  "chrome.header.menu": {
+    "en": "Menu",
+    "t": "Menu"
+  },
+  "chrome.header.menuTitle": {
+    "en": "Site menu",
+    "t": "Menu trang web"
+  },
+  "chrome.nav.contact": {
     "en": "Contact",
     "t": "Liên hệ"
+  },
+  "chrome.nav.hiring": {
+    "en": "Hiring",
+    "t": "Tuyển dụng"
+  },
+  "chrome.nav.investorLogin": {
+    "en": "Investor login",
+    "t": "Đăng nhập nhà đầu tư"
+  },
+  "chrome.nav.openAccount": {
+    "en": "Open an account",
+    "t": "Mở tài khoản"
+  },
+  "chrome.nav.portfolio": {
+    "en": "Portfolio",
+    "t": "Danh mục đầu tư"
+  },
+  "chrome.nav.privacy": {
+    "en": "Privacy",
+    "t": "Quyền riêng tư"
+  },
+  "chrome.nav.risk": {
+    "en": "Risk disclosure",
+    "t": "Công bố rủi ro"
+  },
+  "chrome.nav.strategy": {
+    "en": "Strategy",
+    "t": "Chiến lược"
+  },
+  "chrome.nav.team": {
+    "en": "Team",
+    "t": "Đội ngũ"
+  },
+  "chrome.nav.terms": {
+    "en": "Terms",
+    "t": "Điều khoản"
+  },
+  "chrome.nav.whitepaper": {
+    "en": "Whitepaper",
+    "t": "Whitepaper"
+  },
+  "chrome.skipToContent": {
+    "en": "Skip to content",
+    "t": "Chuyển đến nội dung"
   },
   "contact.form.email.placeholder": {
     "en": "jane@example.com",
     "t": "an@example.com"
+  },
+  "contact.form.footnote": {
+    "en": "We reply personally, usually within two business days.",
+    "t": "Chúng tôi trả lời trực tiếp, thường trong hai ngày làm việc."
+  },
+  "contact.form.intro": {
+    "en": "Prefer email? Write to us directly.",
+    "t": "Bạn muốn dùng email? Hãy viết trực tiếp cho chúng tôi."
   },
   "contact.form.message.label": {
     "en": "Message",
@@ -131,25 +203,9 @@
     "en": "Questions about a role, an investment, or one of our coastal developments? Send a note and a person — not a bot — will reply.",
     "t": "Bạn có câu hỏi về một vị trí, một khoản đầu tư, hay một trong những dự án ven biển của chúng tôi? Hãy gửi tin nhắn — một con người, không phải bot, sẽ trả lời."
   },
-  "contact.office.hcmc.city": {
-    "en": "Ho Chi Minh City",
-    "t": "Thành phố Hồ Chí Minh"
-  },
-  "contact.office.hcmc.line": {
-    "en": "Investor relations · District 1",
-    "t": "Quan hệ nhà đầu tư · Quận 1"
-  },
-  "contact.office.hq.city": {
-    "en": "Quy Nhơn",
-    "t": "Quy Nhơn"
-  },
-  "contact.office.hq.line": {
-    "en": "Coastal HQ · Bình Định, Vietnam",
-    "t": "Trụ sở ven biển · Bình Định, Việt Nam"
-  },
   "contact.title": {
-    "en": "Let's *talk*.",
-    "t": "Hãy *trò chuyện*."
+    "en": "Let's talk.",
+    "t": "Hãy trò chuyện."
   },
   "document.downloadAria": {
     "en": "Download {title} as PDF",
@@ -179,10 +235,6 @@
     "en": "Something went wrong. Please try again.",
     "t": "Đã có lỗi xảy ra. Vui lòng thử lại."
   },
-  "hiring.board.allRoles": {
-    "en": "All roles",
-    "t": "Tất cả vị trí"
-  },
   "hiring.board.clear": {
     "en": "Clear filters",
     "t": "Xóa bộ lọc"
@@ -199,6 +251,22 @@
     "en": "Open roles",
     "t": "Vị trí đang tuyển"
   },
+  "hiring.board.filterAria": {
+    "en": "Filter roles by team",
+    "t": "Lọc vị trí theo nhóm"
+  },
+  "hiring.board.head.role": {
+    "en": "Role",
+    "t": "Vị trí"
+  },
+  "hiring.board.none": {
+    "en": "There are no open roles right now.",
+    "t": "Hiện chưa có vị trí nào đang tuyển."
+  },
+  "hiring.board.noneHint": {
+    "en": "You can still send a general application through the form below.",
+    "t": "Bạn vẫn có thể gửi hồ sơ ứng tuyển chung qua biểu mẫu bên dưới."
+  },
   "hiring.board.search": {
     "en": "Search roles, teams, or locations…",
     "t": "Tìm theo vị trí, nhóm hoặc địa điểm…"
@@ -206,14 +274,6 @@
   "hiring.board.searchLabel": {
     "en": "Search roles",
     "t": "Tìm kiếm vị trí"
-  },
-  "hiring.board.title": {
-    "en": "Where we're *hiring*.",
-    "t": "Nơi chúng tôi đang *tuyển dụng*."
-  },
-  "hiring.board.viewRole": {
-    "en": "View role",
-    "t": "Xem vị trí"
   },
   "hiring.category.advisory": {
     "en": "Advisory",
@@ -239,32 +299,12 @@
     "en": "View open roles",
     "t": "Xem vị trí đang tuyển"
   },
-  "hiring.hero.eyebrow": {
-    "en": "Hiring · Join the fund",
-    "t": "Tuyển dụng · Gia nhập quỹ"
-  },
   "hiring.hero.intro": {
-    "en": "EV Investment develops premium coastal assets in Quy Nhơn — and we're hiring senior people across investment, development, and client advisory. Find your role below.",
-    "t": "EV Investment phát triển các tài sản ven biển cao cấp tại Quy Nhơn — và chúng tôi đang tuyển nhân sự cấp cao cho các mảng đầu tư, phát triển dự án và tư vấn khách hàng. Hãy tìm vị trí của bạn bên dưới."
-  },
-  "hiring.hero.stat.offices": {
-    "en": "Office locations",
-    "t": "Địa điểm văn phòng"
-  },
-  "hiring.hero.stat.roles": {
-    "en": "Open roles",
-    "t": "Vị trí đang tuyển"
-  },
-  "hiring.hero.stat.teams": {
-    "en": "Teams hiring",
-    "t": "Nhóm đang tuyển"
-  },
-  "hiring.hero.title": {
-    "en": "Build coastal Vietnam's *next decade* with us.",
-    "t": "Cùng chúng tôi kiến tạo *thập kỷ tới* của vùng ven biển Việt Nam."
+    "en": "We hire senior people across investment, development and client advisory — in Quy Nhon and Ho Chi Minh City.",
+    "t": "Chúng tôi tuyển nhân sự cấp cao cho các mảng đầu tư, phát triển dự án và tư vấn khách hàng — tại Quy Nhơn và Thành phố Hồ Chí Minh."
   },
   "hiring.process.deep.body": {
-    "en": "A real problem from our actual pipeline — no whiteboard puzzles.",
+    "en": "A real problem from our pipeline — no whiteboard puzzles.",
     "t": "Một bài toán thực tế từ danh mục hiện tại của chúng tôi — không có câu đố trên bảng trắng."
   },
   "hiring.process.deep.title": {
@@ -272,8 +312,8 @@
     "t": "Đi sâu chuyên môn"
   },
   "hiring.process.eyebrow": {
-    "en": "How we hire",
-    "t": "Cách chúng tôi tuyển dụng"
+    "en": "Process",
+    "t": "Quy trình"
   },
   "hiring.process.intro.body": {
     "en": "A 30-minute conversation about you and us — no scripts.",
@@ -284,7 +324,7 @@
     "t": "Cuộc gọi làm quen"
   },
   "hiring.process.meet.body": {
-    "en": "Time with the people you'd work beside, in Quy Nhơn or remote.",
+    "en": "Time with the people you'd work beside, in Quy Nhon or remote.",
     "t": "Thời gian với những người bạn sẽ làm việc cùng, tại Quy Nhơn hoặc từ xa."
   },
   "hiring.process.meet.title": {
@@ -292,16 +332,16 @@
     "t": "Gặp gỡ đội ngũ"
   },
   "hiring.process.offer.body": {
-    "en": "Fast, clear, and senior — usually within two weeks.",
-    "t": "Nhanh chóng, rõ ràng và ở cấp cao — thường trong vòng hai tuần."
+    "en": "Clear and senior — usually within two weeks.",
+    "t": "Rõ ràng và xứng tầm — thường trong vòng hai tuần."
   },
   "hiring.process.offer.title": {
     "en": "Offer",
     "t": "Đề nghị tuyển dụng"
   },
   "hiring.process.title": {
-    "en": "A short, *honest* process.",
-    "t": "Một quy trình ngắn gọn và *trung thực*."
+    "en": "A short, honest process.",
+    "t": "Một quy trình ngắn gọn và trung thực."
   },
   "hiring.team.advisory": {
     "en": "Client Advisory",
@@ -319,13 +359,17 @@
     "en": "Operations",
     "t": "Vận hành"
   },
+  "hiring.title": {
+    "en": "Hiring",
+    "t": "Tuyển dụng"
+  },
   "hiring.why.eyebrow": {
-    "en": "Why EV",
-    "t": "Vì sao chọn EV"
+    "en": "Why join",
+    "t": "Vì sao gia nhập"
   },
   "hiring.why.focus.body": {
-    "en": "A focused thesis: 100% concentration and expertise in today's most promising emerging market.",
-    "t": "Một luận điểm tập trung: 100% sự tập trung và chuyên môn vào thị trường mới nổi triển vọng nhất hiện nay."
+    "en": "One thesis, one market: full concentration on coastal Vietnam.",
+    "t": "Một luận điểm, một thị trường: tập trung trọn vẹn vào vùng ven biển Việt Nam."
   },
   "hiring.why.focus.title": {
     "en": "Focus",
@@ -336,7 +380,7 @@
     "t": "Nghiên cứu và thẩm định dựa trên dữ liệu, cho những tài sản bạn có thể đứng trước tận mắt."
   },
   "hiring.why.rigor.title": {
-    "en": "Institutional rigor",
+    "en": "Institutional rigour",
     "t": "Sự chặt chẽ của tổ chức"
   },
   "hiring.why.scale.body": {
@@ -348,8 +392,8 @@
     "t": "Quy mô từ những ngày đầu"
   },
   "hiring.why.title": {
-    "en": "Why join *now*.",
-    "t": "Vì sao nên gia nhập *ngay lúc này*."
+    "en": "Why join now.",
+    "t": "Vì sao nên gia nhập ngay lúc này."
   },
   "hiring.why.upside.body": {
     "en": "Senior contributors share in the carry they help create.",
@@ -358,6 +402,374 @@
   "hiring.why.upside.title": {
     "en": "Aligned upside",
     "t": "Lợi ích song hành"
+  },
+  "home.asOf.date": {
+    "en": "As of 18 Sep 2026",
+    "t": "Tính đến ngày 18/09/2026"
+  },
+  "home.directions.estate.body": {
+    "en": "Coastal land and operating rental estates in one district, bought and run by people who live there.",
+    "t": "Đất ven biển và các khu cho thuê đang vận hành trong cùng một địa bàn, do chính những người sống tại đó mua và điều hành."
+  },
+  "home.directions.estate.eyebrow": {
+    "en": "01 — Real estate",
+    "t": "01 — Bất động sản"
+  },
+  "home.directions.estate.place": {
+    "en": "Quy Nhon.",
+    "t": "Quy Nhơn."
+  },
+  "home.directions.estate.title": {
+    "en": "Coastal rentals,",
+    "t": "Cho thuê ven biển,"
+  },
+  "home.directions.eyebrow": {
+    "en": "Directions",
+    "t": "Hướng đầu tư"
+  },
+  "home.directions.label": {
+    "en": "Fund directions",
+    "t": "Các hướng đầu tư của quỹ"
+  },
+  "home.directions.next": {
+    "en": "Next direction",
+    "t": "Hướng tiếp theo"
+  },
+  "home.directions.previous": {
+    "en": "Previous direction",
+    "t": "Hướng trước"
+  },
+  "home.directions.title": {
+    "en": "Where the capital goes.",
+    "t": "Vốn đi về đâu."
+  },
+  "home.directions.trading.body": {
+    "en": "A second, liquid sleeve of the fund; details to follow.",
+    "t": "Một mảng thứ hai, có tính thanh khoản, của quỹ; chi tiết sẽ công bố sau."
+  },
+  "home.directions.trading.eyebrow": {
+    "en": "02 — Trading",
+    "t": "02 — Giao dịch"
+  },
+  "home.directions.trading.link": {
+    "en": "Read the strategy note",
+    "t": "Đọc bản ghi chú chiến lược"
+  },
+  "home.directions.trading.title": {
+    "en": "Trading.",
+    "t": "Giao dịch."
+  },
+  "home.facts.closing.label": {
+    "en": "Closing at",
+    "t": "Đóng quỹ tại"
+  },
+  "home.facts.closing.note": {
+    "en": "Hard cap",
+    "t": "Mức trần cứng"
+  },
+  "home.facts.footnote.fund": {
+    "en": "[1] Coastal rental real estate in Quy Nhon, Gia Lai, alongside a trading book. We follow the China+1 capital flow into Vietnam’s central coast and underwrite every asset on the ground.",
+    "t": "[1] Bất động sản cho thuê ven biển tại Quy Nhơn, Gia Lai, cùng một danh mục giao dịch. Chúng tôi đi theo dòng vốn China+1 vào duyên hải miền Trung Việt Nam và thẩm định từng tài sản tại chỗ."
+  },
+  "home.facts.footnote.irr": {
+    "en": "[2] The target IRR is an objective, not a forecast or guarantee. Investing involves risk, including loss of capital.",
+    "t": "[2] IRR mục tiêu là mục tiêu, không phải dự báo hay cam kết. Đầu tư có rủi ro, bao gồm mất vốn."
+  },
+  "home.facts.irr.label": {
+    "en": "Target IRR",
+    "t": "IRR mục tiêu"
+  },
+  "home.facts.irr.note": {
+    "en": "Target, not a forecast [2]",
+    "t": "Mục tiêu, không phải dự báo [2]"
+  },
+  "home.facts.location.label": {
+    "en": "Location",
+    "t": "Địa điểm"
+  },
+  "home.facts.location.note": {
+    "en": "Gia Lai, Vietnam",
+    "t": "Gia Lai, Việt Nam"
+  },
+  "home.facts.location.value": {
+    "en": "Quy Nhon",
+    "t": "Quy Nhơn"
+  },
+  "home.facts.strategy.label": {
+    "en": "Strategy",
+    "t": "Chiến lược"
+  },
+  "home.facts.strategy.note": {
+    "en": "Coastal residential & hospitality",
+    "t": "Nhà ở và lưu trú ven biển"
+  },
+  "home.facts.strategy.value": {
+    "en": "Rentals",
+    "t": "Cho thuê"
+  },
+  "home.hero.cabinet": {
+    "en": "Open the cabinet",
+    "t": "Mở trang nhà đầu tư"
+  },
+  "home.hero.evNote": {
+    "en": "expected value",
+    "t": "giá trị kỳ vọng"
+  },
+  "home.hero.headline.rest": {
+    "en": "value,",
+    "t": "kỳ vọng,"
+  },
+  "home.hero.headline.second": {
+    "en": "on the ground.",
+    "t": "ngay tại chỗ."
+  },
+  "home.hero.headline.strong": {
+    "en": "Expected",
+    "t": "Giá trị"
+  },
+  "home.hero.lead": {
+    "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate",
+    "t": "Expected Value Investment là quỹ đặt tại Quy Nhơn, đầu tư vào bất động sản ven biển Việt Nam"
+  },
+  "home.hero.methodology": {
+    "en": "Illustrative — a simulated probability surface, not fund performance.",
+    "t": "Minh họa — bề mặt xác suất mô phỏng, không phải hiệu quả hoạt động của quỹ."
+  },
+  "home.hero.whitepaper": {
+    "en": "Read the whitepaper",
+    "t": "Đọc sách trắng"
+  },
+  "home.leadership.eyebrow": {
+    "en": "Leadership",
+    "t": "Ban lãnh đạo"
+  },
+  "home.leadership.link": {
+    "en": "Meet the team",
+    "t": "Gặp gỡ đội ngũ"
+  },
+  "home.leadership.title.first": {
+    "en": "Accountable",
+    "t": "Chịu trách nhiệm"
+  },
+  "home.leadership.title.second": {
+    "en": "for the fund.",
+    "t": "về quỹ."
+  },
+  "home.research.all": {
+    "en": "All publications",
+    "t": "Tất cả ấn phẩm"
+  },
+  "home.research.eyebrow": {
+    "en": "Research",
+    "t": "Nghiên cứu"
+  },
+  "home.research.kind": {
+    "en": "Research",
+    "t": "Nghiên cứu"
+  },
+  "home.research.minutes": {
+    "en": "min read",
+    "t": "phút đọc"
+  },
+  "home.research.pages": {
+    "en": "pp",
+    "t": "trang"
+  },
+  "home.research.title": {
+    "en": "From the research desk.",
+    "t": "Từ bộ phận nghiên cứu."
+  },
+  "home.showcase.body": {
+    "en": "The cabinet is where the fund reports to you: what you hold, how it has been valued, where you stand on verification. These are its actual screens, with demo data.",
+    "t": "Trang nhà đầu tư là nơi quỹ báo cáo với bạn: bạn đang nắm giữ gì, được định giá ra sao, bạn đang ở bước xác minh nào. Đây là màn hình thật, với dữ liệu minh họa."
+  },
+  "home.showcase.caption": {
+    "en": "Cabinet home, live screen, demo data.",
+    "t": "Trang chủ nhà đầu tư, màn hình thật, dữ liệu minh họa."
+  },
+  "home.showcase.eyebrow": {
+    "en": "Inside the cabinet",
+    "t": "Bên trong trang nhà đầu tư"
+  },
+  "home.showcase.image": {
+    "en": "Cabinet home: portfolio value and NAV, demo data",
+    "t": "Trang chủ nhà đầu tư: giá trị danh mục và NAV, dữ liệu minh họa"
+  },
+  "home.showcase.stack": {
+    "en": "What your money runs on",
+    "t": "Tiền của bạn vận hành trên nền tảng nào"
+  },
+  "home.showcase.step.follow": {
+    "en": "Follow NAV, reports and payouts in the cabinet.",
+    "t": "Theo dõi NAV, báo cáo và chi trả trong trang nhà đầu tư."
+  },
+  "home.showcase.step.signIn": {
+    "en": "Sign in with Google and verify your identity.",
+    "t": "Đăng nhập bằng Google và xác minh danh tính."
+  },
+  "home.showcase.step.subscribe": {
+    "en": "Subscribe to allocation units at the posted NAV.",
+    "t": "Đăng ký mua đơn vị quỹ theo NAV đã công bố."
+  },
+  "home.showcase.title.first": {
+    "en": "Your investment,",
+    "t": "Khoản đầu tư của bạn,"
+  },
+  "home.showcase.title.second": {
+    "en": "in full view.",
+    "t": "hiện rõ toàn bộ."
+  },
+  "home.thesis.body": {
+    "en": "China+1 moves supply chains — and the people who run them — into Vietnam. The primary markets are priced and constrained; coastal secondary cities are absorbing the capital they can no longer place.",
+    "t": "China+1 đưa chuỗi cung ứng — và những người vận hành chúng — vào Việt Nam. Các thị trường chính đã đắt và chật; những thành phố ven biển hạng hai đang hấp thụ dòng vốn không còn chỗ ở đó."
+  },
+  "home.thesis.district": {
+    "en": "Quy Nhon is one of those cities, and it is where we live and underwrite. We buy land and operating estates in one district, and we rent them.",
+    "t": "Quy Nhơn là một trong những thành phố ấy, và là nơi chúng tôi sống và thẩm định. Chúng tôi mua đất và các khu đang vận hành trong cùng một địa bàn, rồi cho thuê."
+  },
+  "home.thesis.eyebrow": {
+    "en": "Thesis",
+    "t": "Luận điểm"
+  },
+  "home.thesis.title": {
+    "en": "Capital leaving China is landing on Vietnam’s coast.",
+    "t": "Vốn rời Trung Quốc đang đổ về duyên hải Việt Nam."
+  },
+  "home.tour.close": {
+    "en": "Close",
+    "t": "Đóng"
+  },
+  "home.tour.code": {
+    "en": "Built in the open — see the code",
+    "t": "Phát triển công khai — xem mã nguồn"
+  },
+  "home.tour.custody.body": {
+    "en": "You deposit USDT to your own address. Wallet keys are managed through Turnkey rather than kept on our servers.",
+    "t": "Bạn nạp USDT vào địa chỉ của riêng mình. Khóa ví được quản lý qua Turnkey, không lưu trên máy chủ của chúng tôi."
+  },
+  "home.tour.custody.short": {
+    "en": "Deposit & custody",
+    "t": "Nạp tiền và lưu ký"
+  },
+  "home.tour.custody.title": {
+    "en": "Deposit & custody.",
+    "t": "Nạp tiền và lưu ký."
+  },
+  "home.tour.custody.why": {
+    "en": "Key management in secure enclaves, with policies on who can move funds.",
+    "t": "Quản lý khóa trong vùng bảo mật, kèm chính sách về người được phép chuyển tiền."
+  },
+  "home.tour.custody.whyTitle": {
+    "en": "Why Turnkey",
+    "t": "Vì sao chọn Turnkey"
+  },
+  "home.tour.heading": {
+    "en": "Inside the cabinet — how your money moves",
+    "t": "Bên trong trang nhà đầu tư — dòng tiền của bạn"
+  },
+  "home.tour.ledger.body": {
+    "en": "Your deposits, subscriptions and redemptions are recorded in a ledger, and your balance follows from it.",
+    "t": "Các khoản nạp, đăng ký mua và mua lại được ghi vào sổ cái, và số dư của bạn được tính từ đó."
+  },
+  "home.tour.ledger.short": {
+    "en": "Balance & ledger",
+    "t": "Số dư và sổ cái"
+  },
+  "home.tour.ledger.title": {
+    "en": "Balance & ledger.",
+    "t": "Số dư và sổ cái."
+  },
+  "home.tour.ledger.why": {
+    "en": "A database built for double-entry accounting.",
+    "t": "Cơ sở dữ liệu được xây dựng cho kế toán bút toán kép."
+  },
+  "home.tour.ledger.whyTitle": {
+    "en": "Why TigerBeetle",
+    "t": "Vì sao chọn TigerBeetle"
+  },
+  "home.tour.next": {
+    "en": "Next",
+    "t": "Tiếp theo"
+  },
+  "home.tour.open": {
+    "en": "Explore the cabinet",
+    "t": "Khám phá trang nhà đầu tư"
+  },
+  "home.tour.previous": {
+    "en": "Previous",
+    "t": "Trước"
+  },
+  "home.tour.screen": {
+    "en": "Cabinet screen, demo data",
+    "t": "Màn hình trang nhà đầu tư, dữ liệu minh họa"
+  },
+  "home.tour.signIn.body": {
+    "en": "You sign in with your Google account. We never hold a password for you.",
+    "t": "Bạn đăng nhập bằng tài khoản Google. Chúng tôi không bao giờ giữ mật khẩu của bạn."
+  },
+  "home.tour.signIn.short": {
+    "en": "Sign in",
+    "t": "Đăng nhập"
+  },
+  "home.tour.signIn.title": {
+    "en": "Sign in.",
+    "t": "Đăng nhập."
+  },
+  "home.tour.signIn.why": {
+    "en": "Account security, two-step verification and recovery stay with Google.",
+    "t": "Bảo mật tài khoản, xác minh hai bước và khôi phục vẫn do Google đảm nhiệm."
+  },
+  "home.tour.signIn.whyTitle": {
+    "en": "Why Google",
+    "t": "Vì sao chọn Google"
+  },
+  "home.tour.step": {
+    "en": "Step",
+    "t": "Bước"
+  },
+  "home.tour.subscribe.body": {
+    "en": "A subscription buys allocation units at the net asset value posted in the cabinet.",
+    "t": "Đăng ký mua là mua đơn vị quỹ theo giá trị tài sản ròng công bố trong trang nhà đầu tư."
+  },
+  "home.tour.subscribe.short": {
+    "en": "Subscribe",
+    "t": "Đăng ký mua"
+  },
+  "home.tour.subscribe.title": {
+    "en": "Subscribe.",
+    "t": "Đăng ký mua."
+  },
+  "home.tour.subscribe.why": {
+    "en": "Redemptions are made at NAV and are queued. No date or price is guaranteed.",
+    "t": "Việc mua lại thực hiện theo NAV và được xếp hàng chờ. Không cam kết thời điểm hay giá."
+  },
+  "home.tour.subscribe.whyTitle": {
+    "en": "Redemptions",
+    "t": "Mua lại"
+  },
+  "home.tour.tooling": {
+    "en": "Internal tooling, not part of your money path: Sentry (errors), PostHog (product analytics).",
+    "t": "Công cụ nội bộ, không nằm trên đường đi của tiền: Sentry (lỗi), PostHog (phân tích sản phẩm)."
+  },
+  "home.tour.verify.body": {
+    "en": "Before you can deposit, withdraw or subscribe, your identity is verified by Didit.",
+    "t": "Trước khi nạp, rút hoặc đăng ký mua, danh tính của bạn được Didit xác minh."
+  },
+  "home.tour.verify.short": {
+    "en": "Verify identity",
+    "t": "Xác minh danh tính"
+  },
+  "home.tour.verify.title": {
+    "en": "Verify identity.",
+    "t": "Xác minh danh tính."
+  },
+  "home.tour.verify.why": {
+    "en": "Didit holds your identity documents. We keep the result of the check.",
+    "t": "Didit lưu giữ giấy tờ tùy thân của bạn. Chúng tôi lưu kết quả kiểm tra."
+  },
+  "home.tour.verify.whyTitle": {
+    "en": "Why Didit",
+    "t": "Vì sao chọn Didit"
   },
   "legal.contactUs": {
     "en": "Contact us",
@@ -379,10 +791,6 @@
     "en": "Effective date",
     "t": "Ngày hiệu lực"
   },
-  "legal.eyebrow": {
-    "en": "Legal",
-    "t": "Pháp lý"
-  },
   "legal.privacy.controller.title": {
     "en": "Who is responsible",
     "t": "Ai chịu trách nhiệm"
@@ -396,8 +804,8 @@
     "t": "Chúng tôi thu thập gì"
   },
   "legal.privacy.lede": {
-    "en": "What personal data EV Investment collects, why, who processes it, and the rights you have over it.",
-    "t": "EV Investment thu thập dữ liệu cá nhân nào, vì sao, ai xử lý và bạn có những quyền gì đối với dữ liệu đó."
+    "en": "What personal data Expected Value Investment collects, why, who processes it, and the rights you have over it.",
+    "t": "Expected Value Investment thu thập dữ liệu cá nhân nào, vì sao, ai xử lý và bạn có những quyền gì đối với dữ liệu đó."
   },
   "legal.privacy.purposes.title": {
     "en": "Why we use it",
@@ -444,8 +852,8 @@
     "t": "Stablecoin, mạng lưới và lưu ký"
   },
   "legal.risk.lede": {
-    "en": "What can go wrong with an investment through EV Investment. Read it before you subscribe.",
-    "t": "Điều gì có thể xảy ra khi đầu tư qua EV Investment. Hãy đọc trước khi đăng ký mua."
+    "en": "What can go wrong with an investment through Expected Value Investment. Read it before you subscribe.",
+    "t": "Điều gì có thể xảy ra khi đầu tư qua Expected Value Investment. Hãy đọc trước khi đăng ký mua."
   },
   "legal.risk.liquidity.title": {
     "en": "Liquidity and redemption",
@@ -492,8 +900,8 @@
     "t": "Thay đổi, luật điều chỉnh và tranh chấp"
   },
   "legal.terms.lede": {
-    "en": "The agreement between you and EV Investment for using this website and the investor cabinet.",
-    "t": "Thỏa thuận giữa bạn và EV Investment về việc sử dụng trang web này và tài khoản nhà đầu tư."
+    "en": "The agreement between you and Expected Value Investment for using this website and the investor cabinet.",
+    "t": "Thỏa thuận giữa bạn và Expected Value Investment về việc sử dụng trang web này và tài khoản nhà đầu tư."
   },
   "legal.terms.liability.title": {
     "en": "Liability",
@@ -523,41 +931,33 @@
     "en": "Identity verification",
     "t": "Xác minh danh tính"
   },
-  "meta.comingSoon.description": {
-    "en": "the new site is on its way.",
-    "t": "trang web mới sắp ra mắt."
-  },
-  "meta.comingSoon.title": {
-    "en": "Expected value, arriving soon",
-    "t": "Expected value — sắp ra mắt"
-  },
   "meta.contact.description": {
-    "en": "Get in touch with EV Investment — hiring, investment, and our coastal developments in Quy Nhơn, Vietnam.",
-    "t": "Liên hệ với EV Investment — tuyển dụng, đầu tư và các dự án ven biển của chúng tôi tại Quy Nhơn, Việt Nam."
+    "en": "Contact Expected Value Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City.",
+    "t": "Liên hệ Expected Value Investment qua biểu mẫu hoặc email. Văn phòng tại Quy Nhơn và TP. Hồ Chí Minh."
   },
   "meta.contact.title": {
     "en": "Contact",
     "t": "Liên hệ"
   },
   "meta.hiring.description": {
-    "en": "Join EV Investment — senior roles across investment, development, and client advisory for premium coastal developments in Quy Nhơn, Vietnam.",
-    "t": "Gia nhập EV Investment — các vị trí cấp cao về đầu tư, phát triển dự án và tư vấn khách hàng cho những dự án ven biển cao cấp tại Quy Nhơn, Việt Nam."
+    "en": "We hire senior people across investment, development and client advisory — in Quy Nhon and Ho Chi Minh City.",
+    "t": "Chúng tôi tuyển nhân sự cấp cao cho các mảng đầu tư, phát triển dự án và tư vấn khách hàng — tại Quy Nhơn và Thành phố Hồ Chí Minh."
   },
   "meta.hiring.title": {
     "en": "Hiring",
     "t": "Tuyển dụng"
   },
   "meta.home.description": {
-    "en": "Through Vietnam, with Quy-Nhon based fund, - we have direct pulse on Real Estate and tourist flows. Follow the money.",
-    "t": "Thông qua Việt Nam, với quỹ đặt tại Quy Nhơn — chúng tôi nắm mạch trực tiếp của bất động sản và dòng khách du lịch. Lần theo dòng tiền."
+    "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate.",
+    "t": "Expected Value Investment là quỹ đặt tại Quy Nhơn, đầu tư vào bất động sản ven biển Việt Nam."
   },
-  "meta.home.tagline": {
-    "en": "Invest in China+1 narrative",
-    "t": "Đầu tư vào câu chuyện Trung Quốc+1"
+  "meta.home.title": {
+    "en": "Coastal real estate in Quy Nhon, Vietnam",
+    "t": "Bất động sản ven biển tại Quy Nhơn, Việt Nam"
   },
   "meta.privacy.description": {
-    "en": "What personal data EV Investment collects, why, who processes it, and your rights over it.",
-    "t": "EV Investment thu thập dữ liệu cá nhân nào, vì sao, ai xử lý và quyền của bạn đối với dữ liệu đó."
+    "en": "What personal data Expected Value Investment collects, why, who processes it, and your rights over it.",
+    "t": "Expected Value Investment thu thập dữ liệu cá nhân nào, vì sao, ai xử lý và quyền của bạn đối với dữ liệu đó."
   },
   "meta.privacy.title": {
     "en": "Privacy Policy",
@@ -568,32 +968,32 @@
     "t": "Không tìm thấy ấn phẩm"
   },
   "meta.publications.description": {
-    "en": "EV Investment publications — field notes filmed in Quy Nhơn and institutional research on Vietnam coastal real estate.",
-    "t": "Ấn phẩm của EV Investment — ghi chép thực địa quay tại Quy Nhơn và nghiên cứu theo chuẩn tổ chức về bất động sản ven biển Việt Nam."
+    "en": "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from Expected Value Investment.",
+    "t": "Nghiên cứu, ghi chép thực địa và sách trắng của Expected Value Investment về bất động sản ven biển Việt Nam."
   },
   "meta.publications.title": {
-    "en": "Field Notes & Research",
-    "t": "Ghi chép thực địa & nghiên cứu"
+    "en": "Publications",
+    "t": "Ấn phẩm"
   },
   "meta.risk.description": {
-    "en": "The risks of investing through EV Investment — read before subscribing.",
-    "t": "Rủi ro khi đầu tư qua EV Investment — đọc trước khi đăng ký mua."
+    "en": "The risks of investing through Expected Value Investment — read before subscribing.",
+    "t": "Rủi ro khi đầu tư qua Expected Value Investment — đọc trước khi đăng ký mua."
   },
   "meta.risk.title": {
     "en": "Risk Disclosure",
     "t": "Công bố rủi ro"
   },
   "meta.team.description": {
-    "en": "The cross-border investment, risk and development team behind EV Investment — a Quy Nhơn–based fund building institutional access to Vietnam's premium coastal real estate.",
-    "t": "Đội ngũ đầu tư xuyên biên giới, quản trị rủi ro và phát triển dự án đứng sau EV Investment — quỹ đặt tại Quy Nhơn, xây dựng kênh tiếp cận bất động sản ven biển cao cấp của Việt Nam theo chuẩn tổ chức."
+    "en": "Investment, risk and technology specialists building institutional access to Vietnam’s coastal real estate — from an office in Quy Nhon.",
+    "t": "Các chuyên gia đầu tư, rủi ro và công nghệ đang xây dựng kênh tiếp cận chuẩn định chế vào bất động sản ven biển Việt Nam — từ văn phòng tại Quy Nhơn."
   },
   "meta.team.title": {
     "en": "Team",
     "t": "Đội ngũ"
   },
   "meta.terms.description": {
-    "en": "The terms on which EV Investment provides its website and investor cabinet.",
-    "t": "Các điều khoản theo đó EV Investment cung cấp trang web và tài khoản nhà đầu tư."
+    "en": "The terms on which Expected Value Investment provides its website and investor cabinet.",
+    "t": "Các điều khoản theo đó Expected Value Investment cung cấp trang web và tài khoản nhà đầu tư."
   },
   "meta.terms.title": {
     "en": "Terms of Service",
@@ -608,12 +1008,16 @@
     "t": "{title} — Tuyển dụng"
   },
   "meta.whitepaper.description": {
-    "en": "EV Investment whitepaper — our institutional thesis on coastal real estate in Quy Nhơn, Vietnam.",
-    "t": "Sách trắng của EV Investment — luận điểm đầu tư theo chuẩn tổ chức về bất động sản ven biển tại Quy Nhơn, Việt Nam."
+    "en": "The Expected Value Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam.",
+    "t": "Sách trắng của Expected Value Investment: luận điểm nền tảng về bất động sản ven biển tại Quy Nhơn, Việt Nam."
   },
   "meta.whitepaper.title": {
     "en": "Whitepaper",
     "t": "Sách trắng"
+  },
+  "nav.contact": {
+    "en": "Contact",
+    "t": "Liên hệ"
   },
   "nav.publications": {
     "en": "Publications",
@@ -628,20 +1032,20 @@
     "t": "{title} — {position} trong {total}"
   },
   "publications.cta.readNote": {
-    "en": "READ THE NOTE",
-    "t": "ĐỌC GHI CHÉP"
+    "en": "Read the note",
+    "t": "Đọc ghi chép"
   },
   "publications.cta.readReport": {
-    "en": "READ THE REPORT",
-    "t": "ĐỌC BÁO CÁO"
+    "en": "Read the report",
+    "t": "Đọc báo cáo"
   },
   "publications.cta.readWhitepaper": {
-    "en": "READ THE WHITEPAPER",
-    "t": "ĐỌC SÁCH TRẮNG"
+    "en": "Read the whitepaper",
+    "t": "Đọc sách trắng"
   },
   "publications.cta.watchNote": {
-    "en": "WATCH THE NOTE",
-    "t": "XEM GHI CHÉP"
+    "en": "Watch the note",
+    "t": "Xem ghi chép"
   },
   "publications.documentInEnglish": {
     "en": "This summary is translated; the report itself is in English.",
@@ -651,6 +1055,10 @@
     "en": "download the PDF",
     "t": "tải PDF"
   },
+  "publications.downloadWhitepaper": {
+    "en": "Download PDF",
+    "t": "Tải PDF"
+  },
   "publications.empty.filter": {
     "en": "Nothing published under this filter yet.",
     "t": "Chưa có ấn phẩm nào theo bộ lọc này."
@@ -659,41 +1067,41 @@
     "en": "Nothing matches “{query}”. Clear the search with Esc, or try a place name — most dispatches are titled after one.",
     "t": "Không có kết quả cho “{query}”. Nhấn Esc để xóa tìm kiếm, hoặc thử một địa danh — phần lớn bản tin được đặt tên theo địa danh."
   },
-  "publications.eyebrow": {
-    "en": "EV Investment · Publications",
-    "t": "EV Investment · Ấn phẩm"
-  },
   "publications.filter.all": {
-    "en": "ALL",
-    "t": "TẤT CẢ"
+    "en": "All",
+    "t": "Tất cả"
   },
   "publications.filter.aria": {
     "en": "Filter publications by kind",
     "t": "Lọc ấn phẩm theo loại"
   },
   "publications.intro": {
-    "en": "Three kinds of evidence. Research is the desk work — macro models, land sweeps, yield decomposition, published as citable PDFs. Field notes are the ground truth: our people filming the districts we underwrite. The whitepaper is the standing document behind both.",
-    "t": "Ba loại bằng chứng. Nghiên cứu là công việc bàn giấy — mô hình vĩ mô, khảo sát quỹ đất, phân tách lợi suất, công bố dưới dạng PDF có thể trích dẫn. Ghi chép thực địa là thực tế tại chỗ: đội ngũ của chúng tôi quay lại các khu vực đang thẩm định. Sách trắng là tài liệu nền tảng cho cả hai."
+    "en": "Research is the desk work — macro models, land sweeps, yield decomposition. Field notes are the ground truth. The whitepaper is the standing document behind both.",
+    "t": "Nghiên cứu là công việc bàn giấy — mô hình vĩ mô, khảo sát quỹ đất, phân tách lợi suất. Ghi chép thực địa là thực tế tại chỗ. Sách trắng là tài liệu nền tảng cho cả hai."
   },
   "publications.kind.fieldNote": {
-    "en": "FIELD NOTE",
-    "t": "GHI CHÉP THỰC ĐỊA"
+    "en": "Field note",
+    "t": "Ghi chép thực địa"
   },
   "publications.kind.fieldNotes": {
-    "en": "FIELD NOTES",
-    "t": "GHI CHÉP THỰC ĐỊA"
+    "en": "Field notes",
+    "t": "Ghi chép thực địa"
   },
   "publications.kind.research": {
-    "en": "RESEARCH",
-    "t": "NGHIÊN CỨU"
+    "en": "Research",
+    "t": "Nghiên cứu"
   },
   "publications.kind.whitepaper": {
-    "en": "WHITEPAPER",
-    "t": "SÁCH TRẮNG"
+    "en": "Whitepaper",
+    "t": "Sách trắng"
   },
-  "publications.latestDispatch": {
-    "en": "LATEST DISPATCH",
-    "t": "BẢN TIN MỚI NHẤT"
+  "publications.minutes": {
+    "en": "min",
+    "t": "phút"
+  },
+  "publications.moreResearch": {
+    "en": "More research",
+    "t": "Nghiên cứu khác"
   },
   "publications.plate": {
     "en": "Plate {n}",
@@ -706,6 +1114,14 @@
   "publications.results.showing": {
     "en": "Showing 1–{shown} of {total}",
     "t": "Hiển thị 1–{shown} trong {total}"
+  },
+  "publications.search.hintFocus": {
+    "en": "to focus",
+    "t": "để tìm kiếm"
+  },
+  "publications.search.hintShortcuts": {
+    "en": "shortcuts",
+    "t": "phím tắt"
   },
   "publications.search.label": {
     "en": "Search publications",
@@ -735,29 +1151,33 @@
     "en": "Toggle this dialog",
     "t": "Bật/tắt hộp thoại này"
   },
+  "publications.shortcuts.close": {
+    "en": "Close",
+    "t": "Đóng"
+  },
   "publications.shortcuts.title": {
     "en": "Keyboard shortcuts",
     "t": "Phím tắt"
   },
+  "publications.standingDocument": {
+    "en": "Standing document",
+    "t": "Tài liệu nền tảng"
+  },
   "publications.stat.fieldNotes": {
-    "en": "{count, plural, one {# FIELD NOTE} other {# FIELD NOTES}}",
-    "t": "{count, plural, other {# GHI CHÉP THỰC ĐỊA}}"
+    "en": "{count, plural, one {# field note} other {# field notes}}",
+    "t": "{count, plural, other {# ghi chép thực địa}}"
   },
   "publications.stat.reports": {
-    "en": "{count, plural, one {# REPORT} other {# REPORTS}}",
-    "t": "{count, plural, other {# BÁO CÁO}}"
+    "en": "{count, plural, one {# report} other {# reports}}",
+    "t": "{count, plural, other {# báo cáo}}"
   },
   "publications.stat.updated": {
-    "en": "UPDATED {date}",
-    "t": "CẬP NHẬT {date}"
+    "en": "Updated {date}",
+    "t": "Cập nhật {date}"
   },
   "publications.stat.whitepapers": {
-    "en": "{count, plural, one {# WHITEPAPER} other {# WHITEPAPERS}}",
-    "t": "{count, plural, other {# SÁCH TRẮNG}}"
-  },
-  "publications.title": {
-    "en": "Field Notes *& Research*",
-    "t": "Ghi chép thực địa *& nghiên cứu*"
+    "en": "{count, plural, one {# whitepaper} other {# whitepapers}}",
+    "t": "{count, plural, other {# sách trắng}}"
   },
   "publications.unavailable": {
     "en": "This publication isn’t available right now —",
@@ -847,101 +1267,13 @@
     "en": "You need to be signed in to view this page. Sign in and we'll bring you right back.",
     "t": "Bạn cần đăng nhập để xem trang này. Hãy đăng nhập và chúng tôi sẽ đưa bạn trở lại ngay."
   },
-  "team.eyebrow": {
-    "en": "Our people",
-    "t": "Đội ngũ của chúng tôi"
-  },
   "team.intro": {
-    "en": "A partnership of investment, risk and technology specialists building institutional-grade access to Vietnam's premium coastal real estate — on the ground in Quy Nhon and Da Nang.",
-    "t": "Sự hợp tác của các chuyên gia đầu tư, rủi ro và công nghệ, xây dựng khả năng tiếp cận đạt chuẩn tổ chức tới bất động sản ven biển cao cấp của Việt Nam — hiện diện tại Quy Nhơn và Đà Nẵng."
-  },
-  "team.join.eyebrow": {
-    "en": "Get involved",
-    "t": "Tham gia cùng chúng tôi"
-  },
-  "team.join.hiring.body": {
-    "en": "We are always looking for talented analysts and asset managers in Quy Nhon and Da Nang.",
-    "t": "Chúng tôi luôn tìm kiếm các chuyên viên phân tích và quản lý tài sản tài năng tại Quy Nhơn và Đà Nẵng."
-  },
-  "team.join.hiring.cta": {
-    "en": "Hiring",
-    "t": "Tuyển dụng"
-  },
-  "team.join.hiring.eyebrow": {
-    "en": "Open position",
-    "t": "Vị trí đang tuyển"
-  },
-  "team.join.hiring.title": {
-    "en": "Join Us",
-    "t": "Gia nhập cùng chúng tôi"
-  },
-  "team.join.ir.body": {
-    "en": "Talk to us about co-investing in Vietnam's coastal real estate.",
-    "t": "Trao đổi với chúng tôi về việc đồng đầu tư vào bất động sản ven biển Việt Nam."
-  },
-  "team.join.ir.cta": {
-    "en": "IR Contacts",
-    "t": "Liên hệ IR"
-  },
-  "team.join.ir.eyebrow": {
-    "en": "Investor relations",
-    "t": "Quan hệ nhà đầu tư"
-  },
-  "team.join.ir.title": {
-    "en": "LP Partner Network",
-    "t": "Mạng lưới đối tác LP"
-  },
-  "team.join.title": {
-    "en": "Build the fund with us",
-    "t": "Cùng chúng tôi xây dựng quỹ"
+    "en": "Investment, risk and technology specialists building institutional access to Vietnam’s coastal real estate — from an office in Quy Nhon.",
+    "t": "Các chuyên gia đầu tư, rủi ro và công nghệ đang xây dựng kênh tiếp cận chuẩn định chế vào bất động sản ven biển Việt Nam — từ văn phòng tại Quy Nhơn."
   },
   "team.leadership.eyebrow": {
     "en": "Leadership",
     "t": "Ban lãnh đạo"
-  },
-  "team.leadership.intro": {
-    "en": "Our partners pair hands-on investment, risk-modelling and development experience with on-the-ground execution in Quy Nhon and Da Nang — local presence held to institutional discipline.",
-    "t": "Các đối tác của chúng tôi kết hợp kinh nghiệm thực tiễn về đầu tư, mô hình hóa rủi ro và phát triển dự án với việc triển khai tại chỗ ở Quy Nhơn và Đà Nẵng — hiện diện địa phương theo chuẩn mực tổ chức."
-  },
-  "team.leadership.photoAlt": {
-    "en": "EV Investment boardroom in Quy Nhon",
-    "t": "Phòng họp của EV Investment tại Quy Nhơn"
-  },
-  "team.leadership.pillar.development.body": {
-    "en": "Specification, contractor selection and oversight of what actually gets built.",
-    "t": "Đặc tả kỹ thuật, chọn nhà thầu và giám sát những gì thực sự được xây."
-  },
-  "team.leadership.pillar.development.title": {
-    "en": "Development",
-    "t": "Phát triển dự án"
-  },
-  "team.leadership.pillar.execution.body": {
-    "en": "Present in Quy Nhon and Da Nang — a standing presence, not a travel schedule.",
-    "t": "Hiện diện ở Quy Nhơn và Đà Nẵng — thường trực, không phải theo lịch công tác."
-  },
-  "team.leadership.pillar.execution.title": {
-    "en": "On the ground",
-    "t": "Tại thực địa"
-  },
-  "team.leadership.pillar.investment.body": {
-    "en": "Capital structure, entry pricing and the mandates we take from partners.",
-    "t": "Cấu trúc vốn, giá vào và các uỷ thác chúng tôi nhận từ đối tác."
-  },
-  "team.leadership.pillar.investment.title": {
-    "en": "Investment",
-    "t": "Đầu tư"
-  },
-  "team.leadership.pillar.risk.body": {
-    "en": "Downside first — occupancy, currency and exit-timing scenarios before any upside.",
-    "t": "Rủi ro giảm giá trước — kịch bản lấp đầy, tỷ giá và thời điểm thoái vốn, rồi mới đến lợi nhuận."
-  },
-  "team.leadership.pillar.risk.title": {
-    "en": "Risk modelling",
-    "t": "Mô hình rủi ro"
-  },
-  "team.leadership.title": {
-    "en": "Led by *Institutional Pioneers*",
-    "t": "Dẫn dắt bởi *những người tiên phong tổ chức*"
   },
   "team.member.ez.bio": {
     "en": "Leads investment strategy and capital partnerships, focused on Vietnam's coastal growth corridors in Quy Nhon and Da Nang.",
@@ -959,21 +1291,29 @@
     "en": "Director of Research & Risk, CTO",
     "t": "Giám đốc Nghiên cứu & Rủi ro, CTO"
   },
+  "team.next.title": {
+    "en": "Work with us, or talk to us.",
+    "t": "Làm việc cùng chúng tôi, hoặc trò chuyện với chúng tôi."
+  },
   "team.offices.eyebrow": {
-    "en": "Presence",
-    "t": "Hiện diện"
+    "en": "Offices",
+    "t": "Văn phòng"
   },
   "team.offices.hcmc": {
     "en": "Ho Chi Minh Representative",
     "t": "Văn phòng đại diện TP. Hồ Chí Minh"
   },
+  "team.offices.hcmc.role": {
+    "en": "Investor relations",
+    "t": "Quan hệ nhà đầu tư"
+  },
   "team.offices.quynhon": {
     "en": "Quy Nhon Head Office",
     "t": "Trụ sở chính Quy Nhơn"
   },
-  "team.offices.title": {
-    "en": "Where we work",
-    "t": "Nơi chúng tôi làm việc"
+  "team.offices.quynhon.role": {
+    "en": "Coastal headquarters",
+    "t": "Trụ sở chính ven biển"
   },
   "team.philosophy.eyebrow": {
     "en": "How we operate",
@@ -988,32 +1328,28 @@
     "t": "Nghiên cứu từ vĩ mô"
   },
   "team.philosophy.risk.body": {
-    "en": "We build our own risk and research stack — algorithmic modelling and conservative leverage are set before capital is committed, so downside is sized before upside is sold.",
-    "t": "Chúng tôi tự xây dựng hệ thống rủi ro và nghiên cứu — mô hình thuật toán và đòn bẩy thận trọng được thiết lập trước khi giải ngân, nên rủi ro được định lượng trước khi lợi nhuận được chào bán."
+    "en": "We build our own risk and research stack. Modelling and conservative leverage are set before capital is committed, so downside is sized before upside is sold.",
+    "t": "Chúng tôi tự xây dựng hệ thống quản trị rủi ro và nghiên cứu. Mô hình hóa và đòn bẩy thận trọng được thiết lập trước khi cam kết vốn, để rủi ro giảm giá được đo lường trước khi tiềm năng tăng giá được chào bán."
   },
   "team.philosophy.risk.title": {
     "en": "Technology-driven risk",
     "t": "Quản trị rủi ro bằng công nghệ"
   },
   "team.philosophy.roots.body": {
-    "en": "On-the-ground presence in Quy Nhon and Da Nang paired with the reporting, governance and transparency international partners expect.",
-    "t": "Hiện diện trực tiếp tại Quy Nhơn và Đà Nẵng, đi cùng chế độ báo cáo, quản trị và minh bạch mà các đối tác quốc tế mong đợi."
+    "en": "A standing presence in Quy Nhon, paired with the reporting, governance and transparency international partners expect.",
+    "t": "Hiện diện thường trực tại Quy Nhơn, đi cùng báo cáo, quản trị và sự minh bạch mà các đối tác quốc tế mong đợi."
   },
   "team.philosophy.roots.title": {
     "en": "Local roots, institutional standards",
     "t": "Gốc rễ địa phương, chuẩn mực tổ chức"
   },
   "team.philosophy.title": {
-    "en": "A discipline, not a pitch",
-    "t": "Một kỷ luật, không phải một bài chào mời"
+    "en": "A discipline, not a pitch.",
+    "t": "Một kỷ luật, không phải một bài chào mời."
   },
   "team.title": {
-    "en": "The team behind *EV Investment*",
-    "t": "Đội ngũ đằng sau *EV Investment*"
-  },
-  "vacancy.apply.eyebrow": {
-    "en": "Apply",
-    "t": "Ứng tuyển"
+    "en": "Team",
+    "t": "Đội ngũ"
   },
   "vacancy.apply.intro": {
     "en": "Tell us where you'd fit on the {role} role. A few lines is enough — we read every note and reply within about two weeks.",
@@ -1032,8 +1368,8 @@
     "t": "Có câu hỏi trước? admin@evinvest.ltd"
   },
   "vacancy.apply.title": {
-    "en": "Send your *application*.",
-    "t": "Gửi *hồ sơ ứng tuyển* của bạn."
+    "en": "Send your application.",
+    "t": "Gửi hồ sơ ứng tuyển của bạn."
   },
   "vacancy.applyCta": {
     "en": "Apply for this role",
@@ -1148,7 +1484,7 @@
     "t": "Whitepaper"
   },
   "whitepaper.title": {
-    "en": "EV Investment Whitepaper",
-    "t": "Whitepaper của EV Investment"
+    "en": "Expected Value Investment Whitepaper",
+    "t": "Whitepaper của Expected Value Investment"
   }
 }

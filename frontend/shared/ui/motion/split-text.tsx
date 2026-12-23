@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useSyncExternalStore, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 import { DUR, EASE, STAGGER_TEXT, VIEWPORT } from "./tokens";
@@ -16,6 +16,8 @@ export interface SplitTextProps {
   inView?: boolean;
   className?: string;
 }
+
+const noSubscribe = () => () => {};
 
 const WORD = {
   hidden: { opacity: 0, y: "0.45em" },
@@ -55,7 +57,15 @@ export function SplitText({
   inView = false,
   className,
 }: SplitTextProps) {
-  const reduce = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  // The server cannot know the preference, so hydration has to render the split
+  // form too; the plain form takes over right after.
+  const hydrated = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false
+  );
+  const reduce = hydrated && prefersReduced;
   const trigger = inView
     ? ({ whileInView: "shown", viewport: VIEWPORT } as const)
     : ({ animate: "shown" } as const);
@@ -65,6 +75,8 @@ export function SplitText({
   if (reduce) {
     return (
       <motion.span
+        // A new node, not the split one updated: `initial` applies on mount only.
+        key="plain"
         className={className}
         initial={{ opacity: 0 }}
         {...(inView

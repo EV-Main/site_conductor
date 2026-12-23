@@ -1,0 +1,299 @@
+/* Type and layout foundation of the site. Imported by globals.css,
+   because Tailwind reads `@utility` only inside its own stylesheet graph.
+
+   THE SCOPE HOOK is the `data-redesign` attribute. It gives the subtree the
+   gutter, section padding, grid, zero radius and no shadows. A portal (dialog,
+   sheet, popover) renders into <body>, so it needs the attribute again.
+
+   The serif of the `type-*` utilities comes from the font class on <html>
+   (./fonts/source-serif). The utilities are not `text-*` theme sizes on purpose: tailwind-merge
+   reads an unknown `text-nav` as a colour and drops `text-ink`.
+
+   Sizes are in rem, so they follow the reader's browser font size. */
+
+:root {
+  --type-display-size: 3.25rem;
+  --type-display-lh: 1.02;
+  --type-display-tracking: -0.02em;
+
+  --type-h1-size: 2.5rem;
+  --type-h1-lh: 1.08;
+  --type-h1-tracking: -0.01em;
+
+  --type-h2-size: 2rem;
+  --type-h2-lh: 1.12;
+  --type-h2-tracking: -0.005em;
+
+  --type-h3-size: 1.375rem;
+  --type-h3-lh: 1.28;
+  --type-h3-tracking: -0.0025em;
+
+  --type-figure-size: 2.5rem;
+  --type-figure-lh: 1.00;
+  --type-figure-tracking: -0.01em;
+
+  --type-serif-note-size: 0.875rem;
+  --type-serif-note-lh: 1.40;
+  --type-serif-note-tracking: 0em;
+
+  --type-lead-size: 1.125rem;
+  --type-lead-lh: 1.50;
+  --type-lead-tracking: -0.0025em;
+
+  --type-body-size: 0.9375rem;
+  --type-body-lh: 1.60;
+  --type-body-tracking: 0em;
+
+  --type-nav-size: 0.9375rem;
+  --type-nav-lh: 1.40;
+  --type-nav-tracking: 0em;
+
+  --type-caption-size: 0.75rem;
+  --type-caption-lh: 1.50;
+  --type-caption-tracking: 0em;
+
+  --type-label-size: 0.8125rem;
+  --type-label-lh: 1.40;
+  --type-label-tracking: 0em;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --type-display-size: 7.5rem;
+    --type-display-lh: 1.00;
+    --type-display-tracking: -0.025em;
+
+    --type-h1-size: 4.5rem;
+    --type-h1-lh: 1.04;
+    --type-h1-tracking: -0.015em;
+
+    --type-h2-size: 3rem;
+    --type-h2-lh: 1.10;
+    --type-h2-tracking: -0.01em;
+
+    --type-h3-size: 1.75rem;
+    --type-h3-lh: 1.25;
+    --type-h3-tracking: -0.005em;
+
+    --type-figure-size: 3.5rem;
+    --type-figure-lh: 1.00;
+    --type-figure-tracking: -0.015em;
+
+    --type-serif-note-size: 0.9375rem;
+    --type-serif-note-lh: 1.40;
+    --type-serif-note-tracking: 0em;
+
+    --type-lead-size: 1.375rem;
+    --type-lead-lh: 1.45;
+    --type-lead-tracking: -0.005em;
+
+    --type-body-size: 1rem;
+    --type-body-lh: 1.60;
+    --type-body-tracking: 0em;
+
+    --type-caption-size: 0.8125rem;
+    --type-caption-lh: 1.50;
+    --type-caption-tracking: 0em;
+
+    --type-label-size: 0.875rem;
+    --type-label-lh: 1.40;
+    --type-label-tracking: 0em;
+  }
+}
+
+@utility type-display {
+  font-family: var(--brand-font-display, Georgia), ui-serif, serif;
+  font-weight: 300;
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-lh);
+  letter-spacing: var(--type-display-tracking);
+
+  :where(& *) {
+    font-family: inherit;
+  }
+}
+
+/* The home headline scales with the viewport between the phone and the desktop
+   sizes of the mockup, so both its lines stay on one line each. */
+@utility type-hero {
+  font-family: var(--brand-font-display, Georgia), ui-serif, serif;
+  font-weight: 300;
+  font-size: clamp(3.125rem, 7.6vw, 7rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+
+  :where(& *) {
+    font-family: inherit;
+  }
+}
+
+@utility type-h1 {
+  font-family: var(--brand-font-display, Georgia), ui-serif, serif;
+  font-weight: 300;
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-lh);
+  letter-spacing: var(--type-h1-tracking);
+
+  :where(& *) {
+    font-family: inherit;
+  }
+}
+
+@utility type-h2 {
+  font-family: var(--brand-font-display, Georgia), ui-serif, serif;
+  font-weight: 300;
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-lh);
+  letter-spacing: var(--type-h2-tracking);
+
+  :where(& *) {
+    font-family: inherit;
+  }
+}
+
+@utility type-h3 {
+  font-family: var(--brand-font-display, Georgia), ui-serif, serif;
+  font-weight: 300;
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-lh);
+  letter-spacing: var(--type-h3-tracking);
+
+  :where(& *) {
+    font-family: inherit;
+  }
+}
+
+@utility type-figure {
+  font-family: var(--brand-font-display, Georgia), ui-serif, serif;
+  font-weight: 300;
+  font-size: var(--type-figure-size);
+  line-height: var(--type-figure-lh);
+  letter-spacing: var(--type-figure-tracking);
+
+  :where(& *) {
+    font-family: inherit;
+  }
+}
+
+@utility type-serif-note {
+  font-family: var(--brand-font-display, Georgia), ui-serif, serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: var(--type-serif-note-size);
+  line-height: var(--type-serif-note-lh);
+  letter-spacing: var(--type-serif-note-tracking);
+
+  :where(& *) {
+    font-family: inherit;
+  }
+}
+
+@utility type-lead {
+  font-family: var(--font-sans, ui-sans-serif), sans-serif;
+  font-weight: 300;
+  font-size: var(--type-lead-size);
+  line-height: var(--type-lead-lh);
+  letter-spacing: var(--type-lead-tracking);
+}
+
+@utility type-body {
+  font-family: var(--font-sans, ui-sans-serif), sans-serif;
+  font-weight: 400;
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-lh);
+  letter-spacing: var(--type-body-tracking);
+}
+
+@utility type-nav {
+  font-family: var(--font-sans, ui-sans-serif), sans-serif;
+  font-weight: 400;
+  font-size: var(--type-nav-size);
+  line-height: var(--type-nav-lh);
+  letter-spacing: var(--type-nav-tracking);
+}
+
+@utility type-caption {
+  font-family: var(--font-sans, ui-sans-serif), sans-serif;
+  font-weight: 400;
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-lh);
+  letter-spacing: var(--type-caption-tracking);
+}
+
+@utility type-label {
+  font-family: var(--font-sans, ui-sans-serif), sans-serif;
+  font-weight: 400;
+  text-transform: none;
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-lh);
+  letter-spacing: var(--type-label-tracking);
+}
+
+/* Unlayered and one attribute strong, so it outranks the uikit's `:where(:root)`
+   geometry. `--page-px` and `--band-py` retune the uikit <Container> and
+   <Section>; its `--page-max` is already 1440px. */
+[data-redesign] {
+  --page-px: 20px;
+  --band-py: 72px;
+  --layout-cols: repeat(4, minmax(0, 1fr));
+  --layout-gap: 16px;
+  --radius: 0px; /* with a unit: the theme's radius steps use it in calc() */
+  --control-radius: 0px;
+}
+
+@media (min-width: 1024px) {
+  [data-redesign] {
+    --page-px: 88px;
+    --band-py: 144px;
+    --layout-cols: repeat(12, minmax(0, 1fr));
+    --layout-gap: 24px;
+  }
+}
+
+/* Some bands of the mockups are ink on paper. The EV palette is single-polarity,
+   so such a band swaps ink and background. The swapped pair is captured one
+   level up, because swapping on one element is a custom property cycle. */
+[data-redesign] {
+  --paper: var(--ink);
+  --on-paper: var(--background);
+}
+
+[data-redesign] [data-surface="paper"] {
+  color-scheme: light;
+  --background: var(--paper);
+  --card: var(--paper);
+  --ink: var(--on-paper);
+  --ink-mid: color-mix(in srgb, var(--on-paper) 82%, transparent);
+  --ink-soft: color-mix(in srgb, var(--on-paper) 65%, transparent);
+  --border: color-mix(in srgb, var(--on-paper) 14%, transparent);
+  /* The fallbacks only satisfy stylelint, which cannot see the uikit palette. */
+  --primary-ink: var(--primary, currentColor);
+  --ring: var(--primary, currentColor);
+}
+
+/* The uikit writes its shadows into the utilities, so there is no theme token to
+   zero. This blanks the shadow layer alone and keeps focus rings, which share
+   `box-shadow`. */
+[data-redesign],
+[data-redesign] * {
+  --tw-shadow: 0 0 #0000;
+}
+
+/* The partner strip of the home page: four equal copies, so a quarter of the
+   track is one loop. 32s is one copy at about 24px/s. Without motion the strip
+   stands still. */
+@keyframes home-marquee {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-marquee {
+    animation: home-marquee 32s linear infinite;
+  }
+
+  .home-marquee:hover {
+    animation-play-state: paused;
+  }
+}

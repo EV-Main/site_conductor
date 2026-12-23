@@ -1,8 +1,10 @@
 import type { ComponentType } from "react";
+import type { Metadata } from "next";
 import type { Locale } from "@evinvest/i18n";
 import { localeMetadata } from "@/shared/seo/locale-metadata";
 import type { MetaNamespace } from "@/shared/seo/locale-metadata";
 import { LEGAL_CONTENT_LOCALES } from "@/shared/config/site";
+import { isDraftLegalPath } from "./model/indexing";
 
 // The three legal routes (/terms, /privacy, /risk) are pure Next.js ceremony
 // around one View each: resolve the route locale, render the View, and expose a
@@ -20,7 +22,17 @@ export function legalRoute(
   ns: Extract<MetaNamespace, "terms" | "privacy" | "risk">,
   View: LegalView
 ) {
-  const generateMetadata = localeMetadata(ns, `/${ns}`, LEGAL_CONTENT_LOCALES);
+  const path = `/${ns}`;
+  const baseMetadata = localeMetadata(ns, path, LEGAL_CONTENT_LOCALES);
+
+  async function generateMetadata(props: {
+    params: Promise<{ locale: string }>;
+  }): Promise<Metadata> {
+    const metadata = await baseMetadata(props);
+    return isDraftLegalPath(path)
+      ? { ...metadata, robots: { index: false, follow: true } }
+      : metadata;
+  }
 
   async function Page({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@evinvest/uikit/styles/tokens.css";
+@import "./redesign.css";
 
 /* `prose` typography for document microfrontends rendered in light DOM
    (research articles — see shared/mfe/RemoteDocument). */
@@ -36,8 +37,13 @@
   h2,
   h3,
   .font-serif-display {
-    font-family: var(--font-serif);
     letter-spacing: -0.02em;
+  }
+
+  /* With the children: the `*` rule above would set them in the body face. */
+  :is(h1, h2, h3, .font-serif-display),
+  :is(h1, h2, h3, .font-serif-display) :where(*) {
+    font-family: var(--brand-font-display, Georgia), ui-serif, serif;
   }
 
   /* Uppercase tracking + tabular nums; Inter carries the label texture

@@ -1,4 +1,3 @@
-import { Container } from "@evinvest/uikit";
 import type { Locale } from "@evinvest/i18n";
 
 import { publicationsFor, type Publication } from "@/entities/publication";
@@ -24,30 +23,23 @@ function forClient(publication: Publication): Publication {
 
 export function PublicationsView({ locale }: { locale: Locale }) {
   const publications = publicationsFor(locale);
-  const counts = {
-    fieldNote: publications.filter(p => p.kind === "field-note").length,
-    research: publications.filter(p => p.kind === "research").length,
-    whitepaper: publications.filter(p => p.kind === "whitepaper").length,
-  };
+  const count = (kind: Publication["kind"]) =>
+    publications.filter(p => p.kind === kind).length;
 
   return (
-    <main className="min-h-screen bg-background pt-32 pb-28 text-ink">
+    <>
       <PublicationsStructuredData />
-      <Container>
-        <Masthead
-          locale={locale}
-          fieldNoteCount={counts.fieldNote}
-          researchCount={counts.research}
-          whitepaperCount={counts.whitepaper}
-          updatedAt={publications[0]?.date}
-        />
-        <div className="mt-10">
-          <PublicationIndex
-            publications={publications.map(forClient)}
-            locale={locale}
-          />
-        </div>
-      </Container>
-    </main>
+      <Masthead
+        locale={locale}
+        fieldNoteCount={count("field-note")}
+        researchCount={count("research")}
+        whitepaperCount={count("whitepaper")}
+        updatedAt={publications[0]?.date}
+      />
+      <PublicationIndex
+        publications={publications.map(forClient)}
+        locale={locale}
+      />
+    </>
   );
 }

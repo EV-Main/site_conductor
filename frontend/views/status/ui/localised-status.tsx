@@ -1,18 +1,16 @@
-import { StatusScreen } from "@evinvest/uikit";
 import { localePath, type Locale } from "@evinvest/i18n";
 
 import type { Translate } from "@evinvest/i18n";
 import { translate } from "@/shared/config/i18n";
+import { ArrowLink } from "@/shared/ui/arrow-link";
+import { OutlineButtonLink } from "@/shared/ui/outline-button-link";
+import { StatusPage } from "@/shared/ui/status-page";
 
 /**
  * The 404 / 403 / 401 surfaces, in the reader's language.
  *
  * The uikit's ready-made `NotFound` / `Forbidden` / `ServerError` bake their copy
- * in, which is why these pages were English under Russian chrome — a reader who
- * had navigated the whole site in their own language met an English apology at
- * the one moment the site was already failing them. `StatusScreen` is the same
- * component underneath and takes every string as a prop, so this needs no uikit
- * release.
+ * in, so every string here comes from the catalogues.
  *
  * 401 has no uikit page at all: `authInterrupts` gives Next both `forbidden()`
  * and `unauthorized()`, and only the former had a file. An `unauthorized()` call
@@ -25,19 +23,14 @@ import { translate } from "@/shared/config/i18n";
  */
 type StatusKind = "notFound" | "forbidden" | "unauthorized";
 
-const ACCENT = {
-  notFound: "info",
-  forbidden: "warn",
-  unauthorized: "warn",
-} as const;
 const CODE = {
   notFound: "404",
   forbidden: "403",
   unauthorized: "401",
 } as const;
 
-// The trailing space on each `headlineLead` is load-bearing: StatusScreen
-// concatenates lead and accent into one line.
+// The trailing space on each `headlineLead` is load-bearing: lead and accent
+// are concatenated into one headline.
 const COPY = (t: Translate): Record<StatusKind, Record<string, string>> => ({
   notFound: {
     eyebrow: t("status.notFound.eyebrow", "Page not found"),
@@ -91,21 +84,23 @@ export function LocalisedStatus({
           href: localePath(locale, "/contact"),
         };
   return (
-    <StatusScreen
-      accent={ACCENT[kind]}
+    <StatusPage
       code={CODE[kind]}
       eyebrow={copy.eyebrow}
-      headlineLead={copy.headlineLead}
-      headlineAccent={copy.headlineAccent}
+      headline={`${copy.headlineLead}${copy.headlineAccent}.`}
       subtext={copy.subtext}
-      links={[
-        {
-          label: t("status.backHome", "Back to home"),
-          href: localePath(locale, "/"),
-          leadingArrow: true,
-        },
-        { ...secondary, variant: "outline" },
-      ]}
-    />
+    >
+      <OutlineButtonLink href={localePath(locale, "/")}>
+        {t("status.backHome", "Back to home")}
+      </OutlineButtonLink>
+      {/* The sign-in target is not a page of this app: nothing to prefetch. */}
+      <ArrowLink
+        href={secondary.href}
+        prefetch={kind === "unauthorized" ? false : null}
+        className="min-h-11"
+      >
+        {secondary.label}
+      </ArrowLink>
+    </StatusPage>
   );
 }

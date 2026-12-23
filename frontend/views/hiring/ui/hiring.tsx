@@ -1,6 +1,7 @@
 import type { Locale } from "@evinvest/i18n";
 
 import type { VacancySummary } from "@/entities/vacancy";
+import { HiringApply } from "./apply";
 import { HiringBoard } from "./board";
 import { HiringHero } from "./hero";
 import { HiringProcess } from "./process";
@@ -16,18 +17,14 @@ export function HiringView({
   locale: Locale;
   vacancies: VacancySummary[];
 }) {
-  const teamCount = new Set(vacancies.map(v => v.category)).size;
   return (
-    <div className="min-h-screen bg-background text-ink">
+    <>
       <HiringStructuredData vacancies={vacancies} />
-      <HiringHero
-        locale={locale}
-        roleCount={vacancies.length}
-        teamCount={teamCount}
-      />
+      <HiringHero locale={locale} />
       <HiringBoard vacancies={vacancies} />
       <HiringWhy locale={locale} />
       <HiringProcess locale={locale} />
-    </div>
+      <HiringApply locale={locale} />
+    </>
   );
 }

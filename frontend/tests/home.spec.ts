@@ -1,0 +1,209 @@
+import { expect, test, type Locator, type Page } from "@playwright/test";
+
+// Behaviour of the home page. No screenshots: the baseline is in
+// sections.spec.ts. Every test carries `@desktop` and/or `@mobile`: a test
+// without a tag runs in no project (playwright.config.ts).
+
+// A click before hydration does nothing, so it is repeated until it has an
+// effect.
+async function clickUntilVisible(button: Locator, effect: Locator) {
+  await expect(async () => {
+    await button.click({ timeout: 1000 });
+    await expect(effect).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 20_000 });
+}
+
+test.describe("directions slider", () => {
+  const slider = (page: Page) =>
+    page.getByRole("region", { name: "Where the capital goes." });
+
+  test(
+    "should move from slide 01 to 02 on the next arrow and stop at both ends",
+    { tag: ["@desktop", "@mobile"] },
+    async ({ page }) => {
+      await page.goto("/");
+      const previous = slider(page).getByRole("button", {
+        name: "Previous direction",
+      });
+      const next = slider(page).getByRole("button", { name: "Next direction" });
+      const second = slider(page).getByRole("heading", { name: "Trading." });
+      await next.scrollIntoViewIfNeeded();
+      await expect(slider(page).getByText("01 / 02")).toBeVisible();
+      await expect(previous).toBeDisabled();
+      await expect(next).toBeEnabled();
+
+      await clickUntilVisible(next, slider(page).getByText("02 / 02"));
+
+      // The second slide peeks in from the start, so it has to be whole.
+      await second.scrollIntoViewIfNeeded();
+      await expect(second).toBeInViewport({ ratio: 1 });
+      await expect(next).toBeDisabled();
+      await expect(previous).toBeEnabled();
+    }
+  );
+});
+
+test.describe("cabinet tour", () => {
+  const trigger = (page: Page) =>
+    page.getByRole("button", { name: "Explore the cabinet" });
+  const tour = (page: Page) =>
+    page.getByRole("dialog", {
+      name: "Inside the cabinet — how your money moves",
+    });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+    await clickUntilVisible(trigger(page), tour(page));
+  });
+
+  test(
+    "should close on Escape and return focus to the Explore button",
+    { tag: ["@desktop", "@mobile"] },
+    async ({ page }) => {
+      await expect(
+        tour(page).getByRole("button", { name: "Close" })
+      ).toBeFocused();
+
+      await page.keyboard.press("Escape");
+
+      await expect(tour(page)).toBeHidden();
+      await expect(trigger(page)).toBeFocused();
+    }
+  );
+
+  // The steps are hotspots on a desktop and a stepper on a phone; in both they
+  // are the tab stops right after Close.
+  test(
+    "should select each step with the keyboard",
+    { tag: ["@desktop", "@mobile"] },
+    async ({ page }) => {
+      const dialog = tour(page);
+      const step = (name: string) =>
+        dialog.getByRole("button", { name, exact: true });
+      const title = dialog.getByRole("heading", { level: 2 });
+      const steps = [
+        ["Step 1: Sign in", "Sign in."],
+        ["Step 2: Verify identity", "Verify identity."],
+        ["Step 3: Deposit & custody", "Deposit & custody."],
+        ["Step 4: Balance & ledger", "Balance & ledger."],
+        ["Step 5: Subscribe", "Subscribe."],
+      ];
+      await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+
+      for (const [name, heading] of steps) {
+        await page.keyboard.press("Tab");
+        await expect(step(name)).toBeFocused();
+        await page.keyboard.press("Enter");
+
+        await expect(step(name)).toHaveAttribute("aria-current", "step");
+        await expect(title).toHaveText(heading);
+      }
+
+      // Step 1 was current before its Enter, so select it again from step 5.
+      for (let back = 0; back < 4; back++) {
+        await page.keyboard.press("Shift+Tab");
+      }
+      await page.keyboard.press("Space");
+
+      await expect(step("Step 1: Sign in")).toHaveAttribute(
+        "aria-current",
+        "step"
+      );
+      await expect(title).toHaveText("Sign in.");
+    }
+  );
+});
+
+// The cabinet is another origin: the link is read, not followed.
+test(
+  "should link Open the cabinet to the cabinet login",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await page.goto("/");
+
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Open the cabinet" })
+    ).toHaveAttribute("href", "https://invest.evinvest.ltd/cabinet?login");
+  }
+);
+
+test(
+  "should have exactly one h1",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  }
+);
+
+test(
+  "should not scroll sideways on a phone",
+  { tag: "@mobile" },
+  async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    // The drawn terrain label means the client has laid the page out.
+    await expect(page.getByRole("main").locator("[data-on]")).toBeVisible({
+      timeout: 15_000,
+    });
+
+    // Against the configured width, not `clientWidth`: a phone viewport grows
+    // to fit overflowing content.
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+      .toBeLessThanOrEqual(390);
+  }
+);
+
+// The files keep their source name in the URL, which the first assertion
+// relies on: without it the second one could not fail.
+test(
+  "should load no Playfair font file",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    const fonts: string[] = [];
+    page.on("request", request => {
+      if (request.resourceType() === "font") fonts.push(request.url());
+    });
+
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => document.fonts.ready);
+
+    expect(fonts.filter(url => /SourceSerif/i.test(url))).not.toEqual([]);
+    expect(fonts.filter(url => /playfair/i.test(url))).toEqual([]);
+  }
+);
+
+// Indexing does not depend on the viewport, so one project is enough.
+test(
+  "should list the home page in the sitemap with its language alternates",
+  { tag: "@desktop" },
+  async ({ request }) => {
+    const response = await request.get("/sitemap.xml");
+    expect(response.status()).toBe(200);
+    const entries = [
+      ...(await response.text()).matchAll(/<url>([\s\S]*?)<\/url>/g),
+    ].map(([, entry]) => ({
+      path: new URL(entry.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? "").pathname,
+      alternates: Object.fromEntries(
+        [...entry.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map(
+          ([, language, href]) => [language, new URL(href).pathname]
+        )
+      ),
+    }));
+    const alternates = {
+      en: "/",
+      ru: "/ru",
+      vi: "/vi",
+      fr: "/fr",
+      de: "/de",
+      "x-default": "/",
+    };
+
+    for (const path of ["/", "/ru", "/vi", "/fr", "/de"]) {
+      expect(entries).toContainEqual({ path, alternates });
+    }
+  }
+);

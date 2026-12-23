@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { useT } from "@evinvest/i18n/react";
 import type { Translate } from "@evinvest/i18n";
+import { FOCUS_RING } from "@/shared/ui/focus";
+import { cn } from "@/shared/lib/utils";
 import { Kbd } from "./kbd";
 
 const TITLE_ID = "publication-search-shortcuts-title";
@@ -64,12 +66,12 @@ export function ShortcutsDialog({ open, onClose }: ShortcutsDialogProps) {
       onClick={event => {
         if (event.target === ref.current) onClose();
       }}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] border border-ink/10 bg-card p-0 text-ink backdrop:bg-background/70"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] border border-border bg-card p-0 text-ink backdrop:bg-background/70"
     >
       <div className="p-6">
         <h2
           id={TITLE_ID}
-          className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-primary-ink"
+          className="type-label text-ink-soft"
         >
           {t("publications.shortcuts.title", "Keyboard shortcuts")}
         </h2>
@@ -84,7 +86,7 @@ export function ShortcutsDialog({ open, onClose }: ShortcutsDialogProps) {
                   <Kbd key={key}>{key}</Kbd>
                 ))}
               </dt>
-              <dd className="text-right text-sm text-ink/70">
+              <dd className="text-right type-body text-ink-mid">
                 {binding.description}
               </dd>
             </div>
@@ -93,9 +95,14 @@ export function ShortcutsDialog({ open, onClose }: ShortcutsDialogProps) {
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 w-full border border-ink/10 px-4 py-2 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-ink/50 transition-colors hover:text-ink"
+          className={cn(
+            "mt-6 min-h-11 w-full border border-border px-4 text-ink-mid transition-colors hover:text-ink",
+            FOCUS_RING
+          )}
         >
-          Close
+          <span className="type-nav">
+            {t("publications.shortcuts.close", "Close")}
+          </span>
         </button>
       </div>
     </dialog>

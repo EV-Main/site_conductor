@@ -1,56 +1,31 @@
 "use client";
 
-import { Send } from "lucide-react";
-import { useT } from "@evinvest/i18n/react";
+import Link from "next/link";
+import { localePath } from "@evinvest/i18n";
+import { useLocale, useT } from "@evinvest/i18n/react";
+import { FOCUS_RING } from "@/shared/ui/focus";
+import { SubmitButton } from "@/shared/ui/submit-button";
 
-/** Letterhead heading above the application fields. */
-export function FormHeader({ roleTitle }: { roleTitle?: string }) {
-  const t = useT();
-  return (
-    <>
-      <div className="mb-5 flex items-center justify-between">
-        <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-primary-ink">
-          {t("apply.form.eyebrow", "Open application")}
-        </span>
-        <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-ink/40">
-          {roleTitle
-            ? t("apply.form.roleTag", "Role · {title}", { title: roleTitle })
-            : t("apply.form.formTag", "Form · EV-Hiring")}
-        </span>
-      </div>
-      <h3 className="font-serif-display text-2xl text-white">
-        {t("apply.form.heading", "Tell us where you fit.")}
-      </h3>
-      <p className="mb-5 mt-1 text-sm text-ink/55">
-        {t("apply.form.intro", "A few lines is enough — we read every note.")}
-      </p>
-    </>
-  );
-}
-
-/** Submit button + reply-window footnote. */
+/** Submit button + what the application is used for. */
 export function FormFooter({ sending }: { sending: boolean }) {
   const t = useT();
+  const locale = useLocale();
   return (
-    <>
-      <button
-        type="submit"
-        disabled={sending}
-        aria-busy={sending}
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-mono-tech text-xs uppercase tracking-widest text-on-primary transition-colors hover:bg-primary/90 disabled:opacity-60"
-      >
-        {sending ? (
-          t("form.sending", "Sending…")
-        ) : (
-          <>
-            {t("apply.form.submit", "Send application")}{" "}
-            <Send className="h-4 w-4" />
-          </>
-        )}
-      </button>
-      <p className="mt-4 text-center font-mono-tech text-[9px] uppercase tracking-[0.18em] text-ink/35">
-        {t("apply.form.footnote", "Reply within ~2 weeks · Quy Nhơn · HCMC")}
+    <div className="mt-8 flex flex-col gap-4 lg:mt-10 lg:flex-row lg:items-center lg:gap-8">
+      <SubmitButton sending={sending}>
+        {sending
+          ? t("form.sending", "Sending…")
+          : t("apply.form.submit", "Send application")}
+      </SubmitButton>
+      <p className="type-caption text-ink-soft">
+        {t("apply.form.privacy", "Used only to assess this application.")}{" "}
+        <Link
+          href={localePath(locale, "/privacy")}
+          className={`inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink lg:min-h-0 ${FOCUS_RING}`}
+        >
+          {t("apply.form.privacyLink", "See Privacy.")}
+        </Link>
       </p>
-    </>
+    </div>
   );
 }

@@ -1,9 +1,23 @@
 "use client";
 
 import { useEffect } from "react";
-import { StatusScreen, statusCtaClass } from "@evinvest/uikit";
 import { reportError } from "@/features/error-monitoring";
-import { useStatusCopy } from "@/shared/ui/status-copy";
+import { ArrowLink } from "@/shared/ui/arrow-link";
+import { outlineButtonClass } from "@/shared/ui/outline-button-link";
+import { StatusPage } from "@/shared/ui/status-page";
+import { useStatusCopy, type StatusCopy } from "@/shared/ui/status-copy";
+
+// For a failure above the provider: English beats a crashing error page.
+const FALLBACK_COPY: StatusCopy = {
+  eyebrow: "Server error",
+  headlineLead: "Our systems are ",
+  headlineAccent: "recalibrating",
+  subtext:
+    "Something broke on our end — not yours. We've been alerted and are restoring service. Please try again in a moment.",
+  backHome: "Back to home",
+  tryAgain: "Try again",
+  homeHref: "/",
+};
 
 // Route-segment error boundary (500). `reset` re-renders the segment; we also
 // forward the error to monitoring.
@@ -24,47 +38,25 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const copy = useStatusCopy();
+  const copy = useStatusCopy() ?? FALLBACK_COPY;
 
   useEffect(() => {
     reportError(error);
   }, [error]);
 
-  // No provider means something failed above this boundary. Rendering the uikit's
-  // English page is the honest fallback; crashing the error page is not.
-  if (!copy) {
-    return (
-      <StatusScreen
-        accent="error"
-        code="500"
-        eyebrow="Server error"
-        headlineLead="Our systems are "
-        headlineAccent="recalibrating"
-        subtext="Something broke on our end — not yours. We've been alerted and are restoring service. Please try again in a moment."
-        links={[{ label: "Back to home", href: "/", variant: "outline", leadingArrow: true }]}
-      >
-        <button type="button" className={statusCtaClass("error", "primary")} onClick={reset}>
-          Try again
-        </button>
-      </StatusScreen>
-    );
-  }
-
   return (
-    <StatusScreen
-      accent="error"
+    <StatusPage
       code="500"
       eyebrow={copy.eyebrow}
-      headlineLead={copy.headlineLead}
-      headlineAccent={copy.headlineAccent}
+      headline={`${copy.headlineLead}${copy.headlineAccent}.`}
       subtext={copy.subtext}
-      links={[
-        { label: copy.backHome, href: copy.homeHref, variant: "outline", leadingArrow: true },
-      ]}
     >
-      <button type="button" className={statusCtaClass("error", "primary")} onClick={reset}>
-        {copy.tryAgain}
+      <button type="button" onClick={reset} className={outlineButtonClass()}>
+        <span className="type-nav">{copy.tryAgain}</span>
       </button>
-    </StatusScreen>
+      <ArrowLink href={copy.homeHref} className="min-h-11">
+        {copy.backHome}
+      </ArrowLink>
+    </StatusPage>
   );
 }
