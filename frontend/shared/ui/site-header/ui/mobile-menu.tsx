@@ -10,10 +10,11 @@ import {
   DialogTrigger,
 } from "@evinvest/uikit";
 
+import type { NavItem } from "@/shared/config/navigation";
 import { cn } from "@/shared/lib/utils";
 
 import { FOCUS_RING } from "../../focus";
-import { NavLinks, type NavItem } from "./nav-links";
+import { NavLinks } from "./nav-links";
 
 const BUTTON = cn("cursor-pointer py-3 pl-3 type-nav text-ink", FOCUS_RING);
 
@@ -73,9 +74,9 @@ function Menu({
           <NavLinks
             items={secondary}
             onNavigate={close}
-            className="flex flex-col gap-1"
+            className="flex flex-col"
             linkClassName={cn(
-              "inline-block py-1 type-nav text-ink-mid hover:text-ink aria-[current=page]:text-ink",
+              "inline-block py-3 type-nav text-ink-mid hover:text-ink aria-[current=page]:text-ink",
               FOCUS_RING
             )}
           />

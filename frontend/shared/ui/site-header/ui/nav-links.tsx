@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { splitLocalePath } from "@evinvest/i18n";
 
-export type NavItem = { path: string; href: string; label: string };
+import type { NavItem } from "@/shared/config/navigation";
 
 const DEFAULT_LOCALE_PREFIX = "/en";
 

@@ -1,9 +1,14 @@
-// The redesigned chrome's link lists. Paths are locale-free: run them through
-// `localePath`.
+// The redesigned chrome's link lists. Hrefs are locale-free paths or absolute
+// URLs: render them through `resolveNav`.
 
-import type { Translate } from "@evinvest/i18n";
+import { localePath, type Locale, type Translate } from "@evinvest/i18n";
 
-export type NavEntry = { path: string; label: (t: Translate) => string };
+export type NavEntry = {
+  /** Absent until the owner names the target; the entry is then not rendered. */
+  href?: string;
+  label: (t: Translate) => string;
+};
+export type NavItem = { path: string; href: string; label: string };
 export type NavColumn = {
   id: string;
   heading: (t: Translate) => string;
@@ -11,39 +16,60 @@ export type NavColumn = {
 };
 
 const publications: NavEntry = {
-  path: "/publications",
+  href: "/publications",
   label: t => t("nav.publications", "Publications"),
 };
 const team: NavEntry = {
-  path: "/team",
+  href: "/team",
   label: t => t("chrome.nav.team", "Team"),
 };
 const hiring: NavEntry = {
-  path: "/hiring",
+  href: "/hiring",
   label: t => t("chrome.nav.hiring", "Hiring"),
 };
 const contact: NavEntry = {
-  path: "/contact",
+  href: "/contact",
   label: t => t("chrome.nav.contact", "Contact"),
 };
 
-export const PRIMARY_NAV: NavEntry[] = [publications, team, hiring, contact];
+const strategy: NavEntry = {
+  label: t => t("chrome.nav.strategy", "Strategy"),
+};
+const portfolio: NavEntry = {
+  label: t => t("chrome.nav.portfolio", "Portfolio"),
+};
+export const INVESTOR_LOGIN: NavEntry = {
+  label: t => t("chrome.nav.investorLogin", "Investor login"),
+};
+export const OPEN_ACCOUNT: NavEntry = {
+  label: t => t("chrome.nav.openAccount", "Open an account"),
+};
 
-export const LEGAL_NAV: NavEntry[] = [
-  { path: "/terms", label: t => t("chrome.nav.terms", "Terms") },
-  { path: "/privacy", label: t => t("chrome.nav.privacy", "Privacy") },
-  { path: "/risk", label: t => t("chrome.nav.risk", "Risk disclosure") },
+export const PRIMARY_NAV: NavEntry[] = [
+  strategy,
+  publications,
+  team,
+  hiring,
+  contact,
 ];
 
-// A column with no links is not rendered.
+export const LEGAL_NAV: NavEntry[] = [
+  { href: "/terms", label: t => t("chrome.nav.terms", "Terms") },
+  { href: "/privacy", label: t => t("chrome.nav.privacy", "Privacy") },
+  { href: "/risk", label: t => t("chrome.nav.risk", "Risk disclosure") },
+];
+
+// A column with no rendered links is left out.
 export const FOOTER_COLUMNS: NavColumn[] = [
   {
     id: "fund",
     heading: t => t("chrome.footer.fund", "Fund"),
     links: [
+      strategy,
+      portfolio,
       publications,
       {
-        path: "/publications/whitepaper",
+        href: "/publications/whitepaper",
         label: t => t("chrome.nav.whitepaper", "Whitepaper"),
       },
     ],
@@ -56,7 +82,7 @@ export const FOOTER_COLUMNS: NavColumn[] = [
   {
     id: "investors",
     heading: t => t("chrome.footer.investors", "Investors"),
-    links: [],
+    links: [INVESTOR_LOGIN, OPEN_ACCOUNT],
   },
   {
     id: "legal",
@@ -64,3 +90,21 @@ export const FOOTER_COLUMNS: NavColumn[] = [
     links: LEGAL_NAV,
   },
 ];
+
+export function resolveNav(
+  entries: NavEntry[],
+  locale: Locale,
+  t: Translate
+): NavItem[] {
+  return entries.flatMap(({ href, label }) =>
+    href
+      ? [
+          {
+            path: href,
+            href: href.startsWith("/") ? localePath(locale, href) : href,
+            label: label(t),
+          },
+        ]
+      : []
+  );
+}

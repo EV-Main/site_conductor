@@ -92,8 +92,8 @@
     "t": "Mentions légales"
   },
   "chrome.footer.riskDisclaimer": {
-    "en": "The value of allocation units can fall as well as rise. You may get back less than you invested, and you may lose the whole amount. Nothing on the Platform is a guarantee of return or of the preservation of capital.",
-    "t": "La valeur des parts peut baisser comme monter. Vous pouvez récupérer moins que le montant investi, et vous pouvez perdre la totalité de ce montant. Rien sur la Plateforme ne garantit un rendement ni la préservation du capital."
+    "en": "Target returns, including the target IRR shown on this site, are objectives — not forecasts or guarantees. Units are illiquid and redemptions may be restricted. NAV is an accounting mark posted by the fund. Nothing here is an offer or solicitation where it would be unlawful.",
+    "t": "Les rendements visés, y compris le TRI cible indiqué sur ce site, sont des objectifs, et non des prévisions ou des garanties. Les parts sont illiquides et les rachats peuvent être restreints. La VL est une valeur comptable publiée par le fonds. Rien ici ne constitue une offre ou une sollicitation là où elle serait illégale."
   },
   "chrome.footer.riskHeadline": {
     "en": "Investing involves risk, including loss of capital.",
@@ -127,6 +127,18 @@
     "en": "Hiring",
     "t": "Recrutement"
   },
+  "chrome.nav.investorLogin": {
+    "en": "Investor login",
+    "t": "Espace investisseur"
+  },
+  "chrome.nav.openAccount": {
+    "en": "Open an account",
+    "t": "Ouvrir un compte"
+  },
+  "chrome.nav.portfolio": {
+    "en": "Portfolio",
+    "t": "Portefeuille"
+  },
   "chrome.nav.privacy": {
     "en": "Privacy",
     "t": "Confidentialité"
@@ -134,6 +146,10 @@
   "chrome.nav.risk": {
     "en": "Risk disclosure",
     "t": "Information sur les risques"
+  },
+  "chrome.nav.strategy": {
+    "en": "Strategy",
+    "t": "Stratégie"
   },
   "chrome.nav.team": {
     "en": "Team",

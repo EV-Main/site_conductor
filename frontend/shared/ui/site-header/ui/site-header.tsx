@@ -1,26 +1,22 @@
 import { Container } from "@evinvest/uikit";
-import { localePath, type Locale, type Translate } from "@evinvest/i18n";
+import type { Locale } from "@evinvest/i18n";
 
 import { translate } from "@/shared/config/i18n";
 import {
+  INVESTOR_LOGIN,
   LEGAL_NAV,
+  OPEN_ACCOUNT,
   PRIMARY_NAV,
-  type NavEntry,
+  resolveNav,
 } from "@/shared/config/navigation";
 import { cn } from "@/shared/lib/utils";
 
 import { FOCUS_RING } from "../../focus";
 import { HeaderActions } from "../../header-actions";
+import { AccountActions } from "./account-actions";
 import { HomeLink } from "./home-link";
 import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
-
-const resolve = (entries: NavEntry[], locale: Locale, t: Translate) =>
-  entries.map(({ path, label }) => ({
-    path,
-    href: localePath(locale, path),
-    label: label(t),
-  }));
 
 /** `fontClassName` is for the menu's portal; only app layers own font files. */
 export function SiteHeader({
@@ -31,29 +27,41 @@ export function SiteHeader({
   fontClassName: string;
 }) {
   const t = translate(locale);
-  const primary = resolve(PRIMARY_NAV, locale, t);
+  const primary = resolveNav(PRIMARY_NAV, locale, t);
+  const [login] = resolveNav([INVESTOR_LOGIN], locale, t);
+  const [openAccount] = resolveNav([OPEN_ACCOUNT], locale, t);
+  // With account links the Russian bar needs tight gaps up to the full width.
+  const crowded = Boolean(login || openAccount);
   const mainLabel = t("chrome.header.mainNav", "Main");
   return (
     <header>
-      <Container className="flex h-16 items-center justify-between gap-4 lg:h-24 lg:justify-start lg:gap-12">
-        <HomeLink locale={locale} />
+      {/* Equal side columns keep the nav centred with or without actions. */}
+      <Container className="flex h-16 items-center justify-between gap-4 lg:grid lg:h-24 lg:grid-cols-[1fr_auto_1fr]">
+        <HomeLink locale={locale} fullFrom={crowded ? "xl" : "lg"} />
         <nav aria-label={mainLabel} className="hidden lg:block">
           <NavLinks
             items={primary}
-            className="flex gap-8"
+            className={cn(
+              "flex gap-5",
+              crowded ? "min-[90rem]:gap-9" : "xl:gap-9"
+            )}
             linkClassName={cn(
               "inline-block py-2 type-nav text-ink-mid hover:text-ink aria-[current=page]:text-ink",
               FOCUS_RING
             )}
           />
         </nav>
-        <div className="flex items-center gap-4 lg:ml-auto">
+        <div className="flex items-center gap-4 lg:justify-self-end min-[90rem]:gap-8">
           <HeaderActions />
+          <AccountActions login={login} openAccount={openAccount} />
           <div className="lg:hidden">
             <MobileMenu
               brand={<HomeLink locale={locale} />}
               primary={primary}
-              secondary={resolve(LEGAL_NAV, locale, t)}
+              secondary={[
+                ...resolveNav([INVESTOR_LOGIN, OPEN_ACCOUNT], locale, t),
+                ...resolveNav(LEGAL_NAV, locale, t),
+              ]}
               fontClassName={fontClassName}
               labels={{
                 open: t("chrome.header.menu", "Menu"),
