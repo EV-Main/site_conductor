@@ -8,13 +8,14 @@ import { FOCUS_RING } from "./focus";
 
 const SWIPE_PX = 48;
 const ARROW =
-  "flex size-11 cursor-pointer items-center justify-center border border-ink-soft type-nav text-ink aria-disabled:cursor-default aria-disabled:border-border aria-disabled:text-ink-soft";
+  "flex size-11 cursor-pointer items-center justify-center border border-ink-soft type-nav text-ink aria-disabled:cursor-default aria-disabled:border-border aria-disabled:text-ink-soft not-aria-disabled:hover:border-ink not-aria-disabled:hover:bg-ink not-aria-disabled:hover:text-background not-aria-disabled:active:bg-ink-mid not-aria-disabled:active:text-background";
 const two = (n: number) => String(n).padStart(2, "0");
 
 /**
  * One slide per column with the neighbour peeking past the edge, a counter,
  * a progress rule and arrows. The caller clips the overflow. The uikit
- * carousel has no touch gesture, so the swipe is added here.
+ * carousel has no touch gesture, so the swipe is added here. A slide that only
+ * peeks is dimmed and its text is hidden: a cut word reads as a defect.
  */
 export function PeekCarousel({
   head,
@@ -39,6 +40,9 @@ export function PeekCarousel({
         onPointerDown={e => {
           startX.current = e.pointerType === "mouse" ? null : e.clientX;
         }}
+        onPointerCancel={() => {
+          startX.current = null;
+        }}
         onPointerUp={e => {
           if (startX.current === null) return;
           const dx = e.clientX - startX.current;
@@ -55,10 +59,22 @@ export function PeekCarousel({
             FOCUS_RING
           )}
         >
-          <CarouselContent className="-ml-3 duration-500 motion-reduce:transition-none lg:-ml-6">
+          <CarouselContent className="-ml-3 duration-600 ease-(--ev-ease-out) motion-reduce:transition-none lg:-ml-6">
             {slides.map((slide, i) => (
               <CarouselItem key={i} className="pl-3 lg:pl-6">
-                <div inert={i !== index}>{slide}</div>
+                {/* Pointer only: the arrows are the accessible way to a slide. */}
+                <div
+                  className={cn("h-full", i !== index && "cursor-pointer")}
+                  onClick={i === index ? undefined : () => go(i)}
+                >
+                  <div
+                    inert={i !== index}
+                    data-peek={i !== index}
+                    className="group/slide h-full transition-opacity duration-600 data-[peek=true]:opacity-45"
+                  >
+                    {slide}
+                  </div>
+                </div>
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -70,7 +86,7 @@ export function PeekCarousel({
         </p>
         <div aria-hidden className="h-px w-20 bg-border sm:w-30 lg:w-40">
           <div
-            className="h-px bg-primary-ink transition-transform duration-500 motion-reduce:transition-none"
+            className="h-px bg-primary-ink transition-transform duration-600 ease-(--ev-ease-out) motion-reduce:transition-none"
             style={{
               width: `${100 / slides.length}%`,
               transform: `translateX(${index * 100}%)`,

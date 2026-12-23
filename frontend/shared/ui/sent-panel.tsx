@@ -12,7 +12,7 @@ export function SentPanel({
   return (
     <div
       role="status"
-      className="flex flex-col items-center border border-border bg-card p-10 text-center"
+      className="flex animate-in flex-col items-center border border-border bg-card p-10 text-center duration-400 fade-in-0"
     >
       <Check aria-hidden className="mb-4 size-6 text-primary-ink" />
       <h3 className="type-h3 text-ink">{title}</h3>

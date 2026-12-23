@@ -147,3 +147,31 @@ test(
     await expect(page).toHaveURL("/publications/whitepaper");
   }
 );
+
+// The document is a build product that a checkout may lack, so the page shows
+// either it or the fallback. The PDF comes from the same build: its link is
+// read, not followed.
+test(
+  "should show the whitepaper hero and then the document or the PDF fallback",
+  { tag: ["@desktop", "@mobile"] },
+  async ({ page }) => {
+    const response = await page.goto("/publications/whitepaper");
+
+    expect(response?.status()).toBe(200);
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText(
+      "Expected Value Investment Whitepaper"
+    );
+    const pdf = main.getByRole("link", { name: "Download PDF", exact: true });
+    await expect(pdf).toHaveAttribute("href", "/whitepaper.pdf");
+    await expect(pdf).toHaveAttribute("download");
+
+    // A built document brings its own section headings.
+    const document = main.getByRole("heading", { level: 2 }).first();
+    const fallback = main.getByRole("link", {
+      name: "download the PDF",
+      exact: true,
+    });
+    await expect(document.or(fallback).first()).toBeVisible();
+  }
+);

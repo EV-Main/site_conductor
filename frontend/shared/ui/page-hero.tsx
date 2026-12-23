@@ -15,7 +15,7 @@ export function PageHero({
     <section className="pt-12 pb-16 lg:py-30">
       <Container className="flex flex-col gap-5 lg:gap-8">
         {/* Long translated titles must wrap on a phone, not overflow it. */}
-        <h1 className="type-display break-words hyphens-auto text-ink">
+        <h1 className="title-rise type-display break-words hyphens-auto text-ink">
           {title}
         </h1>
         <p className="max-w-180 type-lead text-ink-mid">{intro}</p>

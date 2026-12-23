@@ -193,30 +193,18 @@ and bury their content in a separate document Google associates only weakly with
 the page. Compose other surfaces **natively** through `@/shared/mfe` instead:
 
 - **Document remote — `RemoteDocument`.** The remote is a self-contained static
-  HTML document (the typst-built whitepaper / blog). `isolate={false}` (default)
-  injects its `<body>` into the **light DOM** so host typography (`prose`) styles
-  it — a pure Server Component, SSR'd and indexable (use for unstyled docs, e.g.
-  research articles). `isolate` mounts a **self-styled** doc (its own CSS targets
-  bare tags) in a **shadow root** via a small client island, so its styles can't
-  reach the host (use for the whitepaper). `/publications/whitepaper` and
-  `/publications/[slug]` are the live examples (now on the estate host, EV-Estate/landing).
+  HTML document (the typst-built whitepaper / blog). Its `<body>` goes into the
+  **light DOM**, its own `<style>` is stripped, and `document-body` in
+  `redesign.css` styles it. It is a pure Server Component, so the text is in the
+  first response. `/publications/whitepaper` and `/publications/[slug]` render it
+  through `DocumentReader`, which streams it below the masthead behind a skeleton.
 
 Notes that bite:
-- **Shadow remotes are client-only.** React 19 can emit Declarative Shadow DOM
-  (`<template shadowrootmode>`) but **cannot hydrate over it**, and DSD never
-  upgrades on App-Router soft navigation — so `RemoteDocument isolate` uses
-  client-side `attachShadow`, and the whole parsed document is adopted into the
-  shadow root, so its `<head>` styles come across too (not just body) and its
-  `html{}`/`body{}` rules still match (setting a shadow root's `innerHTML`
-  fragment-parses and strips html/head/body tags). One consequence: `rem` inside the
-  shadow resolves against the **host** root font-size, not the doc's nested
-  `<html>` — a self-styled doc that sets its own rem base should size with `em`
-  (the whitepaper's typst CSS has a minor outer-margin drift from this; the fix is
-  `rem`→`em` in that build's source).
-- **Shadow content isn't SSR'd → not a good indexable target.** `isolate` mounts
-  the body client-side, so it's absent from the server HTML — keep such pages out
-  of the sitemap (see `shared/config/site.ts`). Only the `isolate={false}`
-  light-DOM path is SSR'd and indexable.
+- **A document must not depend on its own CSS.** What a build needs beyond `prose`
+  (formula glyphs, charts on paper, print-only lines) is restated in
+  `document-body`. Check a changed build against it.
+- **Keep the document routes dynamic.** A static route would let every `<Link>` to
+  it prefetch the whole document, which is hundreds of kilobytes.
 - **Trust boundary = treat as code.** Document HTML is operator-controlled (typst
   build), injected with no sandbox and **no sanitization** — doc sources are code.
   If it ever becomes user-/dynamically-sourced, gate it (DOMPurify).
@@ -225,12 +213,22 @@ Notes that bite:
 
 ---
 
-## 9. Motion — three primitives
+## 9. Motion — five primitives
 
 Motion on this site is a **design system, not a set of one-off animations**.
 Everything comes from `@/shared/ui/motion`, whose `tokens.ts` owns the curves and
 durations the way `ev/color` owns colour. Never write an easing or a duration
 inline; if a value is missing, add it to the tokens.
+
+### Between pages
+
+`RouteTransition` (application/layout) wraps the page in React's
+`<ViewTransition>`, keyed by path: the old page fades out while the new one fades in
+and settles. Header and footer stay. A filter or a search on the same path does not
+animate. `RouteProgress` draws a line at the top of the window when a page takes
+longer than 300ms; it starts from `onRouterTransitionStart` in
+`instrumentation-client.ts`. Do not add a `loading.tsx` for this: it would commit the
+status 200 before a page can answer 404.
 
 ### The primitives
 
@@ -239,22 +237,28 @@ inline; if a value is missing, add it to the tokens.
 | `Reveal` | one block arriving | scroll (`whileInView`), or `onMount` above the fold |
 | `Settle` | a block that must be **there on first paint** (a primary CTA) and only firms up — opacity from `SETTLE_OPACITY`, half a `RISE`, no delay; instant under reduced motion | mount |
 | `Stagger` + `StaggerItem` | a row/grid arriving in sequence | same |
-| `SplitText` | a **display headline** assembling word by word | same, via `inView` |
+| `Unveil` | a **framed picture** opening from its top edge down (the cabinet window) | scroll |
+| `CountUp` | a figure counting up to its value, unless it is on screen at load | scroll |
 
 Rules that are not negotiable:
 
+- **One authored entrance per page.** It is the page title, which rises from behind
+  its baseline (`title-rise` in `redesign.css`, CSS so that it starts with the first
+  paint). On the home page the terrain rises with it. Section headings do not
+  animate. Scroll reveals are for pictures and one lead block, not for every section.
 - **`opacity` and `transform` only.** No `filter`, no `width`/`height`, no `top`.
   Anything else animates off the compositor and shows up as jank on the hero.
+  The exception is `clip-path` on one box, in `Unveil` and `title-rise`.
 - **Once.** `viewport={{ once: true }}` is the default and stays that way — a
   section that re-animates every time it scrolls back into view reads as broken.
-- **`prefers-reduced-motion` collapses movement to a plain fade**, never to
-  nothing: the content still needs to arrive. Every primitive handles this; hand-
-  written motion must call `useReducedMotion()` itself. (`Settle` is the one
-  exception — its content never left, so it renders at rest.)
-- **`SplitText` is for display type only.** Word-staggering body copy makes it
-  unreadable while it settles. It keeps the reassembled string as the container's
-  `aria-label` and `aria-hidden`s the word spans, so screen readers hear one
-  sentence — do not strip that.
+- **`prefers-reduced-motion` puts content at rest from the start.** An element with
+  a hidden start state carries `data-reveal`; `redesign.css` neutralises that state
+  under reduced motion and without scripts. New CSS motion goes under
+  `prefers-reduced-motion: no-preference`.
+- **States are CSS.** `redesign.css` gives every control one transition. Use
+  `link-line` (a rule that draws itself under a link), `tab-line` (the marker of a
+  tab), `field-line` (the focus underline of a field) and `data-arrow` (an arrow
+  that leans on hover) instead of a new effect.
 - **Never wrap a `position: fixed` descendant in a moving `Reveal`.** An animated
   transform makes the wrapper that descendant's containing block. Use
   `from="none"` (pure fade).
@@ -277,7 +281,7 @@ a reveal to a section needs no test change; adding a *looping* decoration does
   page is in the group.
 - **One `<main>`.** It is the shell's. A view renders no `<main>`, site header or
   site footer of its own. The header takes layout space, so a page adds no offset
-  for it. A route puts its own control into the header with `HeaderAction`.
+  for it.
 - **Scope.** The `data-redesign` attribute gives the subtree the gutter, section
   padding, grid, zero radius and no shadows
   (`application/styles/redesign.css`, see its header comment). A portal renders

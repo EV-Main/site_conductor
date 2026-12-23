@@ -97,7 +97,6 @@ export function LocalisedStatus({
       <ArrowLink
         href={secondary.href}
         prefetch={kind === "unauthorized" ? false : null}
-        className="min-h-11"
       >
         {secondary.label}
       </ArrowLink>

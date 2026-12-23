@@ -7,9 +7,9 @@ import { Container } from "@evinvest/uikit";
 import type { Publication } from "@/entities/publication";
 import { cn } from "@/shared/lib/utils";
 import { ArrowLink } from "@/shared/ui/arrow-link";
-import { FOCUS_RING } from "@/shared/ui/focus";
 
 import { factsOf, href, pdfHref } from "../model/presentation";
+import { PdfLink } from "./pdf-link";
 
 /** The standing document, set apart from the dated research above it. */
 export function WhitepaperBand({
@@ -54,22 +54,12 @@ export function WhitepaperBand({
           <p className="type-body text-ink-mid">{publication.dek}</p>
         </div>
         <div className="flex shrink-0 flex-col items-start gap-1 lg:flex-row lg:items-center lg:gap-8">
-          <ArrowLink
-            href={localePath(locale, href(publication))}
-            className="pt-4 lg:pt-0"
-          >
+          <ArrowLink href={localePath(locale, href(publication))}>
             {t("home.hero.whitepaper", "Read the whitepaper")}
           </ArrowLink>
-          <a
-            href={pdfHref(publication)}
-            download
-            className={cn(
-              "inline-flex min-h-11 items-center type-nav text-ink-mid hover:text-ink",
-              FOCUS_RING
-            )}
-          >
+          <PdfLink href={pdfHref(publication)}>
             {t("publications.downloadWhitepaper", "Download PDF")}
-          </a>
+          </PdfLink>
         </div>
       </article>
     </Container>

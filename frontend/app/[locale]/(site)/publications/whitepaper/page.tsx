@@ -1,8 +1,9 @@
 import { DEFAULT_LOCALE, isLocale } from "@evinvest/i18n";
 import { translate } from "@/shared/config/i18n";
-import { Container } from "@evinvest/uikit";
+import { notFound } from "next/navigation";
 
-import { DocumentReader } from "@/shared/ui/document-reader";
+import { findPublication } from "@/entities/publication";
+import { WhitepaperView } from "@/views/publications";
 import { metadataFor } from "@/shared/seo/locale-metadata";
 import { PageGraph } from "@/shared/seo/page-graph";
 
@@ -10,13 +11,8 @@ import { PageGraph } from "@/shared/seo/page-graph";
 // `robots`, so it needs the Metadata itself rather than the bare shape the
 // factory returns.
 //
-// The page was shipping `robots: index, follow` with a self-canonical while
-// being excluded from the sitemap AND from ROUTES for the opposite reason (see
-// shared/config/site.ts): its body mounts client-side in a shadow root, so
-// there is no text in the SSR HTML for a crawler to index — a thin page
-// advertised as indexable. `noindex` makes the metadata agree with the
-// sitemap/ROUTES exclusion instead of contradicting it; `follow` stays true so
-// its outbound links (the PDF download, the way back to /publications) still
+// `noindex` agrees with the page's absence from the sitemap and from ROUTES (see
+// shared/config/site.ts). `follow` stays true so that its outbound links still
 // pass link equity.
 export async function generateMetadata({
   params,
@@ -32,9 +28,11 @@ export async function generateMetadata({
 // blog-flake article: it has its own flake and lands at public/whitepaper.*, so
 // it keeps a static route of its own rather than resolving through [slug].
 //
-// It ships complete styles (bare-tag selectors, its own fonts), so it mounts
-// isolated in a shadow root (`isolate`) instead of taking the host's prose.
-// That is also why it stays out of the sitemap — see shared/config/site.ts.
+// Dynamic like the other articles: the document is read off disk per request, so
+// the file the flake copied last is served. It also keeps the router from
+// prefetching a document of several hundred kilobytes from every link to it.
+export const dynamic = "force-dynamic";
+
 export default async function Page({
   params,
 }: {
@@ -43,12 +41,10 @@ export default async function Page({
   const { locale } = await params;
   const resolved = isLocale(locale) ? locale : DEFAULT_LOCALE;
   const t = translate(resolved);
+  const publication = findPublication("whitepaper", resolved);
+  if (!publication) notFound();
   return (
     <>
-      {/* The body is shadow-mounted and so unreadable to a crawler (which is
-          why this URL stays out of the sitemap), but the page still exists and
-          is linked — the graph at least gives it an identity and a trail rather
-          than leaving a blank in the site's structure. */}
       <PageGraph
         path="/publications/whitepaper"
         name={t("whitepaper.name", "Whitepaper")}
@@ -67,35 +63,7 @@ export default async function Page({
           },
         ]}
       />
-      <DocumentReader
-        title={t("whitepaper.title", "Expected Value Investment Whitepaper")}
-        downloadLabel={t("publications.downloadPdf", "download the PDF")}
-        downloadAriaLabel={t(
-          "document.downloadAria",
-          "Download {title} as PDF",
-          {
-            title: t(
-              "whitepaper.title",
-              "Expected Value Investment Whitepaper"
-            ),
-          }
-        )}
-        htmlSrc="/whitepaper.dark.html"
-        pdfSrc="/whitepaper.pdf"
-        isolate
-        fallback={
-          <Container className="py-(--band-py) type-body text-ink-mid">
-            {t(
-              "whitepaper.loading",
-              "Loading the whitepaper… if it doesn't appear,"
-            )}{" "}
-            <a href="/whitepaper.pdf" className="text-primary-ink underline">
-              {t("publications.downloadPdf", "download the PDF")}
-            </a>
-            .
-          </Container>
-        }
-      />
+      <WhitepaperView publication={publication} locale={resolved} />
     </>
   );
 }

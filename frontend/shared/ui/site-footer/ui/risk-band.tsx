@@ -16,18 +16,14 @@ export function RiskBand({ locale }: { locale: Locale }) {
             "Investing involves risk, including loss of capital."
           )}
         </p>
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-3">
           <p className="type-caption text-ink-mid">
             {t(
               "chrome.footer.riskDisclaimer",
               "Target returns, including the target IRR shown on this site, are objectives — not forecasts or guarantees. Units are illiquid and redemptions may be restricted. NAV is an accounting mark posted by the fund. Nothing here is an offer or solicitation where it would be unlawful."
             )}
           </p>
-          <ArrowLink
-            href={localePath(locale, "/risk")}
-            // A taller hit area below lg that moves nothing.
-            className="-mt-4 pt-4 lg:mt-0 lg:pt-0"
-          >
+          <ArrowLink href={localePath(locale, "/risk")}>
             {t("chrome.footer.riskLink", "Read the risk disclosure")}
           </ArrowLink>
         </div>

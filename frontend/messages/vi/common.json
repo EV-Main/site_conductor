@@ -207,10 +207,6 @@
     "en": "Let's talk.",
     "t": "Hãy trò chuyện."
   },
-  "document.downloadAria": {
-    "en": "Download {title} as PDF",
-    "t": "Tải {title} dưới dạng PDF"
-  },
   "form.email.label": {
     "en": "Email",
     "t": "Email"
@@ -403,10 +399,6 @@
     "en": "Aligned upside",
     "t": "Lợi ích song hành"
   },
-  "home.asOf.date": {
-    "en": "As of 18 Sep 2026",
-    "t": "Tính đến ngày 18/09/2026"
-  },
   "home.directions.estate.body": {
     "en": "Coastal land and operating rental estates in one district, bought and run by people who live there.",
     "t": "Đất ven biển và các khu cho thuê đang vận hành trong cùng một địa bàn, do chính những người sống tại đó mua và điều hành."
@@ -530,10 +522,6 @@
   "home.hero.lead": {
     "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate",
     "t": "Expected Value Investment là quỹ đặt tại Quy Nhơn, đầu tư vào bất động sản ven biển Việt Nam"
-  },
-  "home.hero.methodology": {
-    "en": "Illustrative — a simulated probability surface, not fund performance.",
-    "t": "Minh họa — bề mặt xác suất mô phỏng, không phải hiệu quả hoạt động của quỹ."
   },
   "home.hero.whitepaper": {
     "en": "Read the whitepaper",
@@ -1474,10 +1462,6 @@
   "validation.url.max": {
     "en": "Link must be {portfolioUrl} characters or fewer.",
     "t": "Đường dẫn không được vượt quá {portfolioUrl} ký tự."
-  },
-  "whitepaper.loading": {
-    "en": "Loading the whitepaper… if it doesn't appear,",
-    "t": "Đang tải whitepaper… nếu không hiển thị,"
   },
   "whitepaper.name": {
     "en": "Whitepaper",

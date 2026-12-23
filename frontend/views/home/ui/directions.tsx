@@ -14,7 +14,7 @@ export function Directions({ locale }: { locale: Locale }) {
   return (
     <section
       aria-labelledby="home-directions"
-      className="overflow-hidden py-(--band-py)"
+      className="overflow-hidden pb-(--band-py)"
     >
       <Container>
         <PeekCarousel
@@ -62,10 +62,7 @@ export function Directions({ locale }: { locale: Locale }) {
               "A second, liquid sleeve of the fund; details to follow."
             )}
             action={
-              <ArrowLink
-                href={localePath(locale, "/publications/whitepaper")}
-                className="min-h-11"
-              >
+              <ArrowLink href={localePath(locale, "/publications/whitepaper")}>
                 {t("home.directions.trading.link", "Read the strategy note")}
               </ArrowLink>
             }

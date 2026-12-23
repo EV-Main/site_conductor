@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 
-import { SplitText } from "@/shared/ui/motion";
-
 /** The eyebrow and the h2 that open a page section. */
 export function SectionTitle({
   eyebrow,
@@ -16,7 +14,7 @@ export function SectionTitle({
     <div className="flex flex-col gap-4 lg:gap-5">
       <p className="type-label text-ink-soft">{eyebrow}</p>
       <h2 id={id} className="type-h2 text-ink">
-        <SplitText inView>{children}</SplitText>
+        {children}
       </h2>
     </div>
   );

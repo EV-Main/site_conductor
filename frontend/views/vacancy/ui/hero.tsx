@@ -33,11 +33,13 @@ export function VacancyHero({
         <Link
           href={localePath(locale, "/hiring")}
           className={cn(
-            "inline-flex min-h-11 items-center gap-2.5 text-ink-mid hover:text-ink",
+            "inline-flex min-h-11 items-center gap-2.5 text-ink-mid hover:text-ink active:text-ink-soft",
             FOCUS_RING
           )}
         >
-          <span aria-hidden>←</span>
+          <span aria-hidden data-arrow="back">
+            ←
+          </span>
           <span className="type-nav">
             {t("vacancy.back", "All open roles")}
           </span>
@@ -46,7 +48,7 @@ export function VacancyHero({
         <p className="type-label text-ink-soft">
           {team} · {vacancy.employment_type}
         </p>
-        <h1 className="max-w-240 type-h1 break-words text-ink">
+        <h1 className="title-rise max-w-240 type-h1 break-words text-ink">
           {vacancy.title}
         </h1>
         <p className="max-w-180 type-lead text-ink-mid">{vacancy.summary}</p>

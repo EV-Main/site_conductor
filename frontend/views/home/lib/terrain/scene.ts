@@ -13,6 +13,10 @@ export type TerrainElements = {
   label: HTMLElement;
 };
 
+/** Seconds the surface takes to rise out of a flat plane when the page opens. */
+const RISE_TIME = 2.2;
+const easeOutExpo = (p: number) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
+
 /** Keeps the label clear of the right edge and of the copy above the field. */
 function placeLabel(
   label: HTMLElement,
@@ -54,11 +58,20 @@ export function mountTerrain({
     fieldLeft = 0;
   // Starting mid-drift: at t = 0 every mode sits on its phase origin and the first frame looks staged.
   let t = 9;
+  let risen = reduce ? RISE_TIME : 0;
 
   const draw = () => {
     if (!geo || !palette) return;
     placeModes(G, geo, cur, t);
-    const { ax, ay } = render(ctx, geo, G, mean, palette, t);
+    const { ax, ay } = render(
+      ctx,
+      geo,
+      G,
+      mean,
+      palette,
+      t,
+      easeOutExpo(risen / RISE_TIME)
+    );
     placeLabel(label, ax, ay, geo.W, fieldTop, fieldLeft);
   };
 
@@ -116,6 +129,7 @@ export function mountTerrain({
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
     last = now;
     t += dt;
+    risen = Math.min(RISE_TIME, risen + dt);
     const kA = Math.min(1, dt * 2.6),
       kP = Math.min(1, dt * 4);
     cur.a += (cur.ta - cur.a) * kA;

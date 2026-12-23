@@ -57,10 +57,7 @@ export function LeadEntry({
               {role ? `${author} · ${role}` : author}
             </p>
           )}
-          <ArrowLink
-            href={localePath(locale, href(publication))}
-            className="pt-4 lg:pt-0"
-          >
+          <ArrowLink href={localePath(locale, href(publication))}>
             {ctaFor(publication, t)}
           </ArrowLink>
         </div>

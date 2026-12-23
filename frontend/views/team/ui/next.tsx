@@ -14,16 +14,10 @@ export function TeamNext({ locale }: { locale: Locale }) {
             {t("team.next.title", "Work with us, or talk to us.")}
           </h2>
           <div className="flex shrink-0 flex-wrap gap-x-10 gap-y-2">
-            <ArrowLink
-              href={localePath(locale, "/hiring")}
-              className="min-h-11"
-            >
+            <ArrowLink href={localePath(locale, "/hiring")}>
               {t("chrome.nav.hiring", "Hiring")}
             </ArrowLink>
-            <ArrowLink
-              href={localePath(locale, "/contact")}
-              className="min-h-11"
-            >
+            <ArrowLink href={localePath(locale, "/contact")}>
               {t("chrome.nav.contact", "Contact")}
             </ArrowLink>
           </div>

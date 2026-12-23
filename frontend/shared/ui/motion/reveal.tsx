@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
+import { motion, type HTMLMotionProps } from "motion/react";
 
 import { DUR, EASE, RISE, VIEWPORT } from "./tokens";
 
@@ -41,8 +41,8 @@ function offset(from: RevealFrom, distance: number) {
 
 /**
  * A restrained scroll reveal: a short fade plus a 16px rise, once, triggered
- * just before the element is fully in view. Institutional, not flashy — and it
- * collapses to a plain fade (no movement) under `prefers-reduced-motion`.
+ * just before the element is fully in view. Institutional, not flashy — and at
+ * rest from the start under `prefers-reduced-motion` (`data-reveal`).
  *
  * Only `opacity` and `transform` are animated, so every frame stays on the
  * compositor. Never wrap a `position: fixed` descendant: an animated transform
@@ -57,13 +57,13 @@ export function Reveal({
   children,
   ...props
 }: RevealProps) {
-  const reduce = useReducedMotion();
-  const hidden = { opacity: 0, ...(reduce ? {} : offset(from, distance)) };
+  const hidden = { opacity: 0, ...offset(from, distance) };
   const shown = { opacity: 1, x: 0, y: 0 };
   const transition = { duration, ease: EASE.out, delay };
 
   return (
     <motion.div
+      data-reveal
       initial={hidden}
       {...(onMount
         ? { animate: shown }

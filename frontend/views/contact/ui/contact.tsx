@@ -28,11 +28,7 @@ export function ContactView({ locale }: { locale: Locale }) {
         flushTop
         title={t("contact.title", "Let's talk.")}
         intro={t("contact.form.intro", "Prefer email? Write to us directly.")}
-        extra={
-          <ArrowLink href={`mailto:${EMAIL}`} className="min-h-11">
-            {EMAIL}
-          </ArrowLink>
-        }
+        extra={<ArrowLink href={`mailto:${EMAIL}`}>{EMAIL}</ArrowLink>}
         footnote={t(
           "contact.form.footnote",
           "We reply personally, usually within two business days."
@@ -40,7 +36,7 @@ export function ContactView({ locale }: { locale: Locale }) {
       >
         <ContactForm />
       </ApplicationSection>
-      <OfficesSection locale={locale} />
+      <OfficesSection locale={locale} flushTop />
     </>
   );
 }

@@ -63,18 +63,19 @@
   }
 }
 
-/* Custom premium scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #070d18;
-}
-::-webkit-scrollbar-thumb {
-  background: #1b2742;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-ink);
+/* Only for engines without `scrollbar-color`; the rest is in redesign.css. */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--muted);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-ink);
+  }
 }

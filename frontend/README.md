@@ -97,7 +97,7 @@ nix run .#accept-test        # regenerate baselines after an intentional UI chan
 site_conductor composes other EV surfaces at runtime — **never via `<iframe>`** (see
 [`PATTERNS.md` §8](./PATTERNS.md)) — through `RemoteDocument` from `@/shared/mfe`:
 a self-contained static HTML document (typst whitepaper/blog), mounted in light DOM
-(`prose`) or, if self-styled, a shadow root.
+and styled by the host.
 
 ### Document remotes — `RemoteDocument`
 
@@ -109,17 +109,11 @@ absolute → fetched, so a doc service can move to its own origin) and composed 
 the page natively, keeping the host chrome and scroll.
 
 ```tsx
-// research article — no styles of its own: light DOM + host typography (prose),
-// rendered server-side (SSR'd, indexable)
-<RemoteDocument src={`/publications/${slug}.dark.html`} className="prose prose-invert …" />
-
-// whitepaper — ships its own complete styles targeting bare tags: isolate it in a
-// shadow root (a small client island; see PATTERNS.md for the React-19/DSD caveat)
-<RemoteDocument src="/whitepaper.dark.html" isolate fallback={…PDF link…} />
+// rendered on the server; the host styles it (`document-body` in redesign.css)
+<RemoteDocument src="/whitepaper.dark.html" className="document-body prose" fallback={…PDF link…} />
 ```
 
-`isolate={false}` (default) is a pure Server Component; `isolate` mounts a client
-shadow island. A source that can't be loaded renders the `fallback`, so a missing
+It is a pure Server Component. A source that can't be loaded renders the `fallback`, so a missing
 doc build degrades gracefully. The docs are produced by the sibling `whitepaper`/
 `blog` repos and copied into `public/` by the flake's `populate-docs` (see
 [`../flake.nix`](../flake.nix)).

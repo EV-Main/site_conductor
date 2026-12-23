@@ -66,7 +66,7 @@ export function ShortcutsDialog({ open, onClose }: ShortcutsDialogProps) {
       onClick={event => {
         if (event.target === ref.current) onClose();
       }}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] border border-border bg-card p-0 text-ink backdrop:bg-background/70"
+      className="native-dialog m-auto w-[min(28rem,calc(100vw-2rem))] border border-border bg-card p-0 text-ink backdrop:bg-background/70"
     >
       <div className="p-6">
         <h2
@@ -96,7 +96,7 @@ export function ShortcutsDialog({ open, onClose }: ShortcutsDialogProps) {
           type="button"
           onClick={onClose}
           className={cn(
-            "mt-6 min-h-11 w-full border border-border px-4 text-ink-mid transition-colors hover:text-ink",
+            "mt-6 min-h-11 w-full border border-border px-4 text-ink-mid hover:border-ink-soft hover:text-ink active:bg-hover",
             FOCUS_RING
           )}
         >

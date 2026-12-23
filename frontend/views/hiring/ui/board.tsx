@@ -119,11 +119,11 @@ export function HiringBoard({ vacancies }: { vacancies: VacancySummary[] }) {
                 setCategory("all");
               }}
               className={cn(
-                "min-h-11 underline underline-offset-4",
+                "min-h-11 cursor-pointer text-ink underline decoration-primary-ink hover:decoration-ink active:text-ink-mid",
                 FOCUS_RING
               )}
             >
-              <span className="type-nav text-ink">
+              <span className="type-nav">
                 {t("hiring.board.clear", "Clear filters")}
               </span>
             </button>

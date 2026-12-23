@@ -11,14 +11,14 @@ import { Stagger, StaggerItem } from "@/shared/ui/motion";
 export function Leadership({ locale }: { locale: Locale }) {
   const t = translate(locale);
   const link = (
-    <ArrowLink href={localePath(locale, "/team")} className="min-h-11">
+    <ArrowLink href={localePath(locale, "/team")}>
       {t("home.leadership.link", "Meet the team")}
     </ArrowLink>
   );
   return (
-    <section aria-labelledby="home-leadership" className="py-(--band-py)">
+    <section aria-labelledby="home-leadership" className="pb-(--band-py)">
       <Container className="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
           <SectionTitle
             eyebrow={t("home.leadership.eyebrow", "Leadership")}
             id="home-leadership"

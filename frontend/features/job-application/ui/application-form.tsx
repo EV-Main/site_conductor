@@ -56,6 +56,7 @@ export function ApplicationForm({ vacancy }: { vacancy?: VacancyContext }) {
           value={fields.name}
           onChange={edit("name")}
           error={fe(errors.name)}
+          autoComplete="name"
           maxLength={LIMITS.name}
           required
           placeholder={t("form.name.placeholder", "Jane Doe")}
@@ -67,6 +68,8 @@ export function ApplicationForm({ vacancy }: { vacancy?: VacancyContext }) {
           value={fields.email}
           onChange={edit("email")}
           error={fe(errors.email)}
+          autoComplete="email"
+          inputMode="email"
           maxLength={LIMITS.email}
           required
           placeholder={t("apply.form.email.placeholder", "jane@fund.com")}
@@ -80,6 +83,8 @@ export function ApplicationForm({ vacancy }: { vacancy?: VacancyContext }) {
           value={fields.portfolio}
           onChange={edit("portfolio")}
           error={fe(errors.portfolio)}
+          autoComplete="url"
+          inputMode="url"
           maxLength={LIMITS.portfolioUrl}
           placeholder={t("apply.form.portfolio.placeholder", "https://…")}
         />

@@ -21,6 +21,8 @@ export const DUR = {
   fast: 0.22,
   base: 0.45,
   slow: 0.7,
+  /** The one authored moment of a page. */
+  scene: 1.1,
 } as const;
 
 /** Pixels a revealing element travels. Small — the fade carries the effect. */
@@ -40,9 +42,6 @@ export const SETTLE_OPACITY = 0.6;
  * longer tail.
  */
 export const STAGGER = 0.07;
-
-/** Per-token delay inside a split headline — tighter than a card stagger. */
-export const STAGGER_TEXT = 0.045;
 
 /**
  * The viewport margin that triggers a scroll reveal: fire slightly *before* the

@@ -22,7 +22,7 @@ export function SubmitButton({
         if (sending) event.preventDefault();
       }}
       className={outlineButtonClass(
-        "w-full aria-disabled:opacity-60 lg:w-auto"
+        "w-full aria-disabled:pointer-events-none aria-disabled:opacity-60 lg:w-auto"
       )}
     >
       <span className="type-nav">{children}</span>

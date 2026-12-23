@@ -46,6 +46,7 @@ export function ContactForm() {
           value={fields.name}
           onChange={edit("name")}
           error={fe(errors.name)}
+          autoComplete="name"
           maxLength={LIMITS.name}
           required
           placeholder={t("form.name.placeholder", "Jane Doe")}
@@ -57,6 +58,8 @@ export function ContactForm() {
           value={fields.email}
           onChange={edit("email")}
           error={fe(errors.email)}
+          autoComplete="email"
+          inputMode="email"
           maxLength={LIMITS.email}
           required
           placeholder={t("contact.form.email.placeholder", "jane@example.com")}

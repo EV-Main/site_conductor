@@ -166,11 +166,13 @@ export function render(
   G: Bump[],
   mean: Mean,
   palette: Palette,
-  t: number
+  t: number,
+  /** 0 a flat plane … 1 the full surface. */
+  rise: number
 ) {
   let amax = 0;
   for (let k = 0; k < MODE_COUNT; k++) amax = Math.max(amax, G[k].a);
-  const scale = PEAK / Math.max(0.75, amax * 1.05);
+  const scale = (rise * PEAK) / Math.max(0.75, amax * 1.05);
   for (let k = 0; k < K; k++) {
     const b = G[k],
       iz = 1 / (2 * b.sz * b.sz);

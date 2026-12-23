@@ -1,6 +1,5 @@
 import type { Locale } from "@evinvest/i18n";
 
-import { AsOf } from "./as-of";
 import { Directions } from "./directions";
 import { Facts } from "./facts";
 import { Hero } from "./hero";
@@ -13,7 +12,6 @@ export function HomeView({ locale }: { locale: Locale }) {
   return (
     <>
       <Hero locale={locale} />
-      <AsOf locale={locale} />
       <Facts locale={locale} />
       <Thesis locale={locale} />
       <Directions locale={locale} />

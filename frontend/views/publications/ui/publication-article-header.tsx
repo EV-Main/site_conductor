@@ -9,7 +9,8 @@ import { translate } from "@/shared/config/i18n";
 import { cn } from "@/shared/lib/utils";
 import { FOCUS_RING } from "@/shared/ui/focus";
 
-import { kindLabel } from "../model/presentation";
+import { kindLabel, pdfHref } from "../model/presentation";
+import { PdfLink } from "./pdf-link";
 
 /**
  * The article's masthead: the way back, the kind, the dateline, and the byline
@@ -30,11 +31,14 @@ export function PublicationArticleHeader({
       <Link
         href={localePath(locale, "/publications")}
         className={cn(
-          "inline-flex min-h-11 items-center type-nav text-ink-mid hover:text-ink",
+          "inline-flex min-h-11 items-center gap-2.5 type-nav text-ink-mid hover:text-ink active:text-ink-soft",
           FOCUS_RING
         )}
       >
-        ← {t("publications.allPublications", "All publications")}
+        <span aria-hidden data-arrow="back">
+          ←
+        </span>
+        {t("publications.allPublications", "All publications")}
       </Link>
       <p className="type-label text-ink-soft">
         {kindLabel(publication.kind, t)}
@@ -45,14 +49,19 @@ export function PublicationArticleHeader({
           {formatPublicationDate(publication.date, "long", locale)}
         </time>
       </p>
-      <h1 className="w-full type-h1 break-words text-ink">{publication.title}</h1>
+      <h1 className="title-rise w-full type-h1 break-words text-ink">{publication.title}</h1>
       <p className="type-lead text-ink-mid">{publication.dek}</p>
-      {publication.author && (
-        <p className="w-full border-t border-border pt-4 type-caption text-ink-soft">
-          {publication.author}
-          {publication.role ? ` · ${publication.role}` : ""}
-        </p>
-      )}
+      <div className="flex w-full flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-border pt-2">
+        {publication.author && (
+          <p className="type-caption text-ink-soft">
+            {publication.author}
+            {publication.role ? ` · ${publication.role}` : ""}
+          </p>
+        )}
+        <PdfLink href={pdfHref(publication)}>
+          {t("publications.downloadWhitepaper", "Download PDF")}
+        </PdfLink>
+      </div>
     </header>
   );
 }

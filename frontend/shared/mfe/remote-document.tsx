@@ -1,59 +1,48 @@
-// Public host primitive for *document* microfrontends: remotes that are a
-// self-contained HTML document (the typst-built whitepaper / blog). It
-// composes the document into the page natively — no iframe: the host keeps its
-// chrome (Header/Footer) and scroll, and the content lives in the page.
+// Host primitive for *document* microfrontends: a self-contained static HTML
+// document (the typst-built whitepaper and research reports), composed into the
+// page without an iframe.
 //
-// - isolate=false (default): inject the document's <body> into the LIGHT DOM so
-//   host typography (prose) styles it. Any <style> the build carries (for
-//   standalone viewing of the raw file) is stripped — light-DOM means
-//   host-styled, and bare-tag doc CSS would reshape the whole host otherwise.
-//   Pure Server Component: SSR'd, zero JS, indexable.
-// - isolate=true: the document ships its own complete styles targeting bare tags —
-//   mount it in a shadow root (client island) so its CSS can't leak into the host.
+// The document's <body> goes into the LIGHT DOM and the host styles it
+// (`document-body` in redesign.css). The <style> a build carries, which is for
+// viewing the raw file, is stripped: its bare-tag rules would restyle the host.
+// A pure Server Component: the text is in the first response, with no client JS.
 //
-// Server Components by default; the shadow path is the only client island.
+// Trust boundary: the HTML is operator-controlled (in-repo typst builds that the
+// flake copies), so it is code, and nothing sanitizes it. If documents ever come
+// from users, sanitize here.
 
 import { type ReactNode } from "react";
 
 import { extractBodyInner } from "./doc-html";
 import { loadDocHtml } from "./doc-source";
-import { ShadowDocument } from "./shadow-document";
 
 export interface RemoteDocumentProps {
   /** Document URL — site-relative (read from public/) or absolute (a doc service). */
   src: string;
-  /** Shadow-isolate a self-styled doc. Default false (light DOM + host styles). */
-  isolate?: boolean;
   className?: string;
-  /** Shown while an isolated doc loads / if a doc can't be loaded. */
+  /** Shown if the document can't be loaded. */
   fallback?: ReactNode;
 }
 
 export async function RemoteDocument({
   src,
-  isolate = false,
   className,
   fallback = null,
 }: RemoteDocumentProps) {
-  if (isolate) {
-    return <ShadowDocument src={src} className={className} fallback={fallback} />;
-  }
-  // Light DOM, SSR. Trusted operator content (see ShadowDocument trust note).
   let inner: string;
   try {
     inner = extractBodyInner(await loadDocHtml(src))
       .replace(/<style[\s\S]*?<\/style>/gi, "")
-      // The compiled document carries its own <h1> (its title, set by the typst
-      // build). A light-DOM caller composes this into a page that already has
-      // one — PublicationArticleHeader's — so left alone the page shipped two.
-      // Downgrading to <h2> here keeps the document's own heading hierarchy
-      // intact (it still reads as a heading, one level under the page title)
-      // without touching the shadow-isolated path (the whitepaper), which has
-      // no host <h1> to collide with.
+      // The page around the document already has its one <h1>.
       .replace(/<h1\b/gi, "<h2")
-      .replace(/<\/h1>/gi, "</h2>");
+      .replace(/<\/h1>/gi, "</h2>")
+      // Without `alt` a screen reader reads out the data URI. The captions
+      // under the figures describe them.
+      .replace(/<img(?![^>]*\salt=)/gi, '<img alt=""');
   } catch {
     return <>{fallback}</>;
   }
-  return <div className={className} dangerouslySetInnerHTML={{ __html: inner }} />;
+  return (
+    <div className={className} dangerouslySetInnerHTML={{ __html: inner }} />
+  );
 }

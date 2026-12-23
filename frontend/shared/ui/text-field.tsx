@@ -1,12 +1,13 @@
 "use client";
 
-import { type ChangeEvent, useId } from "react";
+import { type ChangeEvent, type HTMLAttributes, useId } from "react";
 import { INPUT_CLASS, INPUT_UNDERLINE_CLASS } from "./control";
 
 const VARIANTS = {
   box: { label: "mb-1.5 block type-label text-ink-mid", input: INPUT_CLASS },
   underline: {
-    label: "mb-2 block type-label text-ink-soft",
+    label:
+      "mb-2 block type-label text-ink-soft transition-colors group-focus-within:text-ink",
     input: INPUT_UNDERLINE_CLASS,
   },
 };
@@ -23,6 +24,8 @@ interface TextFieldProps {
   type?: string;
   required?: boolean;
   placeholder?: string;
+  autoComplete?: string;
+  inputMode?: HTMLAttributes<HTMLInputElement>["inputMode"];
 }
 
 /**
@@ -41,9 +44,15 @@ export function TextField({
   type = "text",
   required,
   placeholder,
+  autoComplete,
+  inputMode,
 }: TextFieldProps) {
-  const errorId = useId();
+  const id = useId();
+  const errorId = `${id}-error`;
   const shared = {
+    id,
+    autoComplete,
+    inputMode,
     value,
     required,
     maxLength,
@@ -55,8 +64,11 @@ export function TextField({
     "aria-describedby": error ? errorId : undefined,
   };
   return (
-    <label className="block">
-      <span className={VARIANTS[variant].label}>{label}</span>
+    // The error is outside the label, or it would become part of the name.
+    <div className="group">
+      <label htmlFor={id} className={VARIANTS[variant].label}>
+        {label}
+      </label>
       {rows ? (
         <textarea rows={rows} {...shared} />
       ) : (
@@ -66,11 +78,11 @@ export function TextField({
         <p
           id={errorId}
           role="alert"
-          className="mt-1.5 type-caption text-accent-error"
+          className="mt-1.5 animate-in type-caption text-accent-error duration-200 fade-in-0"
         >
           {error}
         </p>
       )}
-    </label>
+    </div>
   );
 }

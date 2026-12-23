@@ -2,7 +2,7 @@ import { Container } from "@evinvest/uikit";
 import type { Locale } from "@evinvest/i18n";
 
 import { translate } from "@/shared/config/i18n";
-import { CountUp, Stagger, StaggerItem } from "@/shared/ui/motion";
+import { CountUp } from "@/shared/ui/motion";
 
 export function Facts({ locale }: { locale: Locale }) {
   const t = translate(locale);
@@ -31,11 +31,10 @@ export function Facts({ locale }: { locale: Locale }) {
   // The figure size waits for 1440: below it a long value ("Vermietung") runs
   // into the next column.
   return (
-    <Container className="pt-8 pb-10 lg:pt-10">
-      <Stagger>
+    <Container className="pb-10">
         <dl className="border-t border-border lg:grid lg:grid-cols-4 lg:border-b">
           {facts.map(fact => (
-            <StaggerItem
+            <div
               key={fact.label}
               className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 border-b border-border py-3.5 lg:flex-col lg:flex-nowrap lg:justify-start lg:border-b-0 lg:border-l lg:py-7 lg:pr-6 lg:pl-8 lg:first:border-l-0 lg:first:pl-0"
             >
@@ -44,11 +43,10 @@ export function Facts({ locale }: { locale: Locale }) {
               <dd className="hidden type-caption text-ink-soft lg:block">
                 {fact.note}
               </dd>
-            </StaggerItem>
+            </div>
           ))}
         </dl>
-      </Stagger>
-      <div className="pt-3 type-caption text-ink-soft lg:pt-4">
+      <div className="flex flex-col gap-1.5 pt-4 type-caption text-ink-soft">
         <p>
           {t(
             "home.facts.footnote.fund",
