@@ -167,26 +167,6 @@
     "en": "Skip to content",
     "t": "Chuyển đến nội dung"
   },
-  "comingSoon.evNote": {
-    "en": "expected value",
-    "t": "giá trị kỳ vọng"
-  },
-  "comingSoon.link.estate": {
-    "en": "real-estate fund",
-    "t": "quỹ bất động sản"
-  },
-  "comingSoon.link.github": {
-    "en": "source code",
-    "t": "mã nguồn"
-  },
-  "comingSoon.link.label": {
-    "en": "EV projects",
-    "t": "Các dự án EV"
-  },
-  "comingSoon.link.sa": {
-    "en": "operations panel",
-    "t": "bảng điều hành"
-  },
   "contact.channel.general": {
     "en": "Email",
     "t": "Email"
@@ -455,6 +435,366 @@
     "en": "Aligned upside",
     "t": "Lợi ích song hành"
   },
+  "home.asOf.date": {
+    "en": "As of 18 Sep 2026",
+    "t": "Tính đến ngày 18/09/2026"
+  },
+  "home.directions.estate.body": {
+    "en": "Coastal land and operating rental estates in one district, bought and run by people who live there.",
+    "t": "Đất ven biển và các khu cho thuê đang vận hành trong cùng một địa bàn, do chính những người sống tại đó mua và điều hành."
+  },
+  "home.directions.estate.eyebrow": {
+    "en": "01 — Real estate",
+    "t": "01 — Bất động sản"
+  },
+  "home.directions.estate.place": {
+    "en": "Quy Nhon.",
+    "t": "Quy Nhơn."
+  },
+  "home.directions.estate.title": {
+    "en": "Coastal rentals,",
+    "t": "Cho thuê ven biển,"
+  },
+  "home.directions.eyebrow": {
+    "en": "Directions",
+    "t": "Hướng đầu tư"
+  },
+  "home.directions.label": {
+    "en": "Fund directions",
+    "t": "Các hướng đầu tư của quỹ"
+  },
+  "home.directions.next": {
+    "en": "Next direction",
+    "t": "Hướng tiếp theo"
+  },
+  "home.directions.previous": {
+    "en": "Previous direction",
+    "t": "Hướng trước"
+  },
+  "home.directions.title": {
+    "en": "Where the capital goes.",
+    "t": "Vốn đi về đâu."
+  },
+  "home.directions.trading.body": {
+    "en": "A second, liquid sleeve of the fund; details to follow.",
+    "t": "Một mảng thứ hai, có tính thanh khoản, của quỹ; chi tiết sẽ công bố sau."
+  },
+  "home.directions.trading.eyebrow": {
+    "en": "02 — Trading",
+    "t": "02 — Giao dịch"
+  },
+  "home.directions.trading.title": {
+    "en": "Trading.",
+    "t": "Giao dịch."
+  },
+  "home.facts.closing.label": {
+    "en": "Closing at",
+    "t": "Đóng quỹ tại"
+  },
+  "home.facts.closing.note": {
+    "en": "Hard cap",
+    "t": "Mức trần cứng"
+  },
+  "home.facts.footnote.fund": {
+    "en": "[1] Coastal rental real estate in Quy Nhon, Gia Lai, alongside a trading book. We follow the China+1 capital flow into Vietnam’s central coast and underwrite every asset on the ground.",
+    "t": "[1] Bất động sản cho thuê ven biển tại Quy Nhơn, Gia Lai, cùng một danh mục giao dịch. Chúng tôi đi theo dòng vốn China+1 vào duyên hải miền Trung Việt Nam và thẩm định từng tài sản tại chỗ."
+  },
+  "home.facts.footnote.irr": {
+    "en": "[2] The target IRR is an objective, not a forecast or guarantee. Investing involves risk, including loss of capital.",
+    "t": "[2] IRR mục tiêu là mục tiêu, không phải dự báo hay cam kết. Đầu tư có rủi ro, bao gồm mất vốn."
+  },
+  "home.facts.irr.label": {
+    "en": "Target IRR",
+    "t": "IRR mục tiêu"
+  },
+  "home.facts.irr.note": {
+    "en": "Target, not a forecast [2]",
+    "t": "Mục tiêu, không phải dự báo [2]"
+  },
+  "home.facts.location.label": {
+    "en": "Location",
+    "t": "Địa điểm"
+  },
+  "home.facts.location.note": {
+    "en": "Gia Lai, Vietnam",
+    "t": "Gia Lai, Việt Nam"
+  },
+  "home.facts.location.value": {
+    "en": "Quy Nhon",
+    "t": "Quy Nhơn"
+  },
+  "home.facts.strategy.label": {
+    "en": "Strategy",
+    "t": "Chiến lược"
+  },
+  "home.facts.strategy.note": {
+    "en": "Coastal residential & hospitality",
+    "t": "Nhà ở và lưu trú ven biển"
+  },
+  "home.facts.strategy.value": {
+    "en": "Rentals",
+    "t": "Cho thuê"
+  },
+  "home.hero.evNote": {
+    "en": "expected value",
+    "t": "giá trị kỳ vọng"
+  },
+  "home.hero.headline.rest": {
+    "en": "value,",
+    "t": "kỳ vọng,"
+  },
+  "home.hero.headline.second": {
+    "en": "on the ground.",
+    "t": "ngay tại chỗ."
+  },
+  "home.hero.headline.strong": {
+    "en": "Expected",
+    "t": "Giá trị"
+  },
+  "home.hero.lead": {
+    "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate",
+    "t": "Expected Value Investment là quỹ đặt tại Quy Nhơn, đầu tư vào bất động sản ven biển Việt Nam"
+  },
+  "home.hero.methodology": {
+    "en": "Illustrative — a simulated probability surface, not fund performance.",
+    "t": "Minh họa — bề mặt xác suất mô phỏng, không phải hiệu quả hoạt động của quỹ."
+  },
+  "home.hero.whitepaper": {
+    "en": "Read the whitepaper",
+    "t": "Đọc sách trắng"
+  },
+  "home.leadership.eyebrow": {
+    "en": "Leadership",
+    "t": "Ban lãnh đạo"
+  },
+  "home.leadership.link": {
+    "en": "Meet the team",
+    "t": "Gặp gỡ đội ngũ"
+  },
+  "home.leadership.title.first": {
+    "en": "Accountable",
+    "t": "Chịu trách nhiệm"
+  },
+  "home.leadership.title.second": {
+    "en": "for the fund.",
+    "t": "về quỹ."
+  },
+  "home.research.all": {
+    "en": "All publications",
+    "t": "Tất cả ấn phẩm"
+  },
+  "home.research.eyebrow": {
+    "en": "Research",
+    "t": "Nghiên cứu"
+  },
+  "home.research.kind": {
+    "en": "Research",
+    "t": "Nghiên cứu"
+  },
+  "home.research.minutes": {
+    "en": "min read",
+    "t": "phút đọc"
+  },
+  "home.research.pages": {
+    "en": "pp",
+    "t": "trang"
+  },
+  "home.research.title": {
+    "en": "From the research desk.",
+    "t": "Từ bộ phận nghiên cứu."
+  },
+  "home.showcase.body": {
+    "en": "The cabinet is where the fund reports to you: what you hold, how it has been valued, where you stand on verification. These are its actual screens, with demo data.",
+    "t": "Trang nhà đầu tư là nơi quỹ báo cáo với bạn: bạn đang nắm giữ gì, được định giá ra sao, bạn đang ở bước xác minh nào. Đây là màn hình thật, với dữ liệu minh họa."
+  },
+  "home.showcase.caption": {
+    "en": "Cabinet home, live screen, demo data.",
+    "t": "Trang chủ nhà đầu tư, màn hình thật, dữ liệu minh họa."
+  },
+  "home.showcase.eyebrow": {
+    "en": "Inside the cabinet",
+    "t": "Bên trong trang nhà đầu tư"
+  },
+  "home.showcase.image": {
+    "en": "Cabinet home: portfolio value and NAV, demo data",
+    "t": "Trang chủ nhà đầu tư: giá trị danh mục và NAV, dữ liệu minh họa"
+  },
+  "home.showcase.stack": {
+    "en": "What your money runs on",
+    "t": "Tiền của bạn vận hành trên nền tảng nào"
+  },
+  "home.showcase.step.follow": {
+    "en": "Follow NAV, reports and payouts in the cabinet.",
+    "t": "Theo dõi NAV, báo cáo và chi trả trong trang nhà đầu tư."
+  },
+  "home.showcase.step.signIn": {
+    "en": "Sign in with Google and verify your identity.",
+    "t": "Đăng nhập bằng Google và xác minh danh tính."
+  },
+  "home.showcase.step.subscribe": {
+    "en": "Subscribe to allocation units at the posted NAV.",
+    "t": "Đăng ký mua đơn vị quỹ theo NAV đã công bố."
+  },
+  "home.showcase.title.first": {
+    "en": "Your investment,",
+    "t": "Khoản đầu tư của bạn,"
+  },
+  "home.showcase.title.second": {
+    "en": "in full view.",
+    "t": "hiện rõ toàn bộ."
+  },
+  "home.thesis.body": {
+    "en": "China+1 moves supply chains — and the people who run them — into Vietnam. The primary markets are priced and constrained; coastal secondary cities are absorbing the capital they can no longer place.",
+    "t": "China+1 đưa chuỗi cung ứng — và những người vận hành chúng — vào Việt Nam. Các thị trường chính đã đắt và chật; những thành phố ven biển hạng hai đang hấp thụ dòng vốn không còn chỗ ở đó."
+  },
+  "home.thesis.district": {
+    "en": "Quy Nhon is one of those cities, and it is where we live and underwrite. We buy land and operating estates in one district, and we rent them.",
+    "t": "Quy Nhơn là một trong những thành phố ấy, và là nơi chúng tôi sống và thẩm định. Chúng tôi mua đất và các khu đang vận hành trong cùng một địa bàn, rồi cho thuê."
+  },
+  "home.thesis.eyebrow": {
+    "en": "Thesis",
+    "t": "Luận điểm"
+  },
+  "home.thesis.title": {
+    "en": "Capital leaving China is landing on Vietnam’s coast.",
+    "t": "Vốn rời Trung Quốc đang đổ về duyên hải Việt Nam."
+  },
+  "home.tour.close": {
+    "en": "Close",
+    "t": "Đóng"
+  },
+  "home.tour.code": {
+    "en": "Built in the open — see the code",
+    "t": "Phát triển công khai — xem mã nguồn"
+  },
+  "home.tour.custody.body": {
+    "en": "You deposit USDT to your own address. Wallet keys are managed through Turnkey rather than kept on our servers.",
+    "t": "Bạn nạp USDT vào địa chỉ của riêng mình. Khóa ví được quản lý qua Turnkey, không lưu trên máy chủ của chúng tôi."
+  },
+  "home.tour.custody.short": {
+    "en": "Deposit & custody",
+    "t": "Nạp tiền và lưu ký"
+  },
+  "home.tour.custody.title": {
+    "en": "Deposit & custody.",
+    "t": "Nạp tiền và lưu ký."
+  },
+  "home.tour.custody.why": {
+    "en": "Key management in secure enclaves, with policies on who can move funds.",
+    "t": "Quản lý khóa trong vùng bảo mật, kèm chính sách về người được phép chuyển tiền."
+  },
+  "home.tour.custody.whyTitle": {
+    "en": "Why Turnkey",
+    "t": "Vì sao chọn Turnkey"
+  },
+  "home.tour.heading": {
+    "en": "Inside the cabinet — how your money moves",
+    "t": "Bên trong trang nhà đầu tư — dòng tiền của bạn"
+  },
+  "home.tour.ledger.body": {
+    "en": "Your deposits, subscriptions and redemptions are recorded in a ledger, and your balance follows from it.",
+    "t": "Các khoản nạp, đăng ký mua và mua lại được ghi vào sổ cái, và số dư của bạn được tính từ đó."
+  },
+  "home.tour.ledger.short": {
+    "en": "Balance & ledger",
+    "t": "Số dư và sổ cái"
+  },
+  "home.tour.ledger.title": {
+    "en": "Balance & ledger.",
+    "t": "Số dư và sổ cái."
+  },
+  "home.tour.ledger.why": {
+    "en": "A database built for double-entry accounting.",
+    "t": "Cơ sở dữ liệu được xây dựng cho kế toán bút toán kép."
+  },
+  "home.tour.ledger.whyTitle": {
+    "en": "Why TigerBeetle",
+    "t": "Vì sao chọn TigerBeetle"
+  },
+  "home.tour.next": {
+    "en": "Next",
+    "t": "Tiếp theo"
+  },
+  "home.tour.open": {
+    "en": "Explore the cabinet",
+    "t": "Khám phá trang nhà đầu tư"
+  },
+  "home.tour.previous": {
+    "en": "Previous",
+    "t": "Trước"
+  },
+  "home.tour.screen": {
+    "en": "Cabinet screen, demo data",
+    "t": "Màn hình trang nhà đầu tư, dữ liệu minh họa"
+  },
+  "home.tour.signIn.body": {
+    "en": "You sign in with your Google account. We never hold a password for you.",
+    "t": "Bạn đăng nhập bằng tài khoản Google. Chúng tôi không bao giờ giữ mật khẩu của bạn."
+  },
+  "home.tour.signIn.short": {
+    "en": "Sign in",
+    "t": "Đăng nhập"
+  },
+  "home.tour.signIn.title": {
+    "en": "Sign in.",
+    "t": "Đăng nhập."
+  },
+  "home.tour.signIn.why": {
+    "en": "Account security, two-step verification and recovery stay with Google.",
+    "t": "Bảo mật tài khoản, xác minh hai bước và khôi phục vẫn do Google đảm nhiệm."
+  },
+  "home.tour.signIn.whyTitle": {
+    "en": "Why Google",
+    "t": "Vì sao chọn Google"
+  },
+  "home.tour.step": {
+    "en": "Step",
+    "t": "Bước"
+  },
+  "home.tour.subscribe.body": {
+    "en": "A subscription buys allocation units at the net asset value posted in the cabinet.",
+    "t": "Đăng ký mua là mua đơn vị quỹ theo giá trị tài sản ròng công bố trong trang nhà đầu tư."
+  },
+  "home.tour.subscribe.short": {
+    "en": "Subscribe",
+    "t": "Đăng ký mua"
+  },
+  "home.tour.subscribe.title": {
+    "en": "Subscribe.",
+    "t": "Đăng ký mua."
+  },
+  "home.tour.subscribe.why": {
+    "en": "Redemptions are made at NAV and are queued. No date or price is guaranteed.",
+    "t": "Việc mua lại thực hiện theo NAV và được xếp hàng chờ. Không cam kết thời điểm hay giá."
+  },
+  "home.tour.subscribe.whyTitle": {
+    "en": "Redemptions",
+    "t": "Mua lại"
+  },
+  "home.tour.tooling": {
+    "en": "Internal tooling, not part of your money path: Sentry (errors), PostHog (product analytics).",
+    "t": "Công cụ nội bộ, không nằm trên đường đi của tiền: Sentry (lỗi), PostHog (phân tích sản phẩm)."
+  },
+  "home.tour.verify.body": {
+    "en": "Before you can deposit, withdraw or subscribe, your identity is verified by Didit.",
+    "t": "Trước khi nạp, rút hoặc đăng ký mua, danh tính của bạn được Didit xác minh."
+  },
+  "home.tour.verify.short": {
+    "en": "Verify identity",
+    "t": "Xác minh danh tính"
+  },
+  "home.tour.verify.title": {
+    "en": "Verify identity.",
+    "t": "Xác minh danh tính."
+  },
+  "home.tour.verify.why": {
+    "en": "Didit holds your identity documents. We keep the result of the check.",
+    "t": "Didit lưu giữ giấy tờ tùy thân của bạn. Chúng tôi lưu kết quả kiểm tra."
+  },
+  "home.tour.verify.whyTitle": {
+    "en": "Why Didit",
+    "t": "Vì sao chọn Didit"
+  },
   "legal.contactUs": {
     "en": "Contact us",
     "t": "Liên hệ với chúng tôi"
@@ -619,14 +959,6 @@
     "en": "Identity verification",
     "t": "Xác minh danh tính"
   },
-  "meta.comingSoon.description": {
-    "en": "the new site is on its way.",
-    "t": "trang web mới sắp ra mắt."
-  },
-  "meta.comingSoon.title": {
-    "en": "Expected value, arriving soon",
-    "t": "Expected value — sắp ra mắt"
-  },
   "meta.contact.description": {
     "en": "Get in touch with EV Investment — hiring, investment, and our coastal developments in Quy Nhơn, Vietnam.",
     "t": "Liên hệ với EV Investment — tuyển dụng, đầu tư và các dự án ven biển của chúng tôi tại Quy Nhơn, Việt Nam."
@@ -644,12 +976,12 @@
     "t": "Tuyển dụng"
   },
   "meta.home.description": {
-    "en": "Through Vietnam, with Quy-Nhon based fund, - we have direct pulse on Real Estate and tourist flows. Follow the money.",
-    "t": "Thông qua Việt Nam, với quỹ đặt tại Quy Nhơn — chúng tôi nắm mạch trực tiếp của bất động sản và dòng khách du lịch. Lần theo dòng tiền."
+    "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate.",
+    "t": "Expected Value Investment là quỹ đặt tại Quy Nhơn, đầu tư vào bất động sản ven biển Việt Nam."
   },
-  "meta.home.tagline": {
-    "en": "Invest in China+1 narrative",
-    "t": "Đầu tư vào câu chuyện Trung Quốc+1"
+  "meta.home.title": {
+    "en": "Coastal real estate in Quy Nhon, Vietnam",
+    "t": "Bất động sản ven biển tại Quy Nhơn, Việt Nam"
   },
   "meta.privacy.description": {
     "en": "What personal data EV Investment collects, why, who processes it, and your rights over it.",

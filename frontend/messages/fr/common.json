@@ -167,26 +167,6 @@
     "en": "Skip to content",
     "t": "Aller au contenu"
   },
-  "comingSoon.evNote": {
-    "en": "expected value",
-    "t": "valeur attendue"
-  },
-  "comingSoon.link.estate": {
-    "en": "real-estate fund",
-    "t": "fonds immobilier"
-  },
-  "comingSoon.link.github": {
-    "en": "source code",
-    "t": "code source"
-  },
-  "comingSoon.link.label": {
-    "en": "EV projects",
-    "t": "Projets EV"
-  },
-  "comingSoon.link.sa": {
-    "en": "operations panel",
-    "t": "panneau d’exploitation"
-  },
   "contact.channel.general": {
     "en": "Email",
     "t": "E-mail"
@@ -455,6 +435,366 @@
     "en": "Aligned upside",
     "t": "Intérêts alignés"
   },
+  "home.asOf.date": {
+    "en": "As of 18 Sep 2026",
+    "t": "Au 18 septembre 2026"
+  },
+  "home.directions.estate.body": {
+    "en": "Coastal land and operating rental estates in one district, bought and run by people who live there.",
+    "t": "Terrains côtiers et domaines locatifs en exploitation dans un même district, achetés et gérés par des personnes qui y vivent."
+  },
+  "home.directions.estate.eyebrow": {
+    "en": "01 — Real estate",
+    "t": "01 — Immobilier"
+  },
+  "home.directions.estate.place": {
+    "en": "Quy Nhon.",
+    "t": "Quy Nhon."
+  },
+  "home.directions.estate.title": {
+    "en": "Coastal rentals,",
+    "t": "Location sur la côte,"
+  },
+  "home.directions.eyebrow": {
+    "en": "Directions",
+    "t": "Axes"
+  },
+  "home.directions.label": {
+    "en": "Fund directions",
+    "t": "Axes du fonds"
+  },
+  "home.directions.next": {
+    "en": "Next direction",
+    "t": "Axe suivant"
+  },
+  "home.directions.previous": {
+    "en": "Previous direction",
+    "t": "Axe précédent"
+  },
+  "home.directions.title": {
+    "en": "Where the capital goes.",
+    "t": "Où va le capital."
+  },
+  "home.directions.trading.body": {
+    "en": "A second, liquid sleeve of the fund; details to follow.",
+    "t": "Un second volet, liquide, du fonds ; détails à venir."
+  },
+  "home.directions.trading.eyebrow": {
+    "en": "02 — Trading",
+    "t": "02 — Trading"
+  },
+  "home.directions.trading.title": {
+    "en": "Trading.",
+    "t": "Trading."
+  },
+  "home.facts.closing.label": {
+    "en": "Closing at",
+    "t": "Clôture à"
+  },
+  "home.facts.closing.note": {
+    "en": "Hard cap",
+    "t": "Plafond ferme"
+  },
+  "home.facts.footnote.fund": {
+    "en": "[1] Coastal rental real estate in Quy Nhon, Gia Lai, alongside a trading book. We follow the China+1 capital flow into Vietnam’s central coast and underwrite every asset on the ground.",
+    "t": "[1] Immobilier locatif côtier à Quy Nhon, Gia Lai, avec un portefeuille de trading. Nous suivons le flux de capitaux China+1 vers la côte centrale du Vietnam et analysons chaque actif sur place."
+  },
+  "home.facts.footnote.irr": {
+    "en": "[2] The target IRR is an objective, not a forecast or guarantee. Investing involves risk, including loss of capital.",
+    "t": "[2] Le TRI cible est un objectif, ni une prévision ni une garantie. Investir comporte des risques, y compris la perte en capital."
+  },
+  "home.facts.irr.label": {
+    "en": "Target IRR",
+    "t": "TRI cible"
+  },
+  "home.facts.irr.note": {
+    "en": "Target, not a forecast [2]",
+    "t": "Un objectif, pas une prévision [2]"
+  },
+  "home.facts.location.label": {
+    "en": "Location",
+    "t": "Lieu"
+  },
+  "home.facts.location.note": {
+    "en": "Gia Lai, Vietnam",
+    "t": "Gia Lai, Vietnam"
+  },
+  "home.facts.location.value": {
+    "en": "Quy Nhon",
+    "t": "Quy Nhon"
+  },
+  "home.facts.strategy.label": {
+    "en": "Strategy",
+    "t": "Stratégie"
+  },
+  "home.facts.strategy.note": {
+    "en": "Coastal residential & hospitality",
+    "t": "Résidentiel et hôtellerie sur la côte"
+  },
+  "home.facts.strategy.value": {
+    "en": "Rentals",
+    "t": "Locatif"
+  },
+  "home.hero.evNote": {
+    "en": "expected value",
+    "t": "espérance mathématique"
+  },
+  "home.hero.headline.rest": {
+    "en": "value,",
+    "t": "attendue,"
+  },
+  "home.hero.headline.second": {
+    "en": "on the ground.",
+    "t": "sur le terrain."
+  },
+  "home.hero.headline.strong": {
+    "en": "Expected",
+    "t": "Valeur"
+  },
+  "home.hero.lead": {
+    "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate",
+    "t": "Expected Value Investment est un fonds basé à Quy Nhon, consacré à l’immobilier côtier du Vietnam"
+  },
+  "home.hero.methodology": {
+    "en": "Illustrative — a simulated probability surface, not fund performance.",
+    "t": "Illustration — une surface de probabilité simulée, pas la performance du fonds."
+  },
+  "home.hero.whitepaper": {
+    "en": "Read the whitepaper",
+    "t": "Lire le livre blanc"
+  },
+  "home.leadership.eyebrow": {
+    "en": "Leadership",
+    "t": "Direction"
+  },
+  "home.leadership.link": {
+    "en": "Meet the team",
+    "t": "Découvrir l’équipe"
+  },
+  "home.leadership.title.first": {
+    "en": "Accountable",
+    "t": "Responsables"
+  },
+  "home.leadership.title.second": {
+    "en": "for the fund.",
+    "t": "du fonds."
+  },
+  "home.research.all": {
+    "en": "All publications",
+    "t": "Toutes les publications"
+  },
+  "home.research.eyebrow": {
+    "en": "Research",
+    "t": "Recherche"
+  },
+  "home.research.kind": {
+    "en": "Research",
+    "t": "Recherche"
+  },
+  "home.research.minutes": {
+    "en": "min read",
+    "t": "min de lecture"
+  },
+  "home.research.pages": {
+    "en": "pp",
+    "t": "p."
+  },
+  "home.research.title": {
+    "en": "From the research desk.",
+    "t": "Du bureau de recherche."
+  },
+  "home.showcase.body": {
+    "en": "The cabinet is where the fund reports to you: what you hold, how it has been valued, where you stand on verification. These are its actual screens, with demo data.",
+    "t": "L’espace investisseur est l’endroit où le fonds vous rend compte : ce que vous détenez, comment cela a été évalué, où en est votre vérification. Voici ses vrais écrans, avec des données de démonstration."
+  },
+  "home.showcase.caption": {
+    "en": "Cabinet home, live screen, demo data.",
+    "t": "Accueil de l’espace investisseur, écran réel, données de démonstration."
+  },
+  "home.showcase.eyebrow": {
+    "en": "Inside the cabinet",
+    "t": "Dans l’espace investisseur"
+  },
+  "home.showcase.image": {
+    "en": "Cabinet home: portfolio value and NAV, demo data",
+    "t": "Accueil de l’espace investisseur : valeur du portefeuille et VNI, données de démonstration"
+  },
+  "home.showcase.stack": {
+    "en": "What your money runs on",
+    "t": "Ce qui fait fonctionner votre argent"
+  },
+  "home.showcase.step.follow": {
+    "en": "Follow NAV, reports and payouts in the cabinet.",
+    "t": "Suivez la VNI, les rapports et les versements dans votre espace."
+  },
+  "home.showcase.step.signIn": {
+    "en": "Sign in with Google and verify your identity.",
+    "t": "Connectez-vous avec Google et vérifiez votre identité."
+  },
+  "home.showcase.step.subscribe": {
+    "en": "Subscribe to allocation units at the posted NAV.",
+    "t": "Souscrivez des parts à la VNI affichée."
+  },
+  "home.showcase.title.first": {
+    "en": "Your investment,",
+    "t": "Votre investissement,"
+  },
+  "home.showcase.title.second": {
+    "en": "in full view.",
+    "t": "en toute visibilité."
+  },
+  "home.thesis.body": {
+    "en": "China+1 moves supply chains — and the people who run them — into Vietnam. The primary markets are priced and constrained; coastal secondary cities are absorbing the capital they can no longer place.",
+    "t": "La stratégie China+1 déplace les chaînes d’approvisionnement — et ceux qui les dirigent — vers le Vietnam. Les grands marchés sont chers et contraints ; les villes côtières secondaires absorbent le capital qu’ils ne peuvent plus placer."
+  },
+  "home.thesis.district": {
+    "en": "Quy Nhon is one of those cities, and it is where we live and underwrite. We buy land and operating estates in one district, and we rent them.",
+    "t": "Quy Nhon est l’une de ces villes, et c’est là que nous vivons et analysons. Nous achetons des terrains et des domaines en exploitation dans un même district, et nous les louons."
+  },
+  "home.thesis.eyebrow": {
+    "en": "Thesis",
+    "t": "Thèse"
+  },
+  "home.thesis.title": {
+    "en": "Capital leaving China is landing on Vietnam’s coast.",
+    "t": "Le capital qui quitte la Chine arrive sur la côte du Vietnam."
+  },
+  "home.tour.close": {
+    "en": "Close",
+    "t": "Fermer"
+  },
+  "home.tour.code": {
+    "en": "Built in the open — see the code",
+    "t": "Développé à découvert — voir le code"
+  },
+  "home.tour.custody.body": {
+    "en": "You deposit USDT to your own address. Wallet keys are managed through Turnkey rather than kept on our servers.",
+    "t": "Vous déposez des USDT sur votre propre adresse. Les clés du portefeuille sont gérées via Turnkey et non conservées sur nos serveurs."
+  },
+  "home.tour.custody.short": {
+    "en": "Deposit & custody",
+    "t": "Dépôt et conservation"
+  },
+  "home.tour.custody.title": {
+    "en": "Deposit & custody.",
+    "t": "Dépôt et conservation."
+  },
+  "home.tour.custody.why": {
+    "en": "Key management in secure enclaves, with policies on who can move funds.",
+    "t": "Gestion des clés dans des enclaves sécurisées, avec des règles sur qui peut déplacer les fonds."
+  },
+  "home.tour.custody.whyTitle": {
+    "en": "Why Turnkey",
+    "t": "Pourquoi Turnkey"
+  },
+  "home.tour.heading": {
+    "en": "Inside the cabinet — how your money moves",
+    "t": "Dans l’espace investisseur — le parcours de votre argent"
+  },
+  "home.tour.ledger.body": {
+    "en": "Your deposits, subscriptions and redemptions are recorded in a ledger, and your balance follows from it.",
+    "t": "Vos dépôts, souscriptions et rachats sont inscrits dans un registre, dont découle votre solde."
+  },
+  "home.tour.ledger.short": {
+    "en": "Balance & ledger",
+    "t": "Solde et registre"
+  },
+  "home.tour.ledger.title": {
+    "en": "Balance & ledger.",
+    "t": "Solde et registre."
+  },
+  "home.tour.ledger.why": {
+    "en": "A database built for double-entry accounting.",
+    "t": "Une base de données conçue pour la comptabilité en partie double."
+  },
+  "home.tour.ledger.whyTitle": {
+    "en": "Why TigerBeetle",
+    "t": "Pourquoi TigerBeetle"
+  },
+  "home.tour.next": {
+    "en": "Next",
+    "t": "Suivant"
+  },
+  "home.tour.open": {
+    "en": "Explore the cabinet",
+    "t": "Explorer l’espace investisseur"
+  },
+  "home.tour.previous": {
+    "en": "Previous",
+    "t": "Précédent"
+  },
+  "home.tour.screen": {
+    "en": "Cabinet screen, demo data",
+    "t": "Écran de l’espace investisseur, données de démonstration"
+  },
+  "home.tour.signIn.body": {
+    "en": "You sign in with your Google account. We never hold a password for you.",
+    "t": "Vous vous connectez avec votre compte Google. Nous ne détenons jamais de mot de passe pour vous."
+  },
+  "home.tour.signIn.short": {
+    "en": "Sign in",
+    "t": "Connexion"
+  },
+  "home.tour.signIn.title": {
+    "en": "Sign in.",
+    "t": "Connexion."
+  },
+  "home.tour.signIn.why": {
+    "en": "Account security, two-step verification and recovery stay with Google.",
+    "t": "La sécurité du compte, la validation en deux étapes et la récupération restent chez Google."
+  },
+  "home.tour.signIn.whyTitle": {
+    "en": "Why Google",
+    "t": "Pourquoi Google"
+  },
+  "home.tour.step": {
+    "en": "Step",
+    "t": "Étape"
+  },
+  "home.tour.subscribe.body": {
+    "en": "A subscription buys allocation units at the net asset value posted in the cabinet.",
+    "t": "Une souscription achète des parts à la valeur nette d’inventaire affichée dans l’espace investisseur."
+  },
+  "home.tour.subscribe.short": {
+    "en": "Subscribe",
+    "t": "Souscription"
+  },
+  "home.tour.subscribe.title": {
+    "en": "Subscribe.",
+    "t": "Souscription."
+  },
+  "home.tour.subscribe.why": {
+    "en": "Redemptions are made at NAV and are queued. No date or price is guaranteed.",
+    "t": "Les rachats se font à la VNI et sont mis en file d’attente. Ni date ni prix ne sont garantis."
+  },
+  "home.tour.subscribe.whyTitle": {
+    "en": "Redemptions",
+    "t": "Rachats"
+  },
+  "home.tour.tooling": {
+    "en": "Internal tooling, not part of your money path: Sentry (errors), PostHog (product analytics).",
+    "t": "Outils internes, hors du circuit de votre argent : Sentry (erreurs), PostHog (analyse produit)."
+  },
+  "home.tour.verify.body": {
+    "en": "Before you can deposit, withdraw or subscribe, your identity is verified by Didit.",
+    "t": "Avant de déposer, retirer ou souscrire, votre identité est vérifiée par Didit."
+  },
+  "home.tour.verify.short": {
+    "en": "Verify identity",
+    "t": "Vérification d’identité"
+  },
+  "home.tour.verify.title": {
+    "en": "Verify identity.",
+    "t": "Vérification d’identité."
+  },
+  "home.tour.verify.why": {
+    "en": "Didit holds your identity documents. We keep the result of the check.",
+    "t": "Didit conserve vos pièces d’identité. Nous gardons le résultat du contrôle."
+  },
+  "home.tour.verify.whyTitle": {
+    "en": "Why Didit",
+    "t": "Pourquoi Didit"
+  },
   "legal.contactUs": {
     "en": "Contact us",
     "t": "Contactez-nous"
@@ -619,14 +959,6 @@
     "en": "Identity verification",
     "t": "Vérification d’identité"
   },
-  "meta.comingSoon.description": {
-    "en": "the new site is on its way.",
-    "t": "le nouveau site arrive bientôt."
-  },
-  "meta.comingSoon.title": {
-    "en": "Expected value, arriving soon",
-    "t": "Expected value — bientôt"
-  },
   "meta.contact.description": {
     "en": "Get in touch with EV Investment — hiring, investment, and our coastal developments in Quy Nhơn, Vietnam.",
     "t": "Contactez EV Investment — recrutement, investissement et nos projets côtiers à Quy Nhơn, Vietnam."
@@ -644,12 +976,12 @@
     "t": "Recrutement"
   },
   "meta.home.description": {
-    "en": "Through Vietnam, with Quy-Nhon based fund, - we have direct pulse on Real Estate and tourist flows. Follow the money.",
-    "t": "Par le Vietnam, avec un fonds basé à Quy Nhon — nous avons le pouls direct de l’immobilier et des flux touristiques. Suivez l’argent."
+    "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate.",
+    "t": "Expected Value Investment est un fonds basé à Quy Nhon, consacré à l’immobilier côtier du Vietnam."
   },
-  "meta.home.tagline": {
-    "en": "Invest in China+1 narrative",
-    "t": "Investir dans la stratégie Chine+1"
+  "meta.home.title": {
+    "en": "Coastal real estate in Quy Nhon, Vietnam",
+    "t": "Immobilier côtier à Quy Nhon, Vietnam"
   },
   "meta.privacy.description": {
     "en": "What personal data EV Investment collects, why, who processes it, and your rights over it.",

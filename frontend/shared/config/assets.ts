@@ -9,4 +9,10 @@ export const ASSETS = {
   office_interior: "/assets/EV_Investment_office.webp",
   team_member_1: "/assets/team/Elisey.webp",
   team_member_2: "/assets/team/Valeriy.webp",
+  cabinet_home_desktop: "/assets/cabinet/home-desktop.webp",
+  cabinet_home_mobile: "/assets/cabinet/home-mobile.webp",
+  cabinet_profile_desktop: "/assets/cabinet/profile-desktop.webp",
+  logo_github: "/assets/partners/github.svg",
+  logo_google: "/assets/partners/google.svg",
+  logo_turnkey: "/assets/partners/turnkey.svg",
 };

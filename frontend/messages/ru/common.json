@@ -167,26 +167,6 @@
     "en": "Skip to content",
     "t": "Перейти к содержимому"
   },
-  "comingSoon.evNote": {
-    "en": "expected value",
-    "t": "ожидаемая ценность"
-  },
-  "comingSoon.link.estate": {
-    "en": "real-estate fund",
-    "t": "фонд недвижимости"
-  },
-  "comingSoon.link.github": {
-    "en": "source code",
-    "t": "исходный код"
-  },
-  "comingSoon.link.label": {
-    "en": "EV projects",
-    "t": "Проекты EV"
-  },
-  "comingSoon.link.sa": {
-    "en": "operations panel",
-    "t": "операционная панель"
-  },
   "contact.channel.general": {
     "en": "Email",
     "t": "Почта"
@@ -455,6 +435,366 @@
     "en": "Aligned upside",
     "t": "Общая выгода"
   },
+  "home.asOf.date": {
+    "en": "As of 18 Sep 2026",
+    "t": "Данные на 18 сентября 2026"
+  },
+  "home.directions.estate.body": {
+    "en": "Coastal land and operating rental estates in one district, bought and run by people who live there.",
+    "t": "Прибрежная земля и действующие арендные объекты в одном районе, которые покупают и ведут те, кто там живёт."
+  },
+  "home.directions.estate.eyebrow": {
+    "en": "01 — Real estate",
+    "t": "01 — Недвижимость"
+  },
+  "home.directions.estate.place": {
+    "en": "Quy Nhon.",
+    "t": "Куинён."
+  },
+  "home.directions.estate.title": {
+    "en": "Coastal rentals,",
+    "t": "Аренда на побережье,"
+  },
+  "home.directions.eyebrow": {
+    "en": "Directions",
+    "t": "Направления"
+  },
+  "home.directions.label": {
+    "en": "Fund directions",
+    "t": "Направления фонда"
+  },
+  "home.directions.next": {
+    "en": "Next direction",
+    "t": "Следующее направление"
+  },
+  "home.directions.previous": {
+    "en": "Previous direction",
+    "t": "Предыдущее направление"
+  },
+  "home.directions.title": {
+    "en": "Where the capital goes.",
+    "t": "Куда идёт капитал."
+  },
+  "home.directions.trading.body": {
+    "en": "A second, liquid sleeve of the fund; details to follow.",
+    "t": "Вторая, ликвидная часть фонда; подробности позже."
+  },
+  "home.directions.trading.eyebrow": {
+    "en": "02 — Trading",
+    "t": "02 — Трейдинг"
+  },
+  "home.directions.trading.title": {
+    "en": "Trading.",
+    "t": "Трейдинг."
+  },
+  "home.facts.closing.label": {
+    "en": "Closing at",
+    "t": "Закрытие на"
+  },
+  "home.facts.closing.note": {
+    "en": "Hard cap",
+    "t": "Жёсткий лимит"
+  },
+  "home.facts.footnote.fund": {
+    "en": "[1] Coastal rental real estate in Quy Nhon, Gia Lai, alongside a trading book. We follow the China+1 capital flow into Vietnam’s central coast and underwrite every asset on the ground.",
+    "t": "[1] Прибрежная арендная недвижимость в Куинёне, провинция Зялай, и торговый портфель. Мы следуем за потоком капитала «Китай+1» на центральное побережье Вьетнама и проверяем каждый актив на месте."
+  },
+  "home.facts.footnote.irr": {
+    "en": "[2] The target IRR is an objective, not a forecast or guarantee. Investing involves risk, including loss of capital.",
+    "t": "[2] Целевая IRR — это цель, а не прогноз и не гарантия. Инвестиции сопряжены с риском, включая потерю капитала."
+  },
+  "home.facts.irr.label": {
+    "en": "Target IRR",
+    "t": "Целевая IRR"
+  },
+  "home.facts.irr.note": {
+    "en": "Target, not a forecast [2]",
+    "t": "Цель, а не прогноз [2]"
+  },
+  "home.facts.location.label": {
+    "en": "Location",
+    "t": "Локация"
+  },
+  "home.facts.location.note": {
+    "en": "Gia Lai, Vietnam",
+    "t": "Зялай, Вьетнам"
+  },
+  "home.facts.location.value": {
+    "en": "Quy Nhon",
+    "t": "Куинён"
+  },
+  "home.facts.strategy.label": {
+    "en": "Strategy",
+    "t": "Стратегия"
+  },
+  "home.facts.strategy.note": {
+    "en": "Coastal residential & hospitality",
+    "t": "Прибрежное жильё и гостеприимство"
+  },
+  "home.facts.strategy.value": {
+    "en": "Rentals",
+    "t": "Аренда"
+  },
+  "home.hero.evNote": {
+    "en": "expected value",
+    "t": "ожидаемая ценность"
+  },
+  "home.hero.headline.rest": {
+    "en": "value,",
+    "t": "ценность,"
+  },
+  "home.hero.headline.second": {
+    "en": "on the ground.",
+    "t": "на месте."
+  },
+  "home.hero.headline.strong": {
+    "en": "Expected",
+    "t": "Ожидаемая"
+  },
+  "home.hero.lead": {
+    "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate",
+    "t": "Expected Value Investment — фонд из Куинёна, инвестирующий в прибрежную недвижимость Вьетнама"
+  },
+  "home.hero.methodology": {
+    "en": "Illustrative — a simulated probability surface, not fund performance.",
+    "t": "Иллюстрация — смоделированная поверхность вероятностей, а не результаты фонда."
+  },
+  "home.hero.whitepaper": {
+    "en": "Read the whitepaper",
+    "t": "Читать whitepaper"
+  },
+  "home.leadership.eyebrow": {
+    "en": "Leadership",
+    "t": "Руководство"
+  },
+  "home.leadership.link": {
+    "en": "Meet the team",
+    "t": "Познакомиться с командой"
+  },
+  "home.leadership.title.first": {
+    "en": "Accountable",
+    "t": "Отвечают"
+  },
+  "home.leadership.title.second": {
+    "en": "for the fund.",
+    "t": "за фонд."
+  },
+  "home.research.all": {
+    "en": "All publications",
+    "t": "Все публикации"
+  },
+  "home.research.eyebrow": {
+    "en": "Research",
+    "t": "Исследования"
+  },
+  "home.research.kind": {
+    "en": "Research",
+    "t": "Исследование"
+  },
+  "home.research.minutes": {
+    "en": "min read",
+    "t": "мин чтения"
+  },
+  "home.research.pages": {
+    "en": "pp",
+    "t": "стр."
+  },
+  "home.research.title": {
+    "en": "From the research desk.",
+    "t": "От исследовательской команды."
+  },
+  "home.showcase.body": {
+    "en": "The cabinet is where the fund reports to you: what you hold, how it has been valued, where you stand on verification. These are its actual screens, with demo data.",
+    "t": "Кабинет — это место, где фонд отчитывается перед вами: чем вы владеете, как это оценено и на каком этапе ваша верификация. Это настоящие экраны кабинета с демоданными."
+  },
+  "home.showcase.caption": {
+    "en": "Cabinet home, live screen, demo data.",
+    "t": "Главная кабинета, живой экран, демоданные."
+  },
+  "home.showcase.eyebrow": {
+    "en": "Inside the cabinet",
+    "t": "Внутри кабинета"
+  },
+  "home.showcase.image": {
+    "en": "Cabinet home: portfolio value and NAV, demo data",
+    "t": "Главная кабинета: стоимость портфеля и NAV, демоданные"
+  },
+  "home.showcase.stack": {
+    "en": "What your money runs on",
+    "t": "На чём работают ваши деньги"
+  },
+  "home.showcase.step.follow": {
+    "en": "Follow NAV, reports and payouts in the cabinet.",
+    "t": "Следите за NAV, отчётами и выплатами в кабинете."
+  },
+  "home.showcase.step.signIn": {
+    "en": "Sign in with Google and verify your identity.",
+    "t": "Войдите через Google и подтвердите личность."
+  },
+  "home.showcase.step.subscribe": {
+    "en": "Subscribe to allocation units at the posted NAV.",
+    "t": "Подпишитесь на паи по объявленному NAV."
+  },
+  "home.showcase.title.first": {
+    "en": "Your investment,",
+    "t": "Ваша инвестиция"
+  },
+  "home.showcase.title.second": {
+    "en": "in full view.",
+    "t": "целиком на виду."
+  },
+  "home.thesis.body": {
+    "en": "China+1 moves supply chains — and the people who run them — into Vietnam. The primary markets are priced and constrained; coastal secondary cities are absorbing the capital they can no longer place.",
+    "t": "China+1 переносит цепочки поставок — и людей, которые ими управляют, — во Вьетнам. Основные рынки дороги и ограничены; прибрежные города второго эшелона принимают капитал, которому там больше нет места."
+  },
+  "home.thesis.district": {
+    "en": "Quy Nhon is one of those cities, and it is where we live and underwrite. We buy land and operating estates in one district, and we rent them.",
+    "t": "Куинён — один из таких городов, и здесь мы живём и проверяем сделки. Мы покупаем землю и действующие объекты в одном районе и сдаём их в аренду."
+  },
+  "home.thesis.eyebrow": {
+    "en": "Thesis",
+    "t": "Тезис"
+  },
+  "home.thesis.title": {
+    "en": "Capital leaving China is landing on Vietnam’s coast.",
+    "t": "Капитал, уходящий из Китая, приходит на побережье Вьетнама."
+  },
+  "home.tour.close": {
+    "en": "Close",
+    "t": "Закрыть"
+  },
+  "home.tour.code": {
+    "en": "Built in the open — see the code",
+    "t": "Разработка открыта — посмотреть код"
+  },
+  "home.tour.custody.body": {
+    "en": "You deposit USDT to your own address. Wallet keys are managed through Turnkey rather than kept on our servers.",
+    "t": "Вы вносите USDT на собственный адрес. Ключи кошелька управляются через Turnkey, а не хранятся на наших серверах."
+  },
+  "home.tour.custody.short": {
+    "en": "Deposit & custody",
+    "t": "Депозит и хранение"
+  },
+  "home.tour.custody.title": {
+    "en": "Deposit & custody.",
+    "t": "Депозит и хранение."
+  },
+  "home.tour.custody.why": {
+    "en": "Key management in secure enclaves, with policies on who can move funds.",
+    "t": "Управление ключами в защищённых анклавах с правилами о том, кто может переводить средства."
+  },
+  "home.tour.custody.whyTitle": {
+    "en": "Why Turnkey",
+    "t": "Почему Turnkey"
+  },
+  "home.tour.heading": {
+    "en": "Inside the cabinet — how your money moves",
+    "t": "Внутри кабинета — как движутся ваши деньги"
+  },
+  "home.tour.ledger.body": {
+    "en": "Your deposits, subscriptions and redemptions are recorded in a ledger, and your balance follows from it.",
+    "t": "Ваши депозиты, подписки и погашения записываются в реестр, и из него складывается ваш баланс."
+  },
+  "home.tour.ledger.short": {
+    "en": "Balance & ledger",
+    "t": "Баланс и реестр"
+  },
+  "home.tour.ledger.title": {
+    "en": "Balance & ledger.",
+    "t": "Баланс и реестр."
+  },
+  "home.tour.ledger.why": {
+    "en": "A database built for double-entry accounting.",
+    "t": "База данных, созданная для учёта по двойной записи."
+  },
+  "home.tour.ledger.whyTitle": {
+    "en": "Why TigerBeetle",
+    "t": "Почему TigerBeetle"
+  },
+  "home.tour.next": {
+    "en": "Next",
+    "t": "Далее"
+  },
+  "home.tour.open": {
+    "en": "Explore the cabinet",
+    "t": "Открыть обзор кабинета"
+  },
+  "home.tour.previous": {
+    "en": "Previous",
+    "t": "Назад"
+  },
+  "home.tour.screen": {
+    "en": "Cabinet screen, demo data",
+    "t": "Экран кабинета, демоданные"
+  },
+  "home.tour.signIn.body": {
+    "en": "You sign in with your Google account. We never hold a password for you.",
+    "t": "Вы входите через аккаунт Google. Мы никогда не храним ваш пароль."
+  },
+  "home.tour.signIn.short": {
+    "en": "Sign in",
+    "t": "Вход"
+  },
+  "home.tour.signIn.title": {
+    "en": "Sign in.",
+    "t": "Вход."
+  },
+  "home.tour.signIn.why": {
+    "en": "Account security, two-step verification and recovery stay with Google.",
+    "t": "Защита аккаунта, двухэтапная проверка и восстановление доступа остаются за Google."
+  },
+  "home.tour.signIn.whyTitle": {
+    "en": "Why Google",
+    "t": "Почему Google"
+  },
+  "home.tour.step": {
+    "en": "Step",
+    "t": "Шаг"
+  },
+  "home.tour.subscribe.body": {
+    "en": "A subscription buys allocation units at the net asset value posted in the cabinet.",
+    "t": "Подписка даёт паи по стоимости чистых активов, объявленной в кабинете."
+  },
+  "home.tour.subscribe.short": {
+    "en": "Subscribe",
+    "t": "Подписка"
+  },
+  "home.tour.subscribe.title": {
+    "en": "Subscribe.",
+    "t": "Подписка."
+  },
+  "home.tour.subscribe.why": {
+    "en": "Redemptions are made at NAV and are queued. No date or price is guaranteed.",
+    "t": "Погашения проходят по NAV и ставятся в очередь. Срок и цена не гарантируются."
+  },
+  "home.tour.subscribe.whyTitle": {
+    "en": "Redemptions",
+    "t": "Погашения"
+  },
+  "home.tour.tooling": {
+    "en": "Internal tooling, not part of your money path: Sentry (errors), PostHog (product analytics).",
+    "t": "Внутренние инструменты, не участвуют в движении ваших денег: Sentry (ошибки), PostHog (продуктовая аналитика)."
+  },
+  "home.tour.verify.body": {
+    "en": "Before you can deposit, withdraw or subscribe, your identity is verified by Didit.",
+    "t": "Прежде чем внести, вывести средства или подписаться, вы проходите проверку личности в Didit."
+  },
+  "home.tour.verify.short": {
+    "en": "Verify identity",
+    "t": "Проверка личности"
+  },
+  "home.tour.verify.title": {
+    "en": "Verify identity.",
+    "t": "Проверка личности."
+  },
+  "home.tour.verify.why": {
+    "en": "Didit holds your identity documents. We keep the result of the check.",
+    "t": "Ваши документы хранятся у Didit. Мы сохраняем результат проверки."
+  },
+  "home.tour.verify.whyTitle": {
+    "en": "Why Didit",
+    "t": "Почему Didit"
+  },
   "legal.contactUs": {
     "en": "Contact us",
     "t": "Напишите нам"
@@ -619,14 +959,6 @@
     "en": "Identity verification",
     "t": "Проверка личности"
   },
-  "meta.comingSoon.description": {
-    "en": "the new site is on its way.",
-    "t": "новый сайт уже в пути."
-  },
-  "meta.comingSoon.title": {
-    "en": "Expected value, arriving soon",
-    "t": "Expected value — скоро"
-  },
   "meta.contact.description": {
     "en": "Get in touch with EV Investment — hiring, investment, and our coastal developments in Quy Nhơn, Vietnam.",
     "t": "Свяжитесь с EV Investment — вакансии, инвестиции и наши прибрежные проекты в Куинёне, Вьетнам."
@@ -644,12 +976,12 @@
     "t": "Вакансии"
   },
   "meta.home.description": {
-    "en": "Through Vietnam, with Quy-Nhon based fund, - we have direct pulse on Real Estate and tourist flows. Follow the money.",
-    "t": "Через Вьетнам, с фондом в Куинёне, — у нас прямой пульс рынка недвижимости и туристических потоков. Следуйте за деньгами."
+    "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate.",
+    "t": "Expected Value Investment — фонд из Куинёна, инвестирующий в прибрежную недвижимость Вьетнама."
   },
-  "meta.home.tagline": {
-    "en": "Invest in China+1 narrative",
-    "t": "Инвестируйте в нарратив «Китай+1»"
+  "meta.home.title": {
+    "en": "Coastal real estate in Quy Nhon, Vietnam",
+    "t": "Прибрежная недвижимость в Куинёне, Вьетнам"
   },
   "meta.privacy.description": {
     "en": "What personal data EV Investment collects, why, who processes it, and your rights over it.",

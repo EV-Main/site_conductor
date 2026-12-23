@@ -142,7 +142,7 @@ Practical split strategies:
 ## 5. FSD layering (where things go)
 
 - `app/` — routing, root layout. Server by default.
-- `views/` — page composition (e.g. `ComingSoonView`). Agnostic of A/B.
+- `views/` — page composition (e.g. `HomeView`). Agnostic of A/B.
 - `features/` — behaviour slices: `analytics`, `ab-variant`, `error-monitoring`,
   `contact-message`, `job-application`, `publication-search`.
 - `entities/` — domain data (`team`, …).
@@ -273,8 +273,8 @@ a reveal to a section needs no test change; adding a *looping* decoration does
 
 - **Shell.** `SiteShell` (`application/layout`) renders the skip link, `SiteHeader`,
   `<main id="main">` and `SiteFooter`. The `app/[locale]/(site)` route group applies
-  it without changing URLs. The 404, 403 and 401 files wrap themselves in it. The
-  coming-soon page stays outside.
+  it without changing URLs. The 404, 403 and 401 files wrap themselves in it. The home
+  page is in the group.
 - **One `<main>`.** It is the shell's. A view renders no `<main>`, site header or
   site footer of its own. The header takes layout space, so a page adds no offset
   for it. A route puts its own control into the header with `HeaderAction`.

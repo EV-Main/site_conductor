@@ -25,8 +25,9 @@ const NUMBER_FORMATTERS = new Map<string, Intl.NumberFormat>();
  * `label` — a mono-tech caption: "17 SEP 2026". Day, month and year only, no
  *           literals, so an `uppercase` caller never ends up with Russian's
  *           era suffix dangling as "Г." after the year.
+ * `month` — month and year: "May 2026".
  */
-export type CalendarDateStyle = "long" | "label";
+export type CalendarDateStyle = "long" | "label" | "month";
 
 function dateFormatter(
   locale: Locale,
@@ -37,8 +38,8 @@ function dateFormatter(
   const cached = DATE_FORMATTERS.get(key);
   if (cached) return cached;
   const built = new Intl.DateTimeFormat(tag, {
-    day: "numeric",
-    month: style === "long" ? "long" : "short",
+    day: style === "month" ? undefined : "numeric",
+    month: style === "label" ? "short" : "long",
     year: "numeric",
     timeZone: "UTC",
   });
@@ -106,7 +107,7 @@ export function formatCalendarDate(
   const at = new Date(`${iso}T00:00:00Z`);
   if (Number.isNaN(at.getTime())) return iso;
   const formatter = dateFormatter(locale, style);
-  if (style === "long") return formatter.format(at);
+  if (style !== "label") return formatter.format(at);
   return formatter
     .formatToParts(at)
     .filter(

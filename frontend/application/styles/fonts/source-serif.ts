@@ -1,7 +1,7 @@
 import localFont from "next/font/local";
 import "./source-serif-cyrillic.css";
 
-// The display face of the coming-soon page and the redesigned site. A module of its own rather than a third
+// The display face of the redesigned site. A module of its own rather than a third
 // export of ./index.ts: next/font preloads every face of the module a route
 // imports, and index.ts is imported by the document every page renders.
 //

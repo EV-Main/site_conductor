@@ -1,8 +1,7 @@
 # site_conductor
 
 Umbrella site of `evinvest.ltd` — Next.js 16 (App Router) + React 19, FSD,
-Tailwind v4. It serves the coming-soon page at `/` (`views/coming-soon`), linking
-out to each EV project, and the contact and legal pages (`/contact`, `/terms`,
+Tailwind v4. It serves the home page at `/` (`views/home`) and the contact and legal pages (`/contact`, `/terms`,
 `/privacy`, `/risk`) on the redesigned shell. It answers 404 for every retired
 landing page, with or without a locale prefix (`next.config.ts` `rewrites()`), and
 308s the analytics dashboard's old paths to
@@ -13,7 +12,7 @@ The dev port comes from the `ports` attrset in the repo's `flake.nix`.
 
 ```
 app/          routing + root layout (Server Components by default)
-views/        page composition (ComingSoonView, …), agnostic of A/B
+views/        page composition (HomeView, …), agnostic of A/B
 features/     behaviour slices: analytics, ab-variant, error-monitoring, contact-message, job-application, publication-search
 entities/     domain data (team, …)
 shared/       app-agnostic ui/, lib/, config/, hooks/, mfe/ (microfrontend host)
@@ -27,7 +26,7 @@ slice's `index.ts`, never deep paths. Conventions live in [`PATTERNS.md`](./PATT
 
 ## Redesigned site
 
-Every page except the coming-soon one sits in `SiteShell`
+Every page sits in `SiteShell`
 (`application/layout/site-shell.tsx`): header, `<main>` and footer inside the
 `data-redesign` scope. Routes get it from the `app/[locale]/(site)` route group.
 Headings are set in Source Serif 4. See [`PATTERNS.md` §10](./PATTERNS.md) and
@@ -66,7 +65,7 @@ npm run typecheck            # tsc --noEmit
 > answer 404 (`next.config.ts` `rewrites()`); the code under
 > `app/[locale]` stays until removed.
 
-Playwright screenshots of the coming-soon page in [`tests/`](./tests) — one
+Playwright screenshots in [`tests/`](./tests) — one
 baseline per viewport. Playwright and its browsers come from nixpkgs, pinned
 together via the flake, so screenshots are reproducible.
 ```sh
