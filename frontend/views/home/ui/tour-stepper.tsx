@@ -21,14 +21,12 @@ export function TourStepper({ copy, index, onSelect }: TourPartProps) {
             aria-current={i === index ? "step" : undefined}
             onClick={() => onSelect(i)}
             className={cn(
-              "min-h-11 w-full cursor-pointer py-3 type-nav",
-              i === index
-                ? "border-b-2 border-primary-ink text-ink"
-                : "border-b border-border text-ink-soft",
+              "flex min-h-11 w-full cursor-pointer border-b border-border type-nav active:text-ink",
+              i === index ? "text-ink" : "text-ink-soft",
               FOCUS_RING
             )}
           >
-            {i + 1}
+            <span className="tab-line -mb-px flex-1 py-3">{i + 1}</span>
           </button>
         </li>
       ))}

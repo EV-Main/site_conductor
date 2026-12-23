@@ -42,10 +42,8 @@ export interface CountUpProps {
  * strictly worse than no animation. So the server output and the first client
  * render agree on the formatted value (no hydration mismatch), and only after
  * mount does the effect reset the node to its start and hand it to `animate`.
- * Every call site so far sits below the fold, so that reset happens long before
- * the figure is on screen; a counter placed above the fold would show its final
- * value for one frame first, which is why {@link Reveal}'s `onMount` escape
- * hatch has no counterpart here.
+ * A figure that is already on screen at that point keeps its value: the reader
+ * has seen it, and a target return must not fall to zero under their eyes.
  *
  * Under `prefers-reduced-motion` the figure simply stands at its value.
  */
@@ -60,6 +58,7 @@ export function CountUp({
   className,
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
+  const seen = useRef(false);
   const reduce = useReducedMotion();
   // VIEWPORT_Y, not VIEWPORT: a counter is a short inline span, and the
   // horizontal inset can push one near a screen edge out of the root entirely.
@@ -78,7 +77,9 @@ export function CountUp({
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    if (reduce) {
+    const { top, bottom } = node.getBoundingClientRect();
+    if (!inView && top < window.innerHeight && bottom > 0) seen.current = true;
+    if (reduce || seen.current) {
       node.textContent = format(value);
       return;
     }

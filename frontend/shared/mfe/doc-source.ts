@@ -8,9 +8,14 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
+/** A slow document service must end in the fallback, not in an endless skeleton. */
+const REMOTE_TIMEOUT_MS = 8000;
+
 export async function loadDocHtml(src: string): Promise<string> {
   if (/^https?:\/\//i.test(src)) {
-    const res = await fetch(src);
+    const res = await fetch(src, {
+      signal: AbortSignal.timeout(REMOTE_TIMEOUT_MS),
+    });
     if (!res.ok) throw new Error(`doc fetch ${res.status}: ${src}`);
     return res.text();
   }

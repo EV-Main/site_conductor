@@ -21,7 +21,7 @@ export function FormFooter({ sending }: { sending: boolean }) {
         {t("apply.form.privacy", "Used only to assess this application.")}{" "}
         <Link
           href={localePath(locale, "/privacy")}
-          className={`inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink lg:min-h-0 ${FOCUS_RING}`}
+          className={`inline-flex min-h-11 items-center underline hover:text-ink active:text-ink-mid lg:min-h-0 ${FOCUS_RING}`}
         >
           {t("apply.form.privacyLink", "See Privacy.")}
         </Link>

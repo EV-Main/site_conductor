@@ -10,7 +10,7 @@ export const outlineButtonClass = (className?: string) =>
     variant: "outline",
     size: "touch",
     className: [
-      "h-auto min-h-11 rounded-none border-ink-soft px-5.5 py-3 text-ink shadow-none",
+      "h-auto min-h-11 rounded-none border-ink-soft px-5.5 py-3 text-ink shadow-none duration-200 hover:border-ink hover:bg-ink hover:text-background active:border-ink-mid active:bg-ink-mid active:text-background focus-visible:ring-2 focus-visible:ring-ring",
       className,
     ]
       .filter(Boolean)

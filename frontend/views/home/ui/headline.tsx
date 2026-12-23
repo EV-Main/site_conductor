@@ -66,10 +66,10 @@ export function Headline({
 
   return (
     <h1 ref={h1Ref} className="m-0 type-hero text-ink">
-      <span className="block whitespace-nowrap">
+      <span className="title-rise block whitespace-nowrap">
         <span ref={firstRef}>{first}</span>
       </span>
-      <span className="block whitespace-nowrap pl-[0.6em] lg:pl-[1.05em]">
+      <span className="title-rise title-rise-late block whitespace-nowrap pl-[0.6em] lg:pl-[1.05em]">
         <span ref={secondRef}>{second}</span>
       </span>
     </h1>

@@ -48,7 +48,7 @@ export function Masthead({
   return (
     <header>
       <Container className="flex flex-col gap-5 pt-12 pb-14 lg:gap-8 lg:pt-30 lg:pb-24">
-        <h1 className="type-display break-words text-ink">
+        <h1 className="title-rise type-display break-words text-ink">
           {t("nav.publications", "Publications")}
         </h1>
         <p className="max-w-180 type-lead text-ink-mid">

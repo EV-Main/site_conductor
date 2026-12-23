@@ -207,10 +207,6 @@
     "en": "Let's talk.",
     "t": "Давайте поговорим."
   },
-  "document.downloadAria": {
-    "en": "Download {title} as PDF",
-    "t": "Скачать «{title}» в PDF"
-  },
   "form.email.label": {
     "en": "Email",
     "t": "Электронная почта"
@@ -403,10 +399,6 @@
     "en": "Aligned upside",
     "t": "Общая выгода"
   },
-  "home.asOf.date": {
-    "en": "As of 18 Sep 2026",
-    "t": "Данные на 18 сентября 2026"
-  },
   "home.directions.estate.body": {
     "en": "Coastal land and operating rental estates in one district, bought and run by people who live there.",
     "t": "Прибрежная земля и действующие арендные объекты в одном районе, которые покупают и ведут те, кто там живёт."
@@ -530,10 +522,6 @@
   "home.hero.lead": {
     "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate",
     "t": "Expected Value Investment — фонд из Куинёна, инвестирующий в прибрежную недвижимость Вьетнама"
-  },
-  "home.hero.methodology": {
-    "en": "Illustrative — a simulated probability surface, not fund performance.",
-    "t": "Иллюстрация — смоделированная поверхность вероятностей, а не результаты фонда."
   },
   "home.hero.whitepaper": {
     "en": "Read the whitepaper",
@@ -1474,10 +1462,6 @@
   "validation.url.max": {
     "en": "Link must be {portfolioUrl} characters or fewer.",
     "t": "Ссылка должна быть не длиннее {portfolioUrl} символов."
-  },
-  "whitepaper.loading": {
-    "en": "Loading the whitepaper… if it doesn't appear,",
-    "t": "Загружаем белую книгу… если она не появилась,"
   },
   "whitepaper.name": {
     "en": "Whitepaper",

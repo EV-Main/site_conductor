@@ -6,12 +6,11 @@ import {
   toPlateCover,
   type Publication,
 } from "@/entities/publication";
-import { DocumentReader } from "@/shared/ui/document-reader";
 import { MediaPlate } from "@/shared/ui/media-plate";
 import { translate } from "@/shared/config/i18n";
 
-import { pdfHref } from "../model/presentation";
 import { PublicationArticleHeader } from "./publication-article-header";
+import { PublicationDocument } from "./publication-document";
 import { PublicationStructuredData } from "./publication-structured-data";
 
 /**
@@ -73,37 +72,10 @@ export function PublicationArticleView({
           )}
         </div>
       </Container>
-      <DocumentReader
-        title={publication.title}
-        // PublicationArticleHeader above already rendered the page's visible
-        // <h1> (the title) — the reader's own sr-only one would be a second.
-        renderHeading={false}
-        downloadLabel={t("publications.downloadPdf", "download the PDF")}
-        downloadAriaLabel={t(
-          "document.downloadAria",
-          "Download {title} as PDF",
-          {
-            title: publication.title,
-          }
-        )}
+      <PublicationDocument
+        publication={publication}
         htmlSrc={`/publications/${publication.slug}.dark.html`}
-        pdfSrc={pdfHref(publication)}
-        bodyClassName="prose prose-invert mx-auto max-w-[calc(48rem+2*var(--page-px))] px-(--page-px) py-12 break-words prose-headings:font-light prose-headings:text-ink prose-a:text-primary-ink prose-strong:text-ink lg:py-18"
-        fallback={
-          <p className="mx-auto max-w-[calc(48rem+2*var(--page-px))] px-(--page-px) py-12 type-body text-ink-mid lg:py-18">
-            {t(
-              "publications.unavailable",
-              "This publication isn’t available right now —"
-            )}{" "}
-            <a
-              href={pdfHref(publication)}
-              className="text-primary-ink underline"
-            >
-              {t("publications.downloadPdf", "download the PDF")}
-            </a>
-            .
-          </p>
-        }
+        locale={locale}
       />
     </div>
   );

@@ -21,11 +21,11 @@ export function AccountActions({
         <Link
           href={login.href}
           className={cn(
-            "hidden py-2 type-nav whitespace-nowrap text-ink xl:inline-block",
+            "hidden py-2 type-nav whitespace-nowrap text-ink active:text-ink-mid xl:inline-block",
             FOCUS_RING
           )}
         >
-          {login.label}
+          <span className="link-line">{login.label}</span>
         </Link>
       ) : null}
       {openAccount ? (

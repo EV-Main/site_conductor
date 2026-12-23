@@ -15,7 +15,7 @@ export function HiringHero({ locale }: { locale: Locale }) {
       )}
     >
       {/* In-page anchor — no locale prefix needed, it never leaves the page. */}
-      <ArrowLink href="#open-roles" className="min-h-11">
+      <ArrowLink href="#open-roles">
         {t("hiring.hero.cta", "View open roles")}
       </ArrowLink>
     </PageHero>

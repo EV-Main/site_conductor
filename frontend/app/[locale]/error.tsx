@@ -54,9 +54,7 @@ export default function Error({
       <button type="button" onClick={reset} className={outlineButtonClass()}>
         <span className="type-nav">{copy.tryAgain}</span>
       </button>
-      <ArrowLink href={copy.homeHref} className="min-h-11">
-        {copy.backHome}
-      </ArrowLink>
+      <ArrowLink href={copy.homeHref}>{copy.backHome}</ArrowLink>
     </StatusPage>
   );
 }

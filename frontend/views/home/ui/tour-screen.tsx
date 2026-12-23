@@ -22,21 +22,28 @@ export function TourScreen({ copy, index, onSelect }: TourPartProps) {
   return (
     <>
       <div className="relative h-45 shrink-0 overflow-hidden border border-border lg:hidden">
-        <Image
-          src={
-            index === 0
-              ? ASSETS.cabinet_profile_desktop
-              : ASSETS.cabinet_home_desktop
-          }
-          alt={copy.screen}
-          fill
-          sizes="250vw"
-          className="object-cover"
-          style={{
-            transform: `scale(${index === 0 ? 3.7 : 2.5})`,
-            transformOrigin: `${crop.x}% ${crop.y}%`,
-          }}
-        />
+        {/* The profile and the home screen swap with a fade; between two spots
+            of one screen the crop travels. */}
+        <div
+          key={index === 0 ? "profile" : "home"}
+          className="absolute inset-0 animate-in duration-300 fade-in-0"
+        >
+          <Image
+            src={
+              index === 0
+                ? ASSETS.cabinet_profile_desktop
+                : ASSETS.cabinet_home_desktop
+            }
+            alt={copy.screen}
+            fill
+            sizes="250vw"
+            className="object-cover transition-[transform,transform-origin] duration-700 ease-(--ev-ease-out) motion-reduce:transition-none"
+            style={{
+              transform: `scale(${index === 0 ? 3.7 : 2.5})`,
+              transformOrigin: `${crop.x}% ${crop.y}%`,
+            }}
+          />
+        </div>
       </div>
       <div className="col-span-8 hidden self-start border border-border lg:block">
         <div className="relative aspect-8/5">
@@ -56,16 +63,16 @@ export function TourScreen({ copy, index, onSelect }: TourPartProps) {
               onClick={() => onSelect(i)}
               style={{ left: `${SPOTS[i]?.x}%`, top: `${SPOTS[i]?.y}%` }}
               className={cn(
-                "absolute flex size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full",
+                "group/spot absolute flex size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full",
                 FOCUS_RING
               )}
             >
               <span
                 className={cn(
-                  "flex size-7.5 items-center justify-center rounded-full type-caption",
+                  "flex size-7.5 items-center justify-center rounded-full type-caption transition-colors",
                   i === index
                     ? "border-3 border-primary-ink bg-ink text-background"
-                    : "border border-ink bg-background text-ink"
+                    : "border border-ink bg-background text-ink group-hover/spot:border-primary-ink group-hover/spot:bg-card"
                 )}
               >
                 {i + 1}

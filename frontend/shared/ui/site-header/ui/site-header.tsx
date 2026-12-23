@@ -12,7 +12,6 @@ import {
 import { cn } from "@/shared/lib/utils";
 
 import { FOCUS_RING } from "../../focus";
-import { HeaderActions } from "../../header-actions";
 import { AccountActions } from "./account-actions";
 import { HomeLink } from "./home-link";
 import { MobileMenu } from "./mobile-menu";
@@ -27,7 +26,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const crowded = Boolean(login || openAccount);
   const mainLabel = t("chrome.header.mainNav", "Main");
   return (
-    <header>
+    // Sticky below lg only: a phone page is long, and the menu is its way out.
+    <header className="site-header bar-rule sticky top-0 z-20 border-b border-transparent bg-background lg:static">
       {/* Equal side columns keep the nav centred. */}
       <Container
         className={cn(
@@ -41,6 +41,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         <HomeLink locale={locale} fullFrom={crowded ? "xl" : "lg"} />
         <nav aria-label={mainLabel} className="hidden lg:block">
           <NavLinks
+            sliding
             items={primary}
             className={cn(
               "flex gap-5",
@@ -53,7 +54,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           />
         </nav>
         <div className="flex items-center gap-4 lg:justify-self-end min-[90rem]:gap-8">
-          <HeaderActions />
           <AccountActions login={login} openAccount={openAccount} />
           <div className="lg:hidden">
             <MobileMenu

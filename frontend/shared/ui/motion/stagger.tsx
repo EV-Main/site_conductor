@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
+import { motion, type HTMLMotionProps } from "motion/react";
 
 import { DUR, EASE, RISE, STAGGER, VIEWPORT } from "./tokens";
 
@@ -63,11 +63,11 @@ export function StaggerItem({
   children,
   ...props
 }: StaggerItemProps) {
-  const reduce = useReducedMotion();
   return (
     <motion.div
+      data-reveal
       variants={{
-        hidden: { opacity: 0, y: reduce ? 0 : distance },
+        hidden: { opacity: 0, y: distance },
         shown: {
           opacity: 1,
           y: 0,

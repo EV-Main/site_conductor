@@ -54,6 +54,10 @@ export const SITE = {
 // state: "Investor login", "Open an account" and "Open the cabinet" all go here.
 export const CABINET_LOGIN_URL = "https://invest.evinvest.ltd/cabinet?login";
 
+const cabinet = new URL(CABINET_LOGIN_URL);
+/** The cabinet's address as a reader would see it: no scheme, no query. */
+export const CABINET_ADDRESS = `${cabinet.host}${cabinet.pathname}`;
+
 // ── Offices ────────────────────────────────────────────────────────────────
 // Two physical locations (LocalBusiness JSON-LD + footer NAP). Keep byte-identical
 // with the footer copy so NAP stays consistent across the page and structured data.
@@ -150,9 +154,7 @@ export const ROUTES: Route[] = [
     priority: 0.3,
     contentLocales: LEGAL_CONTENT_LOCALES,
   },
-  // NB: /publications/whitepaper is intentionally NOT listed. Its body mounts in
-  // a shadow root (a client-side document microfrontend), so the page text isn't
-  // in the SSR HTML and isn't a meaningful indexable target — don't advertise it
-  // as one. Making it SSR-indexable would mean rendering it light-DOM with its
-  // self-styles scoped.
+  // NB: /publications/whitepaper is intentionally NOT listed: the page is
+  // `noindex` (see its route). Its text is in the server HTML, so indexing it is
+  // possible; that is an SEO decision to take in both places at once.
 ];

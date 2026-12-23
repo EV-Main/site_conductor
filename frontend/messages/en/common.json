@@ -51,7 +51,6 @@
   "contact.form.submit": "Send message",
   "contact.intro": "Questions about a role, an investment, or one of our coastal developments? Send a note and a person — not a bot — will reply.",
   "contact.title": "Let's talk.",
-  "document.downloadAria": "Download {title} as PDF",
   "form.email.label": "Email",
   "form.name.label": "Your name",
   "form.name.placeholder": "Jane Doe",
@@ -100,7 +99,6 @@
   "hiring.why.title": "Why join now.",
   "hiring.why.upside.body": "Senior contributors share in the carry they help create.",
   "hiring.why.upside.title": "Aligned upside",
-  "home.asOf.date": "As of 18 Sep 2026",
   "home.directions.estate.body": "Coastal land and operating rental estates in one district, bought and run by people who live there.",
   "home.directions.estate.eyebrow": "01 — Real estate",
   "home.directions.estate.place": "Quy Nhon.",
@@ -132,7 +130,6 @@
   "home.hero.headline.second": "on the ground.",
   "home.hero.headline.strong": "Expected",
   "home.hero.lead": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate",
-  "home.hero.methodology": "Illustrative — a simulated probability surface, not fund performance.",
   "home.hero.whitepaper": "Read the whitepaper",
   "home.leadership.eyebrow": "Leadership",
   "home.leadership.link": "Meet the team",
@@ -368,7 +365,6 @@
   "validation.screening.max": "Answer must be {screeningAnswer} characters or fewer.",
   "validation.url.invalid": "Enter a full link starting with http:// or https://.",
   "validation.url.max": "Link must be {portfolioUrl} characters or fewer.",
-  "whitepaper.loading": "Loading the whitepaper… if it doesn't appear,",
   "whitepaper.name": "Whitepaper",
   "whitepaper.title": "Expected Value Investment Whitepaper"
 }

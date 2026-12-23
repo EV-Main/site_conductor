@@ -207,10 +207,6 @@
     "en": "Let's talk.",
     "t": "Parlons-en."
   },
-  "document.downloadAria": {
-    "en": "Download {title} as PDF",
-    "t": "Télécharger {title} en PDF"
-  },
   "form.email.label": {
     "en": "Email",
     "t": "E-mail"
@@ -403,10 +399,6 @@
     "en": "Aligned upside",
     "t": "Intérêts alignés"
   },
-  "home.asOf.date": {
-    "en": "As of 18 Sep 2026",
-    "t": "Au 18 septembre 2026"
-  },
   "home.directions.estate.body": {
     "en": "Coastal land and operating rental estates in one district, bought and run by people who live there.",
     "t": "Terrains côtiers et domaines locatifs en exploitation dans un même district, achetés et gérés par des personnes qui y vivent."
@@ -530,10 +522,6 @@
   "home.hero.lead": {
     "en": "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate",
     "t": "Expected Value Investment est un fonds basé à Quy Nhon, consacré à l’immobilier côtier du Vietnam"
-  },
-  "home.hero.methodology": {
-    "en": "Illustrative — a simulated probability surface, not fund performance.",
-    "t": "Illustration — une surface de probabilité simulée, pas la performance du fonds."
   },
   "home.hero.whitepaper": {
     "en": "Read the whitepaper",
@@ -1474,10 +1462,6 @@
   "validation.url.max": {
     "en": "Link must be {portfolioUrl} characters or fewer.",
     "t": "Le lien ne doit pas dépasser {portfolioUrl} caractères."
-  },
-  "whitepaper.loading": {
-    "en": "Loading the whitepaper… if it doesn't appear,",
-    "t": "Chargement du livre blanc… s'il n'apparaît pas,"
   },
   "whitepaper.name": {
     "en": "Whitepaper",

@@ -7,31 +7,25 @@ import { usePathname } from "next/navigation";
 import { splitLocalePath } from "@evinvest/i18n";
 
 import type { NavItem } from "@/shared/config/navigation";
-
-const DEFAULT_LOCALE_PREFIX = "/en";
-
-function withoutDefaultLocale(path: string): string {
-  if (path === DEFAULT_LOCALE_PREFIX) return "/";
-  return path.startsWith(`${DEFAULT_LOCALE_PREFIX}/`)
-    ? path.slice(DEFAULT_LOCALE_PREFIX.length)
-    : path;
-}
+import { publicPath } from "@/shared/lib/route-path";
+import { cn } from "@/shared/lib/utils";
 
 export function NavLinks({
   items,
   className,
   linkClassName,
+  sliding = false,
   onNavigate,
 }: {
   items: NavItem[];
   className?: string;
   linkClassName: string;
+  /** The rule under the current page slides to the next one on navigation. */
+  sliding?: boolean;
   onNavigate?: () => void;
 }) {
-  // An unprefixed English URL is rewritten onto `/en/…`, and usePathname
-  // reports the rewritten path. splitLocalePath strips only the non-default
-  // locales, so the default prefix is stripped here.
-  const current = withoutDefaultLocale(splitLocalePath(usePathname()).path);
+  // splitLocalePath strips only the non-default locales.
+  const current = publicPath(splitLocalePath(usePathname()).path);
   // Only the closest match: "Strategy" is a page under "Publications".
   const [active] = items
     .map(item => item.path)
@@ -48,7 +42,15 @@ export function NavLinks({
             aria-current={item.path === active ? "page" : undefined}
             className={linkClassName}
           >
-            {item.label}
+            <span
+              className={cn(
+                sliding && item.path === active
+                  ? "nav-current relative pb-0.5"
+                  : "link-line"
+              )}
+            >
+              {item.label}
+            </span>
           </Link>
         </li>
       ))}

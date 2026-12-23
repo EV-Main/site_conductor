@@ -16,12 +16,15 @@ import { cn } from "@/shared/lib/utils";
 import { FOCUS_RING } from "../../focus";
 import { NavLinks } from "./nav-links";
 
-const BUTTON = cn("cursor-pointer py-3 pl-3 type-nav text-ink", FOCUS_RING);
+const BUTTON = cn(
+  "min-h-11 min-w-11 cursor-pointer py-3 pl-3 text-right type-nav text-ink hover:text-ink-mid active:text-ink-soft",
+  FOCUS_RING
+);
 
 // Turns the uikit's centred card into a full screen that only fades, and not
-// even that under reduced motion.
+// even that under reduced motion. The links rise in after it (`menu-rise`).
 const SHEET =
-  "top-0 left-0 flex h-dvh max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-y-auto rounded-none border-0 p-0 sm:max-w-none data-[state=open]:zoom-in-100 data-[state=closed]:zoom-out-100 motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none";
+  "top-0 left-0 flex h-dvh max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-y-auto overscroll-contain rounded-none border-0 p-0 sm:max-w-none ease-(--ev-ease-out) data-[state=closed]:duration-200 data-[state=closed]:zoom-out-100 data-[state=open]:duration-300 data-[state=open]:zoom-in-100 motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none";
 
 export type MobileMenuProps = {
   brand: ReactNode;
@@ -48,6 +51,7 @@ function Menu({
         aria-label={labels.dialog}
         // A portal renders outside the shell's scope.
         data-redesign
+        data-site-menu
         className={SHEET}
       >
         <Container className="flex h-16 shrink-0 items-center justify-between">
@@ -62,9 +66,9 @@ function Menu({
             <NavLinks
               items={primary}
               onNavigate={close}
-              className="flex flex-col gap-4"
+              className="menu-rise flex flex-col gap-4"
               linkClassName={cn(
-                "inline-block type-h1 text-ink aria-[current=page]:underline",
+                "inline-block py-0.5 type-h1 text-ink active:text-ink-mid",
                 FOCUS_RING
               )}
             />
@@ -74,7 +78,7 @@ function Menu({
             onNavigate={close}
             className="flex flex-col"
             linkClassName={cn(
-              "inline-block py-3 type-nav text-ink-mid hover:text-ink aria-[current=page]:text-ink",
+              "inline-block py-3 type-nav text-ink-mid hover:text-ink active:text-ink-soft aria-[current=page]:text-ink",
               FOCUS_RING
             )}
           />

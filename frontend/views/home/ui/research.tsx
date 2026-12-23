@@ -5,21 +5,39 @@ import { publicationsByKind } from "@/entities/publication";
 import { translate } from "@/shared/config/i18n";
 import { formatCalendarDate } from "@/shared/lib/intl";
 import { ArrowLink } from "@/shared/ui/arrow-link";
-import { Stagger, StaggerItem } from "@/shared/ui/motion";
 import { SectionTitle } from "@/shared/ui/section-title";
 
-import { ResearchRow } from "./research-row";
+import { ResearchList, type ResearchReport } from "./research-list";
 
 export function Research({ locale }: { locale: Locale }) {
   const t = translate(locale);
-  const reports = publicationsByKind("research", locale).slice(0, 3);
+  const kind = t("home.research.kind", "Research");
+  const reports = publicationsByKind("research", locale)
+    .slice(0, 3)
+    .map((report): ResearchReport => {
+      const pages =
+        report.pages && `${report.pages} ${t("home.research.pages", "pp")}`;
+      const minutes =
+        report.readingMinutes &&
+        `${report.readingMinutes} ${t("home.research.minutes", "min read")}`;
+      return {
+        href: localePath(locale, `/publications/${report.slug}`),
+        title: report.title,
+        date: formatCalendarDate(report.date, locale, "month"),
+        meta: [kind, pages].filter(Boolean).join(" · "),
+        category: report.category ?? kind,
+        facts: [pages, minutes].filter(Boolean).join(" · "),
+        summary: report.dek,
+        summaryId: `home-report-${report.slug}`,
+      };
+    });
   const all = (
-    <ArrowLink href={localePath(locale, "/publications")} className="min-h-11">
+    <ArrowLink href={localePath(locale, "/publications")}>
       {t("home.research.all", "All publications")}
     </ArrowLink>
   );
   return (
-    <section aria-labelledby="home-research" className="py-(--band-py)">
+    <section aria-labelledby="home-research" className="pb-(--band-py)">
       <Container className="flex flex-col gap-7 lg:gap-12">
         <div className="flex items-end justify-between gap-6">
           <SectionTitle
@@ -28,33 +46,13 @@ export function Research({ locale }: { locale: Locale }) {
           >
             {t("home.research.title", "From the research desk.")}
           </SectionTitle>
-          <div className="hidden lg:block">{all}</div>
+          <div className="hidden shrink-0 lg:block">{all}</div>
         </div>
-        <Stagger className="border-b border-border">
-          {reports.map(report => {
-            const date = formatCalendarDate(report.date, locale, "month");
-            const pages =
-              report.pages &&
-              `${report.pages} ${t("home.research.pages", "pp")}`;
-            const minutes =
-              report.readingMinutes &&
-              `${report.readingMinutes} ${t("home.research.minutes", "min read")}`;
-            return (
-              <StaggerItem key={report.slug}>
-                <ResearchRow
-                  publication={report}
-                  date={date}
-                  meta={[t("home.research.kind", "Research"), pages]
-                    .filter(Boolean)
-                    .join(" · ")}
-                  facts={[pages, minutes, date].filter(Boolean).join(" · ")}
-                  href={localePath(locale, `/publications/${report.slug}`)}
-                />
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
-        <div className="lg:hidden">{all}</div>
+        <ResearchList
+          reports={reports}
+          readLabel={t("publications.cta.readReport", "Read the report")}
+        />
+        <div className="-mt-3 lg:hidden">{all}</div>
       </Container>
     </section>
   );

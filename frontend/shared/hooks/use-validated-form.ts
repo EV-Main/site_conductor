@@ -1,4 +1,6 @@
 import { type FormEvent, useState } from "react";
+import { flushSync } from "react-dom";
+
 import type { FieldErrors } from "@/shared/lib/validation";
 
 /** Lifecycle of one submission, from untouched form to accepted payload. */
@@ -52,11 +54,14 @@ export function useValidatedForm<TFields extends Record<string, string>>({
     setStatus(prev => (prev === "error" ? "idle" : prev));
   };
 
-  async function submit(event: FormEvent) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const result = validate(fields);
     if (!isPayload(result)) {
-      setErrors(result.errors);
+      const form = event.currentTarget;
+      // Flushed, because the fields must be marked before one can be found.
+      flushSync(() => setErrors(result.errors));
+      form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       return;
     }
     setStatus("sending");

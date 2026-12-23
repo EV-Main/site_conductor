@@ -51,18 +51,20 @@ export function FilterChips({
               if (!empty) onChange(tab.value);
             }}
             className={cn(
-              "-mb-px flex min-h-11 min-w-11 items-baseline gap-1.5 border-b pt-3 pb-3.5 lg:pt-0 lg:pb-4.5",
+              "-mb-px flex min-h-11 min-w-11 items-stretch",
               on
-                ? "border-primary-ink text-ink"
+                ? "text-ink"
                 : empty
-                  ? "cursor-default border-transparent text-ink-soft"
-                  : "border-transparent text-ink-mid hover:text-ink",
+                  ? "cursor-default text-ink-soft"
+                  : "cursor-pointer text-ink-mid hover:text-ink active:text-ink-soft",
               FOCUS_RING
             )}
           >
-            <span className="type-nav">{tab.label}</span>
-            <span className="hidden type-label text-ink-soft lg:inline">
-              {counts[tab.value]}
+            <span className="tab-line flex items-baseline gap-1.5 pt-3 pb-3.5">
+              <span className="type-nav">{tab.label}</span>
+              <span className="hidden type-label text-ink-soft lg:inline">
+                {counts[tab.value]}
+              </span>
             </span>
           </button>
         );

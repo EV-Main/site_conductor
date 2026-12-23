@@ -164,6 +164,7 @@
 }
 
 @utility type-figure {
+  font-variant-numeric: lining-nums tabular-nums;
   font-family: var(--brand-font-display, Georgia), ui-serif, serif;
   font-weight: 300;
   font-size: var(--type-figure-size);
@@ -213,6 +214,7 @@
 }
 
 @utility type-caption {
+  font-variant-numeric: lining-nums tabular-nums;
   font-family: var(--font-sans, ui-sans-serif), sans-serif;
   font-weight: 400;
   font-size: var(--type-caption-size);
@@ -221,6 +223,7 @@
 }
 
 @utility type-label {
+  font-variant-numeric: lining-nums tabular-nums;
   font-family: var(--font-sans, ui-sans-serif), sans-serif;
   font-weight: 400;
   text-transform: none;
@@ -269,6 +272,7 @@
   /* The fallbacks only satisfy stylelint, which cannot see the uikit palette. */
   --primary-ink: var(--primary, currentColor);
   --ring: var(--primary, currentColor);
+  caret-color: var(--primary, currentColor);
 }
 
 /* The uikit writes its shadows into the utilities, so there is no theme token to
@@ -293,7 +297,580 @@
     animation: home-marquee 32s linear infinite;
   }
 
-  .home-marquee:hover {
-    animation-play-state: paused;
+  /* Not on touch: a tap would leave it paused. */
+  @media (hover: hover) {
+    .home-marquee:hover {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* The page's marquee runs under both edges instead of being cut by them. */
+.home-marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 4rem,
+    black calc(100% - 4rem),
+    transparent
+  );
+}
+
+/* ── Browser surfaces ────────────────────────────────────────────────────────
+   The root scrollbar belongs to <html>, which is outside the scope. */
+html:has([data-redesign]) {
+  scrollbar-color: var(--muted, currentColor) var(--background, transparent);
+}
+
+[data-redesign] {
+  caret-color: var(--primary-ink, currentColor);
+  accent-color: var(--primary, auto);
+  scrollbar-color: var(--muted, currentColor) transparent;
+  /* Every control has its own `:active` state instead of the grey flash. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Browsers paint an autofilled field in their own light colour, and only an
+   inset shadow covers it. The first layer repeats the focus underline, which
+   the browser's paint hides. */
+[data-redesign] :is(input, textarea):autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--primary-ink, currentColor);
+  box-shadow: inset 0 0 0 100vmax var(--background, transparent);
+}
+
+[data-redesign] .field-line:autofill:focus {
+  box-shadow:
+    inset 0 -2px 0 var(--primary-ink, currentColor),
+    inset 0 0 0 100vmax var(--background, transparent);
+}
+
+[data-redesign]::selection,
+[data-redesign] ::selection {
+  background-color: color-mix(
+    in srgb,
+    var(--primary-ink, currentColor) 36%,
+    transparent
+  );
+  color: var(--ink);
+}
+
+/* The sticky bar of the narrow layout must not cover an anchor's target. */
+@media (width < 1024px) {
+  html:has([data-redesign]) {
+    scroll-padding-top: 5rem;
+  }
+}
+
+/* ── States ──────────────────────────────────────────────────────────────────
+   One transition for every control. In the base layer, so a utility can still
+   replace it. */
+@layer base {
+  [data-redesign] {
+    --default-transition-duration: var(--ev-dur-fast, 180ms);
+    --default-transition-timing-function: var(--ev-ease-out, ease-out);
+  }
+
+  [data-redesign] :is(a, button, input, textarea, label) {
+    transition-property:
+      color, background-color, border-color, background-size, opacity,
+      text-decoration-color;
+    transition-duration: var(--ev-dur-fast, 180ms);
+    transition-timing-function: var(--ev-ease-out, ease-out);
+  }
+
+  /* No double-tap zoom and no selected label when an arrow is tapped twice. */
+  [data-redesign] :is(a, button) {
+    touch-action: manipulation;
+  }
+
+  [data-redesign] button {
+    user-select: none;
+  }
+
+  [data-redesign] button:not(:disabled, [aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  [data-redesign] a {
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.25em;
+  }
+
+  [data-redesign] :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
+  [data-redesign] :is(p, li, dd) {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* The arrow of a link or a row leans the way it points. */
+  [data-redesign] [data-arrow] {
+    display: inline-block;
+    transition: translate var(--ev-dur-base, 280ms) var(--ev-ease-out, ease-out);
+  }
+
+  /* A rule that draws itself under the label of the link around it. */
+  .link-line {
+    padding-bottom: 0.125rem;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0
+      1px;
+    box-decoration-break: clone;
+    transition: background-size var(--ev-dur-base, 280ms)
+      var(--ev-ease-out, ease-out);
+  }
+
+  :is(a, button):is(:focus-visible, [aria-current]) > .link-line {
+    background-size: 100% 1px;
+  }
+
+  a[aria-current] > .link-line {
+    background-image: linear-gradient(
+      var(--primary-ink, currentColor),
+      var(--primary-ink, currentColor)
+    );
+  }
+
+  /* The marker of a tab, as wide as its label, on the row's own rule. */
+  .tab-line {
+    position: relative;
+  }
+
+  .tab-line::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--primary-ink, currentColor);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale var(--ev-dur-base, 280ms) var(--ev-ease-out, ease-out);
+  }
+
+  :is([aria-pressed="true"], [aria-current], [data-active="true"])
+    > .tab-line::after {
+    scale: 1 1;
+  }
+
+  /* The accent underline of a focused field: it is the field's focus mark. */
+  .field-line {
+    background: linear-gradient(
+        var(--field-line, var(--primary-ink, currentColor)),
+        var(--field-line, var(--primary-ink, currentColor))
+      )
+      no-repeat 0 100% / 0 2px;
+  }
+
+  .field-line:focus {
+    background-size: 100% 2px;
+  }
+
+  .field-line[aria-invalid="true"] {
+    --field-line: var(--accent-error, currentColor);
+  }
+
+  @media (hover: hover) {
+    :is(a, button):hover > .link-line {
+      background-size: 100% 1px;
+    }
+
+    :is(a, button, .group):not([aria-disabled="true"]):hover [data-arrow] {
+      translate: 0.25rem 0;
+    }
+
+    :is(a, button, .group):not([aria-disabled="true"]):hover
+      [data-arrow="back"] {
+      translate: -0.25rem 0;
+    }
+  }
+}
+
+/* ── Entrances ───────────────────────────────────────────────────────────────
+   The one entrance of a page: its title rises from behind its own baseline. The
+   clip and the travel are the same length, so the baseline stays still. CSS and
+   not the motion library, so it starts with the first paint. */
+@keyframes title-rise {
+  from {
+    clip-path: inset(-0.3em -0.1em 1em);
+    translate: 0 1em;
+  }
+  to {
+    clip-path: inset(-0.3em -0.1em -0.3em);
+    translate: 0 0;
+  }
+}
+
+@keyframes menu-rise {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@keyframes bar-rule {
+  to {
+    border-color: var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title-rise {
+    animation: title-rise 900ms var(--ev-ease-out, ease-out) backwards;
+  }
+
+  .title-rise-late {
+    animation-delay: 110ms;
+  }
+
+  .menu-rise > li {
+    animation: menu-rise 480ms var(--ev-ease-out, ease-out) backwards;
+  }
+
+  .menu-rise > li:nth-child(2) {
+    animation-delay: 40ms;
+  }
+
+  .menu-rise > li:nth-child(3) {
+    animation-delay: 80ms;
+  }
+
+  .menu-rise > li:nth-child(4) {
+    animation-delay: 120ms;
+  }
+
+  .menu-rise > li:nth-child(n + 5) {
+    animation-delay: 160ms;
+  }
+
+  /* The sticky bar gets its rule once the page moves under it. */
+  @supports (animation-timeline: scroll()) {
+    .bar-rule {
+      animation: bar-rule linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 3rem;
+    }
+  }
+}
+
+/* The motion library writes its start state inline, on the server too. Without
+   motion or without scripts nothing may wait in that state. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  [data-reveal] {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-redesign] :is([data-arrow], .link-line, .field-line),
+  .tab-line::after {
+    transition: none;
+  }
+
+  [data-redesign] [data-arrow] {
+    translate: none;
+  }
+}
+
+/* ── Between pages ───────────────────────────────────────────────────────────
+   React's <ViewTransition> (application/layout/route-transition) names the page
+   box. The old page only fades, so it never holds the new one back. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@keyframes page-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+::view-transition-old(.page-exit) {
+  animation: page-exit 120ms ease-out both;
+}
+
+::view-transition-new(.page-enter) {
+  /* Starts when the old page is gone, so that two pages never show at once. */
+  animation: page-enter 300ms var(--ev-ease-out, ease-out) 100ms both;
+}
+
+/* The rule under the current page of the header slides to the next one. */
+.nav-current::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--primary-ink, currentColor);
+  view-transition-name: nav-current;
+}
+
+::view-transition-group(nav-current) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ev-ease-out, ease-out);
+}
+
+/* The bar is sticky here, so the page must pass under it. */
+@media (width < 1024px) {
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(site-header) {
+    z-index: 1;
+  }
+
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+}
+
+/* The open menu covers the page and fades by itself. With the parts named, the
+   old page would be painted over it. */
+:root:has([data-site-menu]) [data-redesign] :is(.site-header, main > div) {
+  view-transition-name: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes route-progress {
+  from {
+    scale: 0 1;
+  }
+}
+
+.route-progress {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--primary-ink, currentColor);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Slows down and never reaches the end: how long is left is not known. */
+  .route-progress {
+    scale: 0.9 1;
+    transform-origin: left;
+    animation: route-progress 10s cubic-bezier(0.05, 0.7, 0.1, 1);
+  }
+}
+
+/* ── Compiled documents ──────────────────────────────────────────────────────
+   The whitepaper and the reports (shared/ui/document-reader). `prose` sets the
+   rhythm; this sets the site's type and what the builds need. */
+.document-column {
+  max-width: calc(44rem + 2 * var(--page-px, 0px));
+  margin-inline: auto;
+  padding: 3rem var(--page-px, 0px) 5rem;
+}
+
+@keyframes document-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes skeleton {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .document-body {
+    animation: document-in 320ms var(--ev-ease-out, ease-out);
+  }
+
+  /* The first delay keeps a skeleton of a fast document invisible. */
+  .skeleton {
+    animation:
+      document-in 300ms 150ms ease-out backwards,
+      skeleton 2.4s 450ms ease-in-out infinite;
+  }
+}
+
+.document-body {
+  --tw-prose-body: var(--ink-mid);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--ink);
+  --tw-prose-code: var(--ink);
+  --tw-prose-bullets: var(--ink-soft);
+  --tw-prose-counters: var(--ink-soft);
+  --tw-prose-captions: var(--ink-soft);
+  --tw-prose-hr: var(--border);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+
+  font-size: 1rem;
+  line-height: 1.75;
+  hyphens: auto;
+}
+
+.document-body :is(h2, h3, h4) {
+  font-weight: 300;
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+.document-body h2 {
+  margin: 2.25em 0 0.75em;
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-lh);
+}
+
+.document-body h3 {
+  margin: 2em 0 0.6em;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+/* The title of the document itself, which was its <h1>. */
+.document-body > h2:first-child {
+  margin-top: 0;
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-lh);
+}
+
+.document-body .authors {
+  color: var(--ink-soft);
+}
+
+/* "Index Terms": the build prints this line for the PDF only. */
+.document-body > .authors + p + p {
+  display: none;
+}
+
+.document-body a {
+  text-decoration-color: var(--primary-ink, currentColor);
+  text-underline-offset: 0.25em;
+}
+
+.document-body code {
+  font-weight: 400;
+}
+
+.document-body code::before,
+.document-body code::after {
+  content: none;
+}
+
+.document-body :is(img, svg) {
+  max-width: 100%;
+  height: auto;
+  margin: 1.75em auto;
+}
+
+/* Formulas are drawn as glyphs with a black fill. */
+.document-body :is(p, span) > svg {
+  display: inline !important;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.document-body :is(p svg, span svg, > svg) :is(use, path) {
+  fill: var(--ink);
+}
+
+/* The charts keep the dark-on-light palette of the PDF, so they sit on paper. */
+.document-body figure :is(img, svg) {
+  padding: 0.75rem;
+  background: var(--ink);
+}
+
+.document-body :is(figcaption, figure p) {
+  color: var(--ink-soft);
+  font-size: var(--type-caption-size);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.document-body table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  overflow-x: auto;
+  font-size: var(--type-caption-size);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.document-body :is(th, td) {
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--border);
+}
+
+/* The native help dialog, on the clock of the uikit ones. */
+.native-dialog {
+  opacity: 0;
+  transition:
+    opacity var(--ev-dur-fast, 180ms) var(--ev-ease-out, ease-out),
+    overlay var(--ev-dur-fast, 180ms) allow-discrete,
+    display var(--ev-dur-fast, 180ms) allow-discrete;
+}
+
+.native-dialog[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .native-dialog[open] {
+    opacity: 0;
+  }
+}
+
+/* A phone's tab row that scrolls: the side with more tabs fades out. */
+.tab-scroller {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade-start),
+    black calc(100% - var(--fade-end)),
+    transparent
+  );
+  scrollbar-width: none;
+}
+
+.tab-scroller[data-more-start="true"] {
+  --fade-start: 3rem;
+}
+
+.tab-scroller[data-more-end="true"] {
+  --fade-end: 3rem;
+}
+
+/* The home's report list has a preview column only where a pointer can hover:
+   a wide touch screen gets the plain list. */
+@custom-variant desk {
+  @media (width >= 64rem) and (hover: hover) {
+    @slot;
   }
 }

@@ -90,10 +90,7 @@ export function LegalPage({
               <p className="type-body text-ink-soft">
                 {t("legal.questions", "Questions about this document?")}
               </p>
-              <ArrowLink
-                href={localePath(locale, "/contact")}
-                className="min-h-11"
-              >
+              <ArrowLink href={localePath(locale, "/contact")}>
                 {t("legal.contactUs", "Contact us")}
               </ArrowLink>
             </footer>

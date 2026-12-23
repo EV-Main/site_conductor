@@ -22,12 +22,12 @@ export function RoleRow({
     <Link
       href={localePath(locale, `/hiring/${vacancy.slug}`)}
       className={cn(
-        "group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-2 py-4.5 hover:bg-ink/5 lg:py-7",
+        "group -mx-4 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-2 px-4 py-4.5 hover:bg-ink/5 active:bg-ink/10 lg:py-7",
         ROW_GRID,
         FOCUS_RING
       )}
     >
-      <h3 className="min-w-0 type-h3 break-words text-ink underline-offset-4 group-hover:underline lg:col-span-6">
+      <h3 className="min-w-0 type-h3 break-words text-ink lg:col-span-6">
         {vacancy.title}
       </h3>
       <p className="col-span-full row-start-2 type-caption text-ink-soft lg:col-span-5 lg:col-start-7 lg:row-start-1 lg:grid lg:grid-cols-5 lg:gap-x-(--layout-gap) lg:type-body lg:text-ink-mid">
@@ -39,7 +39,8 @@ export function RoleRow({
       </p>
       <span
         aria-hidden
-        className="col-start-2 row-start-1 type-lead text-ink-mid lg:col-start-12 lg:justify-self-end"
+        data-arrow
+        className="col-start-2 row-start-1 type-lead text-ink-mid group-hover:text-ink lg:col-start-12 lg:justify-self-end"
       >
         →
       </span>

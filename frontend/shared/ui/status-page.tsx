@@ -27,9 +27,11 @@ export function StatusPage({
       <Container className="flex flex-col items-start gap-5 lg:gap-8">
         <p className="type-label text-ink-soft">{eyebrow}</p>
         <p className="type-figure text-ink-soft">{code}</p>
-        <h1 className="type-h1 break-words text-ink">{headline}</h1>
+        <h1 className="title-rise type-h1 break-words text-ink">{headline}</h1>
         <p className="max-w-180 type-lead text-ink-mid">{subtext}</p>
-        <div className="flex flex-wrap items-center gap-6">{children}</div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          {children}
+        </div>
       </Container>
     </section>
   );

@@ -27,11 +27,11 @@ export function LinkColumns({ locale }: { locale: Locale }) {
                   href={link.href}
                   className={cn(
                     // Half of a 320px screen is narrower than some legal terms.
-                    "inline-block py-3 type-nav wrap-break-word hyphens-auto text-ink-mid hover:text-ink lg:py-0.5",
+                    "inline-block min-w-11 py-3 type-nav wrap-break-word hyphens-auto text-ink-mid hover:text-ink active:text-ink-soft lg:py-0.5",
                     FOCUS_RING
                   )}
                 >
-                  {link.label}
+                  <span className="link-line">{link.label}</span>
                 </Link>
               </li>
             ))}

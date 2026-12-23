@@ -35,7 +35,7 @@ export function EntryRow({
     <article
       id={id}
       className={cn(
-        "group relative grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-2.5 border-t border-border py-5 has-focus-visible:ring-2 has-focus-visible:ring-ring lg:grid-cols-[10rem_1fr_8.75rem_7.5rem_auto] lg:py-8",
+        "group relative grid before:pointer-events-none before:absolute before:-inset-x-4 before:inset-y-0 before:transition-colors hover:before:bg-ink/5 has-[a:active]:before:bg-ink/10 grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-2.5 border-t border-border py-5 has-focus-visible:before:ring-2 has-focus-visible:before:ring-ring lg:grid-cols-[10rem_1fr_8.75rem_7.5rem_auto] lg:py-8",
         className
       )}
     >
@@ -50,7 +50,7 @@ export function EntryRow({
         <Heading className="type-h3 break-words text-ink">
           <Link
             href={localePath(locale, href(publication))}
-            className="underline-offset-4 group-hover:underline after:absolute after:inset-0 focus-visible:outline-hidden"
+            className="after:absolute after:inset-0 focus-visible:outline-hidden"
           >
             {publication.title}
           </Link>
@@ -67,7 +67,8 @@ export function EntryRow({
       </p>
       <span
         aria-hidden
-        className="col-start-2 row-start-1 type-lead text-ink-mid lg:col-start-5"
+        data-arrow
+        className="col-start-2 row-start-1 type-lead text-ink-mid group-hover:text-ink lg:col-start-5"
       >
         →
       </span>
