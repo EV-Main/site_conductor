@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { ArrowLeft } from "lucide-react";
-import { Button } from "@evinvest/uikit";
 import { reportError } from "@/features/error-monitoring";
+import { ArrowLink } from "@/shared/ui/arrow-link";
+import { outlineButtonClass } from "@/shared/ui/outline-button-link";
 import { StatusPage } from "@/shared/ui/status-page";
 import { useStatusCopy, type StatusCopy } from "@/shared/ui/status-copy";
 
@@ -48,22 +48,15 @@ export default function Error({
     <StatusPage
       code="500"
       eyebrow={copy.eyebrow}
-      headlineLead={copy.headlineLead}
-      headlineAccent={copy.headlineAccent}
+      headline={`${copy.headlineLead}${copy.headlineAccent}.`}
       subtext={copy.subtext}
     >
-      <Button type="button" size="touch" onClick={reset}>
-        {copy.tryAgain}
-      </Button>
-      <Button
-        href={copy.homeHref}
-        variant="outline"
-        size="touch"
-        className="gap-2"
-      >
-        <ArrowLeft aria-hidden className="size-4" />
+      <button type="button" onClick={reset} className={outlineButtonClass()}>
+        <span className="type-nav">{copy.tryAgain}</span>
+      </button>
+      <ArrowLink href={copy.homeHref} className="min-h-11">
         {copy.backHome}
-      </Button>
+      </ArrowLink>
     </StatusPage>
   );
 }

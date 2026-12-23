@@ -1,13 +1,12 @@
 import type { Locale } from "@evinvest/i18n";
 
 import { teamPersonNodes } from "@/entities/team";
+import { englishMeta } from "@/shared/seo/locale-metadata";
 import { PageGraph } from "@/shared/seo/page-graph";
 import { ORG_ID } from "@/shared/seo/json-ld";
 
 const PATH = "/team";
-const NAME = "Team";
-const DESCRIPTION =
-  "The cross-border investment, risk and development team behind EV Investment.";
+const { title: NAME, description: DESCRIPTION } = englishMeta("team");
 
 // /team is the canonical page for the people entities the homepage also lists —
 // same Person @ids (see entities/team/seo), so the two pages reinforce one set

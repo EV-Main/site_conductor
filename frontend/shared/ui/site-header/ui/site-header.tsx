@@ -18,14 +18,7 @@ import { HomeLink } from "./home-link";
 import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
 
-/** `fontClassName` is for the menu's portal; only app layers own font files. */
-export function SiteHeader({
-  locale,
-  fontClassName,
-}: {
-  locale: Locale;
-  fontClassName: string;
-}) {
+export function SiteHeader({ locale }: { locale: Locale }) {
   const t = translate(locale);
   const primary = resolveNav(PRIMARY_NAV, locale, t);
   const [login] = resolveNav([INVESTOR_LOGIN], locale, t);
@@ -62,7 +55,6 @@ export function SiteHeader({
                 ...resolveNav([INVESTOR_LOGIN, OPEN_ACCOUNT], locale, t),
                 ...resolveNav(LEGAL_NAV, locale, t),
               ]}
-              fontClassName={fontClassName}
               labels={{
                 open: t("chrome.header.menu", "Menu"),
                 close: t("chrome.header.close", "Close"),

@@ -3,7 +3,7 @@ import type { Locale } from "@evinvest/i18n";
 import { TeamHero } from "./hero";
 import { TeamLeadership } from "./leadership";
 import { TeamNext } from "./next";
-import { TeamOffices } from "./offices";
+import { OfficesSection } from "@/shared/ui/offices-section";
 import { TeamPhilosophy } from "./philosophy";
 import { TeamStructuredData } from "./team-structured-data";
 
@@ -16,7 +16,7 @@ export function TeamPageView({ locale }: { locale: Locale }) {
       <TeamHero locale={locale} />
       <TeamLeadership locale={locale} />
       <TeamPhilosophy locale={locale} />
-      <TeamOffices locale={locale} />
+      <OfficesSection locale={locale} />
       <TeamNext locale={locale} />
     </>
   );

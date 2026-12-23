@@ -54,7 +54,7 @@ export default async function Page({
         name={t("whitepaper.name", "Whitepaper")}
         description={t(
           "meta.whitepaper.description",
-          "EV Investment whitepaper — our institutional thesis on coastal real estate in Quy Nhơn, Vietnam."
+          "The EV Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam."
         )}
         trail={[
           {

@@ -11,13 +11,7 @@ import { tourCopy } from "./showcase-copy";
 import { ShowcaseScreen } from "./showcase-screen";
 import { ShowcaseTour } from "./showcase-tour";
 
-export function Showcase({
-  locale,
-  fontClassName,
-}: {
-  locale: Locale;
-  fontClassName: string;
-}) {
+export function Showcase({ locale }: { locale: Locale }) {
   const t = translate(locale);
   const teaser = [
     t(
@@ -70,7 +64,7 @@ export function Showcase({
               </li>
             ))}
           </ol>
-          <ShowcaseTour copy={tourCopy(t)} fontClassName={fontClassName} />
+          <ShowcaseTour copy={tourCopy(t)} />
         </div>
         <Reveal className="min-w-0">
           <ShowcaseScreen

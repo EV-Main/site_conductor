@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 import { reportError } from "@/features/error-monitoring";
 import { ServerError } from "@evinvest/uikit";
-import { fontInter, fontPlayfair } from "@/application/styles/fonts";
+import { fontInter } from "@/application/styles/fonts";
+import { fontSourceSerif } from "@/application/styles/fonts/source-serif";
 import "@/application/styles/globals.css";
 
 // The last resort: `app/[locale]/error.tsx` catches anything thrown *inside* the
@@ -27,7 +28,7 @@ export default function GlobalError({
   return (
     <html
       lang="en"
-      className={`dark ${fontInter.variable} ${fontPlayfair.variable}`}
+      className={`dark ${fontInter.variable} ${fontSourceSerif.variable}`}
     >
       <body>
         {/* No `reset`: the boundary that failed is the document, so re-rendering

@@ -9,14 +9,7 @@ import { Research } from "./research";
 import { Showcase } from "./showcase";
 import { Thesis } from "./thesis";
 
-export function HomeView({
-  locale,
-  fontClassName,
-}: {
-  locale: Locale;
-  /** Passed by the route: only app/ may reach the shell's font files. */
-  fontClassName: string;
-}) {
+export function HomeView({ locale }: { locale: Locale }) {
   return (
     <>
       <Hero locale={locale} />
@@ -24,7 +17,7 @@ export function HomeView({
       <Facts locale={locale} />
       <Thesis locale={locale} />
       <Directions locale={locale} />
-      <Showcase locale={locale} fontClassName={fontClassName} />
+      <Showcase locale={locale} />
       <Research locale={locale} />
       <Leadership locale={locale} />
     </>

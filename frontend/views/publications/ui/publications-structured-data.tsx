@@ -1,11 +1,10 @@
 import { allPublications } from "@/entities/publication";
+import { englishMeta } from "@/shared/seo/locale-metadata";
 import { PageGraph } from "@/shared/seo/page-graph";
 import { ldAbs, ORG_ID } from "@/shared/seo/json-ld";
 
 const PATH = "/publications";
-const NAME = "Field Notes & Research";
-const DESCRIPTION =
-  "EV Investment publications — field notes filmed in Quy Nhơn and institutional research on Vietnam coastal real estate.";
+const { title: NAME, description: DESCRIPTION } = englishMeta("publications");
 
 // The hub as a CollectionPage over an ItemList of the articles, newest first
 // (PUBLICATIONS is date-descending — see entities/publication/model/catalogue).
@@ -25,7 +24,7 @@ export function PublicationsStructuredData() {
       name={NAME}
       description={DESCRIPTION}
       type="CollectionPage"
-      trail={[{ name: "Publications", path: PATH }]}
+      trail={[{ name: NAME, path: PATH }]}
       webPageExtras={{
         about: { "@id": ORG_ID },
         mainEntity: {

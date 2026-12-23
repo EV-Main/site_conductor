@@ -1,9 +1,9 @@
-import { ArrowLeft } from "lucide-react";
-import { Button } from "@evinvest/uikit";
 import { localePath, type Locale } from "@evinvest/i18n";
 
 import type { Translate } from "@evinvest/i18n";
 import { translate } from "@/shared/config/i18n";
+import { ArrowLink } from "@/shared/ui/arrow-link";
+import { OutlineButtonLink } from "@/shared/ui/outline-button-link";
 import { StatusPage } from "@/shared/ui/status-page";
 
 /**
@@ -29,8 +29,8 @@ const CODE = {
   unauthorized: "401",
 } as const;
 
-// The trailing space on each `headlineLead` is load-bearing: StatusPage
-// concatenates lead and accent into one line.
+// The trailing space on each `headlineLead` is load-bearing: lead and accent
+// are concatenated into one headline.
 const COPY = (t: Translate): Record<StatusKind, Record<string, string>> => ({
   notFound: {
     eyebrow: t("status.notFound.eyebrow", "Page not found"),
@@ -87,17 +87,20 @@ export function LocalisedStatus({
     <StatusPage
       code={CODE[kind]}
       eyebrow={copy.eyebrow}
-      headlineLead={copy.headlineLead}
-      headlineAccent={copy.headlineAccent}
+      headline={`${copy.headlineLead}${copy.headlineAccent}.`}
       subtext={copy.subtext}
     >
-      <Button href={localePath(locale, "/")} size="touch" className="gap-2">
-        <ArrowLeft aria-hidden className="size-4" />
+      <OutlineButtonLink href={localePath(locale, "/")}>
         {t("status.backHome", "Back to home")}
-      </Button>
-      <Button href={secondary.href} variant="outline" size="touch">
+      </OutlineButtonLink>
+      {/* The sign-in target is not a page of this app: nothing to prefetch. */}
+      <ArrowLink
+        href={secondary.href}
+        prefetch={kind === "unauthorized" ? false : null}
+        className="min-h-11"
+      >
         {secondary.label}
-      </Button>
+      </ArrowLink>
     </StatusPage>
   );
 }

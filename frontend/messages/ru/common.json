@@ -163,17 +163,17 @@
     "en": "Skip to content",
     "t": "Перейти к содержимому"
   },
-  "contact.channel.general": {
-    "en": "Email",
-    "t": "Почта"
-  },
-  "contact.eyebrow": {
-    "en": "Contact",
-    "t": "Контакты"
-  },
   "contact.form.email.placeholder": {
     "en": "jane@example.com",
     "t": "ivan@example.com"
+  },
+  "contact.form.footnote": {
+    "en": "We reply personally, usually within two business days.",
+    "t": "Мы отвечаем лично, обычно в течение двух рабочих дней."
+  },
+  "contact.form.intro": {
+    "en": "Prefer email? Write to us directly.",
+    "t": "Удобнее по почте? Напишите нам напрямую."
   },
   "contact.form.message.label": {
     "en": "Message",
@@ -203,25 +203,9 @@
     "en": "Questions about a role, an investment, or one of our coastal developments? Send a note and a person — not a bot — will reply.",
     "t": "Вопросы о вакансии, инвестициях или одном из наших прибрежных проектов? Напишите нам — ответит человек, а не бот."
   },
-  "contact.office.hcmc.city": {
-    "en": "Ho Chi Minh City",
-    "t": "Хошимин"
-  },
-  "contact.office.hcmc.line": {
-    "en": "Investor relations · District 1",
-    "t": "Отношения с инвесторами · Район 1"
-  },
-  "contact.office.hq.city": {
-    "en": "Quy Nhơn",
-    "t": "Куинён"
-  },
-  "contact.office.hq.line": {
-    "en": "Coastal HQ · Bình Định, Vietnam",
-    "t": "Прибрежный головной офис · Биньдинь, Вьетнам"
-  },
   "contact.title": {
-    "en": "Let's *talk*.",
-    "t": "Давайте *поговорим*."
+    "en": "Let's talk.",
+    "t": "Давайте поговорим."
   },
   "document.downloadAria": {
     "en": "Download {title} as PDF",
@@ -799,10 +783,6 @@
     "en": "Effective date",
     "t": "Дата вступления в силу"
   },
-  "legal.eyebrow": {
-    "en": "Legal",
-    "t": "Правовая информация"
-  },
   "legal.privacy.controller.title": {
     "en": "Who is responsible",
     "t": "Кто отвечает за данные"
@@ -944,16 +924,16 @@
     "t": "Проверка личности"
   },
   "meta.contact.description": {
-    "en": "Get in touch with EV Investment — hiring, investment, and our coastal developments in Quy Nhơn, Vietnam.",
-    "t": "Свяжитесь с EV Investment — вакансии, инвестиции и наши прибрежные проекты в Куинёне, Вьетнам."
+    "en": "Contact EV Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City.",
+    "t": "Свяжитесь с EV Investment через форму или по почте. Офисы в Куинёне и Хошимине."
   },
   "meta.contact.title": {
     "en": "Contact",
     "t": "Контакты"
   },
   "meta.hiring.description": {
-    "en": "Join EV Investment — senior roles across investment, development, and client advisory for premium coastal developments in Quy Nhơn, Vietnam.",
-    "t": "Присоединяйтесь к EV Investment — руководящие позиции в инвестициях, девелопменте и консультировании клиентов для премиальных прибрежных проектов в Куинёне, Вьетнам."
+    "en": "We hire senior people across investment, development and client advisory — in Quy Nhon and Ho Chi Minh City.",
+    "t": "Мы нанимаем опытных специалистов в инвестиции, девелопмент и консультирование клиентов — в Куинёне и Хошимине."
   },
   "meta.hiring.title": {
     "en": "Hiring",
@@ -980,12 +960,12 @@
     "t": "Публикация не найдена"
   },
   "meta.publications.description": {
-    "en": "EV Investment publications — field notes filmed in Quy Nhơn and institutional research on Vietnam coastal real estate.",
-    "t": "Публикации EV Investment — полевые заметки, снятые в Куинёне, и институциональные исследования прибрежной недвижимости Вьетнама."
+    "en": "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from EV Investment.",
+    "t": "Исследования, полевые заметки и whitepaper о прибрежной недвижимости Вьетнама от EV Investment."
   },
   "meta.publications.title": {
-    "en": "Field Notes & Research",
-    "t": "Полевые заметки и исследования"
+    "en": "Publications",
+    "t": "Публикации"
   },
   "meta.risk.description": {
     "en": "The risks of investing through EV Investment — read before subscribing.",
@@ -996,8 +976,8 @@
     "t": "Раскрытие рисков"
   },
   "meta.team.description": {
-    "en": "The cross-border investment, risk and development team behind EV Investment — a Quy Nhơn–based fund building institutional access to Vietnam's premium coastal real estate.",
-    "t": "Команда по трансграничным инвестициям, рискам и девелопменту, стоящая за EV Investment — фондом из Куинёна, который строит институциональный доступ к премиальной прибрежной недвижимости Вьетнама."
+    "en": "Investment, risk and technology specialists building institutional access to Vietnam’s coastal real estate — from an office in Quy Nhon.",
+    "t": "Специалисты по инвестициям, рискам и технологиям, которые открывают институциональный доступ к прибрежной недвижимости Вьетнама — из офиса в Куинёне."
   },
   "meta.team.title": {
     "en": "Team",
@@ -1020,12 +1000,16 @@
     "t": "{title} — Вакансии"
   },
   "meta.whitepaper.description": {
-    "en": "EV Investment whitepaper — our institutional thesis on coastal real estate in Quy Nhơn, Vietnam.",
-    "t": "Whitepaper EV Investment — наш институциональный тезис о прибрежной недвижимости в Куинёне, Вьетнам."
+    "en": "The EV Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam.",
+    "t": "Whitepaper EV Investment: основной тезис о прибрежной недвижимости в Куинёне, Вьетнам."
   },
   "meta.whitepaper.title": {
     "en": "Whitepaper",
     "t": "Whitepaper"
+  },
+  "nav.contact": {
+    "en": "Contact",
+    "t": "Контакты"
   },
   "nav.publications": {
     "en": "Publications",

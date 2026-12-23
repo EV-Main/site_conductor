@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@evinvest/i18n";
 
-import { fontSourceSerif } from "@/application/styles/fonts/source-serif";
 import { translate } from "@/shared/config/i18n";
 import { cn } from "@/shared/lib/utils";
 import { FOCUS_RING } from "@/shared/ui/focus";
@@ -18,10 +17,7 @@ export function SiteShell({
 }) {
   const t = translate(locale);
   return (
-    <div
-      data-redesign
-      className={cn(fontSourceSerif.variable, "flex min-h-svh flex-col")}
-    >
+    <div data-redesign className="flex min-h-svh flex-col">
       <a
         href="#main"
         className={cn(
@@ -31,7 +27,7 @@ export function SiteShell({
       >
         {t("chrome.skipToContent", "Skip to content")}
       </a>
-      <SiteHeader locale={locale} fontClassName={fontSourceSerif.variable} />
+      <SiteHeader locale={locale} />
       <main id="main" tabIndex={-1} className="flex-1 outline-hidden">
         {children}
       </main>

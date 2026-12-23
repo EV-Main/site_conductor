@@ -19,11 +19,12 @@ export const SITE = {
   name: "EV Investment Fund",
   shortName: "EV Invest",
   alternateName: "Quy Nhon Fund",
-  tagline: "Invest in China+1 narrative",
+  tagline: "Coastal real estate in Quy Nhon, Vietnam",
   // Reused as the default meta description, the Organization / WebSite
   // description, and the OG image alt.
+  // The lead of the home page.
   description:
-    "Through Vietnam, with Quy-Nhon based fund, - we have direct pulse on Real Estate and tourist flows. Follow the money.",
+    "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate.",
   // Brand palette (mirrors @evinvest/uikit tokens). manifest theme_color and the
   // generated OG/icon art use raw hex (manifest forbids oklch).
   theme: {
@@ -38,8 +39,6 @@ export const SITE = {
   // locale here + a messages layer to light up `alternates.languages` everywhere.
   defaultLocale: "en",
   locales: ["en"] as const,
-  // Funding rails — feeds FinancialService.paymentAccepted + on-page copy.
-  paymentAccepted: ["Bank transfer (SWIFT)", "Cryptocurrency"],
   // Optional social/X handle for twitter:site (e.g. "@evinvest"). Empty = omitted.
   twitterHandle: "",
   // TODO(owner): fill from real records — these feed Organization JSON-LD trust

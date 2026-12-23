@@ -32,35 +32,35 @@ const META = (t: Translate) => ({
     title: t("meta.team.title", "Team"),
     description: t(
       "meta.team.description",
-      "The cross-border investment, risk and development team behind EV Investment — a Quy Nhơn–based fund building institutional access to Vietnam's premium coastal real estate."
+      "Investment, risk and technology specialists building institutional access to Vietnam’s coastal real estate — from an office in Quy Nhon."
     ),
   },
   hiring: {
     title: t("meta.hiring.title", "Hiring"),
     description: t(
       "meta.hiring.description",
-      "Join EV Investment — senior roles across investment, development, and client advisory for premium coastal developments in Quy Nhơn, Vietnam."
+      "We hire senior people across investment, development and client advisory — in Quy Nhon and Ho Chi Minh City."
     ),
   },
   contact: {
     title: t("meta.contact.title", "Contact"),
     description: t(
       "meta.contact.description",
-      "Get in touch with EV Investment — hiring, investment, and our coastal developments in Quy Nhơn, Vietnam."
+      "Contact EV Investment by form or email. Offices in Quy Nhon and Ho Chi Minh City."
     ),
   },
   publications: {
-    title: t("meta.publications.title", "Field Notes & Research"),
+    title: t("meta.publications.title", "Publications"),
     description: t(
       "meta.publications.description",
-      "EV Investment publications — field notes filmed in Quy Nhơn and institutional research on Vietnam coastal real estate."
+      "Research, field notes and the whitepaper on Vietnam’s coastal real estate, from EV Investment."
     ),
   },
   whitepaper: {
     title: t("meta.whitepaper.title", "Whitepaper"),
     description: t(
       "meta.whitepaper.description",
-      "EV Investment whitepaper — our institutional thesis on coastal real estate in Quy Nhơn, Vietnam."
+      "The EV Investment whitepaper: the standing thesis on coastal real estate in Quy Nhon, Vietnam."
     ),
   },
   terms: {
@@ -87,6 +87,12 @@ const META = (t: Translate) => ({
 });
 
 export type MetaNamespace = keyof ReturnType<typeof META>;
+
+/// The English copy of a page, for its JSON-LD: the graph is English in every
+/// locale, and reading it from here keeps it in step with the metadata.
+export function englishMeta(ns: MetaNamespace) {
+  return META(translate(DEFAULT_LOCALE))[ns];
+}
 
 /// The metadata itself, for pages that need to extend the result (e.g.
 /// /publications spreads an RSS `alternates.types` onto it).

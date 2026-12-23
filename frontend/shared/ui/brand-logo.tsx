@@ -36,7 +36,7 @@ const LETTERS = {
   monogram: <MeanV />,
 };
 
-/** Figma "Logo / Mean bar", set as text. Needs the redesign's font class above it. */
+/** Figma "Logo / Mean bar", set as text. */
 export function BrandLogo({
   variant,
   className,
