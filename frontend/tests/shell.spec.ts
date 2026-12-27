@@ -343,10 +343,10 @@ test(
   }
 );
 
-// The titles of shared/seo/locale-metadata.ts under the template of
+// The titles of shared/seo/meta-copy.ts under the template of
 // application/metadata.ts. The head does not depend on the viewport.
 const TITLES = [
-  { path: "/", title: "Coastal real estate in Quy Nhon, Vietnam" },
+  { path: "/", title: "Expected value, on the ground." },
   { path: "/publications", title: "Publications" },
   { path: "/team", title: "Team" },
   { path: "/hiring", title: "Hiring" },
