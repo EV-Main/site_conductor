@@ -2,7 +2,9 @@ import type { ComponentType } from "react";
 import type { Metadata } from "next";
 import type { Locale } from "@evinvest/i18n";
 import { localeMetadata } from "@/shared/seo/locale-metadata";
-import type { MetaNamespace } from "@/shared/seo/locale-metadata";
+import { canonicalLocale } from "@/shared/seo/hreflang";
+import { metaCopy, type MetaNamespace } from "@/shared/seo/meta-copy";
+import { PageGraph } from "@/shared/seo/page-graph";
 import { LEGAL_CONTENT_LOCALES } from "@/shared/config/site";
 import { isDraftLegalPath } from "./model/indexing";
 
@@ -36,7 +38,24 @@ export function legalRoute(
 
   async function Page({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
-    return <View locale={locale as Locale} />;
+    const resolved = locale as Locale;
+    const { title, description } = metaCopy(
+      canonicalLocale(resolved, LEGAL_CONTENT_LOCALES),
+      ns
+    );
+    return (
+      <>
+        <PageGraph
+          path={path}
+          locale={resolved}
+          contentLocales={LEGAL_CONTENT_LOCALES}
+          name={title}
+          description={description}
+          trail={[{ name: title, path }]}
+        />
+        <View locale={resolved} />
+      </>
+    );
   }
 
   return { generateMetadata, Page };

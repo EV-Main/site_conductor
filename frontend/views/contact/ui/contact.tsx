@@ -15,7 +15,7 @@ export function ContactView({ locale }: { locale: Locale }) {
   const t = translate(locale);
   return (
     <>
-      <ContactStructuredData />
+      <ContactStructuredData locale={locale} />
       <PageHero
         title={t("nav.contact", "Contact")}
         intro={t(

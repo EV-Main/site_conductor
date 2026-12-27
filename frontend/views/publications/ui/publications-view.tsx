@@ -28,7 +28,7 @@ export function PublicationsView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <PublicationsStructuredData />
+      <PublicationsStructuredData locale={locale} />
       <Masthead
         locale={locale}
         fieldNoteCount={count("field-note")}

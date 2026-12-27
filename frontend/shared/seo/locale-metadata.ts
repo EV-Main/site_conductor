@@ -68,7 +68,3 @@ export function localeMetadata(
     return metadataFor(locale, ns, path, contentLocales);
   };
 }
-
-/// The English copy of a page, for its JSON-LD.
-export const englishMeta = (ns: MetaNamespace) => metaCopy(DEFAULT_LOCALE, ns);
-export type { MetaNamespace };

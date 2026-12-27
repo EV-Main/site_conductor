@@ -19,7 +19,7 @@ export function HiringView({
 }) {
   return (
     <>
-      <HiringStructuredData vacancies={vacancies} />
+      <HiringStructuredData vacancies={vacancies} locale={locale} />
       <HiringHero locale={locale} />
       <HiringBoard vacancies={vacancies} />
       <HiringWhy locale={locale} />
