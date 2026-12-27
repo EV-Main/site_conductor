@@ -1,6 +1,6 @@
 // Single source of truth for site-wide identity + SEO data. Every SEO surface
 // (metadata.ts, robots.ts, sitemap.ts, manifest.ts, the JSON-LD graph, the OG
-// image) reads from here, so adding a locale or a subpage is a one-line edit.
+// image) reads from here, so adding a subpage is a one-line edit.
 // App-agnostic config → lives in `shared/config` beside const/assets/experiments.
 
 import type { Locale } from "@evinvest/i18n";
@@ -19,10 +19,8 @@ export const SITE = {
   name: "Expected Value Investment",
   shortName: "EV Invest",
   alternateName: "Quy Nhon Fund",
-  tagline: "Coastal real estate in Quy Nhon, Vietnam",
-  // Reused as the default meta description, the Organization / WebSite
-  // description, and the OG image alt.
-  // The lead of the home page.
+  // The lead of the home page. Reused as the default meta description and the
+  // manifest and llms.txt description.
   description:
     "Expected Value Investment is a Quy Nhon–based fund for Vietnam’s coastal real estate.",
   // Brand palette (mirrors @evinvest/uikit tokens). manifest theme_color and the
@@ -34,11 +32,7 @@ export const SITE = {
     accent: "#2a9d8f",
     brand: "#001e4e",
   },
-  // i18n-ready: while `locales` is length-1 the metadata + sitemap layers emit
-  // NO hreflang (a lone self/x-default cluster is risk without benefit). Add a
-  // locale here + a messages layer to light up `alternates.languages` everywhere.
   defaultLocale: "en",
-  locales: ["en"] as const,
   // Optional social/X handle for twitter:site (e.g. "@evinvest"). Empty = omitted.
   twitterHandle: "",
   // TODO(owner): fill from real records — these feed Organization JSON-LD trust

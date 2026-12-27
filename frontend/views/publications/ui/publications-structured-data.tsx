@@ -1,10 +1,12 @@
-import { allPublications } from "@/entities/publication";
-import { englishMeta } from "@/shared/seo/locale-metadata";
+import { localePath, type Locale } from "@evinvest/i18n";
+
+import { documentLocales, publicationsFor } from "@/entities/publication";
+import { canonicalLocale } from "@/shared/seo/hreflang";
+import { metaCopy } from "@/shared/seo/meta-copy";
 import { PageGraph } from "@/shared/seo/page-graph";
 import { ldAbs, ORG_ID } from "@/shared/seo/json-ld";
 
 const PATH = "/publications";
-const { title: NAME, description: DESCRIPTION } = englishMeta("publications");
 
 // The hub as a CollectionPage over an ItemList of the articles, newest first
 // (PUBLICATIONS is date-descending — see entities/publication/model/catalogue).
@@ -13,18 +15,20 @@ const { title: NAME, description: DESCRIPTION } = englishMeta("publications");
 //
 // The whitepaper is excluded to match the sitemap and ROUTES: its body mounts
 // in a shadow root, so there is no indexable text behind that URL to list.
-export function PublicationsStructuredData() {
-  const entries = allPublications().filter(
+export function PublicationsStructuredData({ locale }: { locale: Locale }) {
+  const { title, description } = metaCopy(locale, "publications");
+  const entries = publicationsFor(locale).filter(
     publication => publication.kind !== "whitepaper"
   );
 
   return (
     <PageGraph
       path={PATH}
-      name={NAME}
-      description={DESCRIPTION}
+      locale={locale}
+      name={title}
+      description={description}
       type="CollectionPage"
-      trail={[{ name: NAME, path: PATH }]}
+      trail={[{ name: title, path: PATH }]}
       webPageExtras={{
         about: { "@id": ORG_ID },
         mainEntity: {
@@ -34,7 +38,12 @@ export function PublicationsStructuredData() {
           itemListElement: entries.map((publication, index) => ({
             "@type": "ListItem",
             position: index + 1,
-            url: ldAbs(`/publications/${publication.slug}`),
+            url: ldAbs(
+              localePath(
+                canonicalLocale(locale, documentLocales(publication)),
+                `/publications/${publication.slug}`
+              )
+            ),
             name: publication.title,
           })),
         },

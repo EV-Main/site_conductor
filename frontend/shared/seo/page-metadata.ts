@@ -7,7 +7,12 @@ import {
   type Locale,
 } from "@evinvest/i18n";
 import { SITE } from "@/shared/config/site";
-import { alternateLocales, hreflangAlternates } from "@/shared/seo/hreflang";
+import {
+  alternateLocales,
+  canonicalLocale,
+  hreflangAlternates,
+} from "@/shared/seo/hreflang";
+import { ogImage, type PageImage } from "@/shared/seo/og-image";
 
 // Why every page must call this instead of setting `title` + `description`
 // alone: Next.js does NOT merge `openGraph` field-by-field. A page that omits
@@ -17,15 +22,8 @@ import { alternateLocales, hreflangAlternates } from "@/shared/seo/hreflang";
 // blocks per page is the only fix, and doing it through one helper keeps them
 // from drifting out of step with the title/description they mirror.
 //
-// The OG image defaults to the site card built by scripts/build-og.tsx; pages
-// with their own art (a publication's cover) pass `image`.
-
-export type PageImage = { url: string; alt: string };
-
-const DEFAULT_IMAGE: PageImage = {
-  url: "/opengraph-image.png",
-  alt: `${SITE.tagline}. ${SITE.description}`,
-};
+// The OG image defaults to the home card of the page's locale; a page with its
+// own card or art passes `image`.
 
 // og:locale takes language_TERRITORY, unlike hreflang's bare language code.
 const OG_LOCALES: Record<Locale, string> = {
@@ -77,8 +75,8 @@ export type PageMetadataInput = {
   /// Omitting it (or passing an unrecognised string) falls back to the default
   /// locale, which is right for the routes that live outside app/[locale].
   locale?: string;
-  /// Defaults to the site OG card. Pass a publication cover to give an article
-  /// its own preview.
+  /// Defaults to the home OG card. Pass a section card or a publication cover
+  /// to give the page its own preview.
   image?: PageImage;
   /// Locales this page's CONTENT exists in — not which locales can render it.
   ///
@@ -104,7 +102,7 @@ export function pageMetadata({
   path,
   locale,
   contentLocales = LOCALES,
-  image = DEFAULT_IMAGE,
+  image,
   type = "website",
   article,
 }: PageMetadataInput): Metadata {
@@ -117,24 +115,13 @@ export function pageMetadata({
   // The locales that are a real, indexable version of THIS page: indexed at all,
   // and carrying this page's content. Usually all five.
   const versions = alternateLocales(contentLocales);
+  const card = image ?? ogImage("home", resolved);
 
-  // Self-referencing canonical per locale — `/ru/team` points at itself, not at
-  // `/team`. That is what lets all five locales rank instead of four of them
-  // deindexing into the English URL.
-  //
-  // The exception is a locale that is NOT a version of this page: it renders the
-  // English content under a localised shell, so it canonicalises to the English
-  // URL, which is the honest description of what a crawler found. Those pages
-  // also emit no hreflang — annotations on a page that canonicalises elsewhere
+  // A page that canonicalises elsewhere emits no hreflang: annotations on it
   // are discarded, and a set naming a URL which then points away from itself is
   // the "no return tag" conflict that makes Google drop the whole cluster.
-  const isOwnVersion = versions.includes(resolved);
-  const canonicalLocale =
-    isOwnVersion || !versions.includes(DEFAULT_LOCALE)
-      ? resolved
-      : DEFAULT_LOCALE;
-  const url = localePath(canonicalLocale, path);
-  const languages = isOwnVersion
+  const url = localePath(canonicalLocale(resolved, contentLocales), path);
+  const languages = versions.includes(resolved)
     ? hreflangAlternates(path, contentLocales)
     : undefined;
 
@@ -150,16 +137,9 @@ export function pageMetadata({
       url,
       ...ogLocaleFields(resolved, versions),
       images: [
-        {
-          url: image.url,
-          // Only the generated site card is guaranteed 1200×630; a publication
-          // cover is whatever the blog flake produced, so declaring dimensions
-          // for it would be a guess. Omitted ⇒ crawlers measure it themselves.
-          ...(image.url === DEFAULT_IMAGE.url
-            ? { width: 1200, height: 630 }
-            : {}),
-          alt: image.alt,
-        },
+        // A publication cover carries no size: it is whatever the blog flake
+        // produced, so a declared one would be a guess.
+        card,
       ],
       ...(type === "article" && article
         ? {
@@ -173,7 +153,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: resolvedTitle,
       description,
-      images: [image.url],
+      images: [card.url],
       ...(SITE.twitterHandle
         ? { site: SITE.twitterHandle, creator: SITE.twitterHandle }
         : {}),

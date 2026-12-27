@@ -37,7 +37,7 @@ export function PublicationArticleView({
 
   return (
     <div className="pt-8 text-ink lg:pt-18">
-      <PublicationStructuredData publication={publication} />
+      <PublicationStructuredData publication={publication} locale={locale} />
       <Container className={grid}>
         <div className={column}>
           <PublicationArticleHeader publication={publication} locale={locale} />

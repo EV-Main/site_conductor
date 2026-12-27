@@ -1,23 +1,28 @@
-// Renders public/opengraph-image.png — the social preview card — from SITE copy,
-// the brand tokens and the shared logo, so it can no longer drift from the site
-// the way the hand-exported Figma PNG it replaces did. Wired into prebuild and
-// the flake's image buildPhase; public/ is git-ignored, so the output is not
-// committed.
+// Renders the social preview cards, one per page and locale, into public/og/
+// from the copy of shared/seo/meta-copy.ts, the brand tokens and the shared
+// logo. Wired into prebuild and the flake's image buildPhase, both before
+// `next build`, which hashes the files into their URLs; public/ is git-ignored,
+// so the output is not committed.
 //
 // Satori (bundled in next/og) is not a browser: only flexbox lays out, every box
 // with more than one child needs an explicit `display: flex`, and it cannot read
-// variable fonts — hence the static instances in scripts/og-fonts/. They are cut
-// from the same faces the site loads (application/styles/fonts, see its README).
-// SourceSerif4-Regular is the default instance of SourceSerif4-Variable.woff2:
-// the same outlines, with the variation tables dropped.
-//
-// The card's copy is English, so the fonts need no wider coverage than that.
-import { readFileSync, writeFileSync } from "node:fs";
+// variable fonts or woff2 — hence the static instances in scripts/og-fonts/ (see
+// application/styles/fonts/README.md).
+import {
+  copyFileSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { LOCALES } from "@evinvest/i18n";
 import { ImageResponse } from "next/og.js";
 
 import { SITE } from "../shared/config/site";
+import { metaCopy } from "../shared/seo/meta-copy";
+import { OG_PAGES, OG_SIZE, ogCardPath } from "../shared/seo/og-image";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const font = (file: string) =>
@@ -33,13 +38,27 @@ const logo = readFileSync(
   "utf8"
 ).replaceAll('"black"', `"${MIST}"`);
 
-const card = (
+const fonts = [
+  { name: "Inter", file: "Inter-Regular.ttf" },
+  { name: "Source Serif 4", file: "SourceSerif4-Regular.ttf" },
+  {
+    name: "Source Serif 4 Cyrillic",
+    file: "SourceSerif4-Regular-Cyrillic.ttf",
+  },
+].map(({ name, file }) => ({
+  name,
+  data: font(file),
+  weight: 400 as const,
+  style: "normal" as const,
+}));
+
+const card = (title: string, description: string) => (
   <div
     style={{
       display: "flex",
       flexDirection: "column",
-      width: 1200,
-      height: 630,
+      width: OG_SIZE.width,
+      height: OG_SIZE.height,
       padding: "72px 88px 48px",
       backgroundColor: SITE.theme.black,
       fontFamily: "Inter",
@@ -63,60 +82,63 @@ const card = (
 
     <div
       style={{
-        width: 860,
-        fontFamily: "Source Serif 4",
-        fontSize: 84,
-        lineHeight: 1.04,
+        width: 900,
+        fontFamily: "Source Serif 4, Source Serif 4 Cyrillic",
+        fontSize: 80,
+        lineHeight: 1.06,
         letterSpacing: -1.3,
+        textWrap: "balance",
       }}
     >
-      {SITE.tagline}
+      {title}
     </div>
     <div
       style={{
-        marginTop: 32,
-        width: 800,
-        fontSize: 28,
+        marginTop: 28,
+        width: 860,
+        fontSize: 26,
         lineHeight: 1.45,
         color: "#b9c2d0",
       }}
     >
-      {SITE.description}
+      {description}
     </div>
     <div
       style={{
         display: "flex",
-        marginTop: 56,
+        marginTop: 44,
         paddingTop: 28,
         borderTop: `1px solid ${HAIRLINE}`,
         fontSize: 20,
         color: "#8a96ac",
       }}
     >
-      evinvest.ltd · Quy Nhon, Vietnam
+      {new URL(SITE.url).host}
     </div>
   </div>
 );
 
-const png = await new ImageResponse(card, {
-  width: 1200,
-  height: 630,
-  fonts: [
-    {
-      name: "Inter",
-      data: font("Inter-Regular.ttf"),
-      weight: 400,
-      style: "normal",
-    },
-    {
-      name: "Source Serif 4",
-      data: font("SourceSerif4-Regular.ttf"),
-      weight: 400,
-      style: "normal",
-    },
-  ],
-}).arrayBuffer();
+const publicDir = path.join(root, "public");
+rmSync(path.join(publicDir, "og"), { recursive: true, force: true });
+mkdirSync(path.join(publicDir, "og"), { recursive: true });
 
-const out = path.join(root, "public/opengraph-image.png");
-writeFileSync(out, Buffer.from(png));
-console.log(`og: wrote ${out} (${png.byteLength} bytes)`);
+for (const locale of LOCALES) {
+  for (const page of OG_PAGES) {
+    const { title, description } = metaCopy(locale, page);
+    const png = await new ImageResponse(card(title, description), {
+      ...OG_SIZE,
+      fonts,
+    }).arrayBuffer();
+    writeFileSync(
+      path.join(publicDir, ogCardPath(page, locale)),
+      Buffer.from(png)
+    );
+  }
+}
+
+// The unversioned address the site has always served, for links that hold it.
+copyFileSync(
+  path.join(publicDir, ogCardPath("home", "en")),
+  path.join(publicDir, "opengraph-image.png")
+);
+console.log(`og: wrote ${LOCALES.length * OG_PAGES.length} cards to public/og`);

@@ -1,3 +1,6 @@
+import { localePath, type Locale } from "@evinvest/i18n";
+
+import { canonicalLocale } from "./hreflang";
 import {
   JsonLd,
   organizationRefNode,
@@ -21,6 +24,8 @@ import { breadcrumbNode, webPageNode, type Crumb } from "./breadcrumbs";
 // WebSite, the Organization and the breadcrumb trail are always included.
 export function PageGraph({
   path,
+  locale,
+  contentLocales,
   name,
   description,
   type = "WebPage",
@@ -29,7 +34,12 @@ export function PageGraph({
   organizationExtras,
   nodes = [],
 }: {
+  /// Locale-free, as for pageMetadata.
   path: string;
+  locale: Locale;
+  /// Narrows the graph's URL and language the way it narrows the canonical.
+  /// `name` and `description` must be in that canonical language.
+  contentLocales?: readonly Locale[];
   name: string;
   description: string;
   /// WebPage subtype — AboutPage, ContactPage, CollectionPage…
@@ -43,7 +53,8 @@ export function PageGraph({
   /// The page's own subject nodes — the JobPosting, the Article, the People.
   nodes?: JsonLdNode[];
 }) {
-  const breadcrumb = breadcrumbNode(trail);
+  const language = canonicalLocale(locale, contentLocales);
+  const breadcrumb = breadcrumbNode(trail, language);
 
   return (
     <JsonLd
@@ -51,7 +62,14 @@ export function PageGraph({
         "@context": "https://schema.org",
         "@graph": [
           {
-            ...webPageNode({ path, name, description, type, breadcrumb }),
+            ...webPageNode({
+              path: localePath(language, path),
+              name,
+              description,
+              type,
+              breadcrumb,
+              locale: language,
+            }),
             ...webPageExtras,
           },
           ...nodes,

@@ -1,3 +1,4 @@
+import { LOCALES } from "@evinvest/i18n";
 import { SITE } from "@/shared/config/site";
 
 // App-agnostic JSON-LD primitives. The domain-specific graph (which reads team
@@ -70,7 +71,7 @@ export function webSiteRefNode(): JsonLdNode {
     name: SITE.name,
     alternateName: SITE.alternateName,
     url: `${SITE.url}/`,
-    inLanguage: SITE.defaultLocale,
+    inLanguage: [...LOCALES],
     publisher: { "@id": ORG_ID },
   });
 }

@@ -47,6 +47,7 @@ export default async function Page({
     <>
       <PageGraph
         path="/publications/whitepaper"
+        locale={resolved}
         name={t("whitepaper.name", "Whitepaper")}
         description={t(
           "meta.whitepaper.description",

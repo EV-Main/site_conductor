@@ -1,6 +1,7 @@
 import type { Locale } from "@evinvest/i18n";
 
 import type { VacancyDetail } from "@/entities/vacancy";
+import { metaCopy } from "@/shared/seo/meta-copy";
 import { PageGraph } from "@/shared/seo/page-graph";
 import { jobPostingNode } from "./job-posting";
 
@@ -18,10 +19,11 @@ export function VacancyStructuredData({
   return (
     <PageGraph
       path={path}
+      locale={locale}
       name={vacancy.title}
       description={vacancy.summary}
       trail={[
-        { name: "Hiring", path: "/hiring" },
+        { name: metaCopy(locale, "hiring").title, path: "/hiring" },
         { name: vacancy.title, path },
       ]}
       nodes={[jobPostingNode(vacancy, locale)]}

@@ -5,37 +5,45 @@ import { SITE } from "@/shared/config/site";
 // (and cached) even though the page is dynamic via the layout's await cookies().
 export const dynamic = "force-static";
 
-// AI answer/citation + training crawlers the brand explicitly WANTS (owner chose
-// "allow all" for maximum visibility in ChatGPT / Perplexity / Gemini answers).
-// Listing them by name documents intent and is robust to default-policy changes;
-// to block training later, move the trainers to a `disallow: "/"` group.
-const AI_CRAWLERS = [
-  // OpenAI: live search, user-initiated fetch, training
+// The owner's policy: assistants that answer a reader with a link to us are
+// welcome, crawlers that collect training data are not. Names are those the
+// vendors document. The CDN prepends its own block to this file in production.
+
+// AI search indexes and fetches made on a user's request.
+const ASSISTANTS = [
   "OAI-SearchBot",
   "ChatGPT-User",
-  "GPTBot",
-  // Perplexity
-  "PerplexityBot",
-  "Perplexity-User",
-  // Anthropic
-  "ClaudeBot",
   "Claude-SearchBot",
   "Claude-User",
-  "anthropic-ai",
-  // Google (Gemini / Vertex) + Apple AI
-  "Google-Extended",
-  "Applebot-Extended",
-  // Common Crawl (feeds many models) + Amazon
-  "CCBot",
-  "Amazonbot",
+  "PerplexityBot",
+  "Perplexity-User",
+  "MistralAI-User",
+  "Amzn-SearchBot",
+  "Amzn-User",
 ];
 
-// Repeated into every group rather than written once, because robots.txt has no
-// inheritance: a crawler obeys the ONE group that names it and ignores the `*`
-// group entirely. So the named AI groups below, carrying `allow: "/"` and
-// nothing else, would be exempt from the `*` group's `/api/` disallow. "Allowed
-// everywhere the default crawler is" is what those groups mean; it is not
-// "allowed more than it".
+// Model training. `Google-Extended` and `Applebot-Extended` are opt-out tokens,
+// not crawlers: search indexing by Googlebot and Applebot is unaffected.
+// `anthropic-ai` and `Claude-Web` are Anthropic's retired names.
+const TRAINERS = [
+  "GPTBot",
+  "ClaudeBot",
+  "anthropic-ai",
+  "Claude-Web",
+  "Google-Extended",
+  "Applebot-Extended",
+  "CCBot",
+  "Amazonbot",
+  "Bytespider",
+  "meta-externalagent",
+  "MistralAI-Training",
+  "cohere-ai",
+];
+
+// Repeated into the assistants' group rather than written once, because
+// robots.txt has no inheritance: a crawler obeys the group that names it and
+// ignores the `*` group entirely, so without this it would be exempt from the
+// `/api/` disallow.
 //
 // The retired landing paths are not disallowed: they answer 404,
 // and a crawler barred from a URL never sees its status — the old entries
@@ -46,11 +54,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: DISALLOW },
-      ...AI_CRAWLERS.map(userAgent => ({
-        userAgent,
-        allow: "/",
-        disallow: DISALLOW,
-      })),
+      { userAgent: ASSISTANTS, allow: "/", disallow: DISALLOW },
+      { userAgent: TRAINERS, disallow: "/" },
     ],
     sitemap: `${SITE.url}/sitemap.xml`,
     host: SITE.url,

@@ -1,8 +1,14 @@
+import { localePath, type Locale } from "@evinvest/i18n";
+
 import {
   coverStill,
+  documentLocales,
+  findPublication,
   type Publication,
   type PublicationKind,
 } from "@/entities/publication";
+import { canonicalLocale } from "@/shared/seo/hreflang";
+import { metaCopy } from "@/shared/seo/meta-copy";
 import { PageGraph } from "@/shared/seo/page-graph";
 import {
   ldAbs,
@@ -24,8 +30,8 @@ const ARTICLE_TYPE: Record<PublicationKind, string> = {
   whitepaper: "Report",
 };
 
-function articleNode(publication: Publication): JsonLdNode {
-  const path = `/publications/${publication.slug}`;
+function articleNode(publication: Publication, language: Locale): JsonLdNode {
+  const path = localePath(language, `/publications/${publication.slug}`);
   const still = coverStill(publication);
 
   return ldCompact({
@@ -55,17 +61,24 @@ function articleNode(publication: Publication): JsonLdNode {
     // No paywall, no registration — say so explicitly; it is a ranking-relevant
     // fact for research content and cheap to state truthfully.
     isAccessibleForFree: true,
-    inLanguage: "en",
+    inLanguage: language,
     mainEntityOfPage: { "@id": ldAbs(path) },
   });
 }
 
 export function PublicationStructuredData({
   publication,
+  locale,
 }: {
   publication: Publication;
+  locale: Locale;
 }) {
   const path = `/publications/${publication.slug}`;
+  const contentLocales = documentLocales(publication);
+  // Where the page canonicalises to English, the graph speaks English too, not
+  // the translated card of the locale it was rendered in.
+  const language = canonicalLocale(locale, contentLocales);
+  const article = findPublication(publication.slug, language) ?? publication;
 
   // PageGraph carries the Organization node the Article's `publisher` (and, for
   // an unbylined piece, its `author`) resolves against — without it in this
@@ -73,13 +86,18 @@ export function PublicationStructuredData({
   return (
     <PageGraph
       path={path}
-      name={publication.title}
-      description={publication.dek}
+      locale={locale}
+      contentLocales={contentLocales}
+      name={article.title}
+      description={article.dek}
       trail={[
-        { name: "Publications", path: "/publications" },
-        { name: publication.title, path },
+        {
+          name: metaCopy(language, "publications").title,
+          path: "/publications",
+        },
+        { name: article.title, path },
       ]}
-      nodes={[articleNode(publication)]}
+      nodes={[articleNode(article, language)]}
     />
   );
 }

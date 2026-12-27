@@ -1,5 +1,7 @@
+import { localePath, type Locale } from "@evinvest/i18n";
+
 import { SITE } from "@/shared/config/site";
-import { JsonLd, ldAbs, ldId, WEBSITE_ID, type JsonLdNode } from "./json-ld";
+import { ldAbs, ldId, WEBSITE_ID, type JsonLdNode } from "./json-ld";
 
 // BreadcrumbList — the trail Google renders in place of the raw URL under a
 // result. Only worth emitting on nested pages: a one-item trail (the homepage
@@ -8,8 +10,15 @@ import { JsonLd, ldAbs, ldId, WEBSITE_ID, type JsonLdNode } from "./json-ld";
 // the trail *below* it.
 export type Crumb = { name: string; path: string };
 
-export function breadcrumbNode(trail: Crumb[]): JsonLdNode | undefined {
-  const crumbs: Crumb[] = [{ name: "Home", path: "/" }, ...trail];
+export function breadcrumbNode(
+  trail: Crumb[],
+  locale: Locale
+): JsonLdNode | undefined {
+  // The root crumb is the brand name: it reads the same in every language.
+  const crumbs = [{ name: SITE.name, path: "/" }, ...trail].map(crumb => ({
+    name: crumb.name,
+    path: localePath(locale, crumb.path),
+  }));
   if (crumbs.length < 2) return undefined;
   return {
     "@type": "BreadcrumbList",
@@ -35,12 +44,14 @@ export function webPageNode({
   description,
   type = "WebPage",
   breadcrumb,
+  locale,
 }: {
   path: string;
   name: string;
   description: string;
   type?: string;
-  breadcrumb?: JsonLdNode;
+  breadcrumb?: JsonLdNode | undefined;
+  locale: Locale;
 }): JsonLdNode {
   return {
     "@type": type,
@@ -49,14 +60,7 @@ export function webPageNode({
     name,
     description,
     isPartOf: { "@id": WEBSITE_ID },
-    inLanguage: SITE.defaultLocale,
+    inLanguage: locale,
     ...(breadcrumb ? { breadcrumb: { "@id": breadcrumb["@id"] } } : {}),
   };
-}
-
-// Convenience for pages whose only structured data is the trail.
-export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
-  const node = breadcrumbNode(trail);
-  if (!node) return null;
-  return <JsonLd data={{ "@context": "https://schema.org", ...node }} />;
 }
