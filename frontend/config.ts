@@ -66,6 +66,17 @@ export const config = {
   get sentryAuthToken(): string | undefined {
     return optional(process.env.SENTRY_AUTH_TOKEN);
   },
+  // Content hash of each OG card by its public path, computed by next.config.ts
+  // from public/og and inlined through its `env`. Empty without the cards (dev).
+  get ogVersions(): Partial<Record<string, string>> {
+    const parsed: unknown = JSON.parse(process.env.OG_VERSIONS || "{}");
+    if (typeof parsed !== "object" || parsed === null) return {};
+    return Object.fromEntries(
+      Object.entries(parsed).filter(
+        (entry): entry is [string, string] => typeof entry[1] === "string"
+      )
+    );
+  },
   // Browser-visible env (NEXT_PUBLIC_*): the only fields Client Components may
   // read, inlined at build time.
   public: {

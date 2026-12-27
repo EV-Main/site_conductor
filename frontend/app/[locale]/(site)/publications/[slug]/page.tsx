@@ -9,6 +9,7 @@ import {
   findPublication,
 } from "@/entities/publication";
 import { PublicationArticleView } from "@/views/publications";
+import { ogImage } from "@/shared/seo/og-image";
 import { pageMetadata } from "@/shared/seo/page-metadata";
 
 // Reading the static doc off disk per request, so the latest flake-copied file
@@ -49,7 +50,7 @@ export async function generateMetadata({
     // the duplicate-content trap shared/config/i18n.ts is guarding against, and
     // the one place indexing all five locales could have sprung it.
     contentLocales: documentLocales(publication),
-    image: coverStill(publication),
+    image: coverStill(publication) ?? ogImage("publications", resolved),
     type: "article",
     article: {
       publishedTime: publication.date,

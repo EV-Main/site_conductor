@@ -39,6 +39,24 @@ export const alternateLocales = (
 ): readonly Locale[] => INDEXED_LOCALES.filter(l => contentLocales.includes(l));
 
 /**
+ * The locale whose URL is canonical for a page rendered in `locale`.
+ *
+ * Its own, so that `/ru/team` ranks instead of deindexing into `/team`. The
+ * exception is a locale that is NOT a version of the page: it renders the
+ * English content under a localised shell, so it canonicalises to the English
+ * URL, which is the honest description of what a crawler found.
+ */
+export function canonicalLocale(
+  locale: Locale,
+  contentLocales: readonly Locale[] = LOCALES
+): Locale {
+  const versions = alternateLocales(contentLocales);
+  return versions.includes(locale) || !versions.includes(DEFAULT_LOCALE)
+    ? locale
+    : DEFAULT_LOCALE;
+}
+
+/**
  * The `alternates.languages` map for `path`, or `undefined` when there is
  * nothing to say.
  *

@@ -9,6 +9,7 @@ import {
   type VacancyDetail,
 } from "@/entities/vacancy";
 import { VacancyView } from "@/views/vacancy";
+import { ogImage } from "@/shared/seo/og-image";
 import { pageMetadata } from "@/shared/seo/page-metadata";
 
 // Rendered per request, not prerendered.
@@ -76,6 +77,7 @@ export async function generateMetadata({
     description: vacancy.summary,
     path: `/hiring/${vacancy.slug}`,
     locale,
+    image: ogImage("hiring", resolved),
   });
 }
 

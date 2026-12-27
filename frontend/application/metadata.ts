@@ -1,17 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import { SITE } from "@/shared/config/site";
+import { metaCopy } from "@/shared/seo/meta-copy";
+import { ogImage } from "@/shared/seo/og-image";
 
 // Must stay a STATIC export (no request data) so it streams despite the layout's
 // `await cookies()` making routes dynamic — do NOT switch to generateMetadata.
-// Icons are owned by the app/icon.* conventions. The OG image is rendered from
-// this same SITE data by scripts/build-og.tsx into public/, and is declared here
-// (not via the opengraph-image.* convention) so its alt pulls from SITE instead
-// of a static .alt.txt duplicate. X/Twitter falls back to og:image, so no
-// separate twitter image.
+// Icons are owned by the app/icon.* conventions. The OG image is declared here,
+// not via the opengraph-image.* convention, because scripts/build-og.tsx renders
+// one card per page and locale. X/Twitter falls back to og:image.
+const home = metaCopy("en", "home");
+const title = `${home.title} | ${SITE.name}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name}: ${SITE.tagline}`,
+    default: title,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -35,22 +38,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: `${SITE.name}: ${SITE.tagline}`,
+    title,
     description: SITE.description,
     url: "/",
     locale: "en_US",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${SITE.tagline}. ${SITE.description}`,
-      },
-    ],
+    images: [ogImage("home", "en")],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name}: ${SITE.tagline}`,
+    title,
     description: SITE.description,
     ...(SITE.twitterHandle
       ? { site: SITE.twitterHandle, creator: SITE.twitterHandle }

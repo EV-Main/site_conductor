@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 
@@ -28,7 +31,26 @@ const NOT_COLLAPSED = `(?!(?:${RETIRED_ROOTS})(?:/|$))`;
 const GONE = "/_retired/gone";
 const ANALYTICS = "https://estate.evinvest.ltd/analytics";
 
+// scripts/build-og.tsx runs before `next build`, both in prebuild and in the
+// flake's image build, so the cards are on disk here.
+function ogVersions(): string {
+  const dir = path.join(process.cwd(), "public/og");
+  const files = existsSync(dir) ? readdirSync(dir).sort() : [];
+  return JSON.stringify(
+    Object.fromEntries(
+      files.map(file => [
+        `/og/${file}`,
+        createHash("sha256")
+          .update(readFileSync(path.join(dir, file)))
+          .digest("hex")
+          .slice(0, 10),
+      ])
+    )
+  );
+}
+
 const nextConfig: NextConfig = {
+  env: { OG_VERSIONS: ogVersions() },
   reactStrictMode: true,
   // Dev-only: Next 16 blocks its dev resources (incl. the HMR socket) for any
   // origin but `localhost`, and a dead HMR socket means the client runtime

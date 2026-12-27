@@ -71,6 +71,27 @@ rm -f *VariableFont*.ttf
 Measure before you widen `BASE`, and drop anything that only ever appears in source comments (the
 box-drawing rules, for one).
 
+## Static cuts for the OG cards
+
+`scripts/build-og.tsx` reads the TTFs in `scripts/og-fonts/`: satori takes
+neither variable fonts nor woff2. Each is the `wght=400`, default `opsz`
+instance of a `.woff2` here, subset to Latin and Vietnamese (plus Cyrillic for
+Inter; `SourceSerif4-Regular-Cyrillic.ttf` carries it for the serif). Commands,
+run in the `frontend/` folder with fonttools 4.69.1 and brotli 1.2.1:
+
+```sh
+LATIN='U+0000-024F,U+0300-036F,U+1EA0-1EF9,U+2000-206F,U+20A0-20C0,U+2100-214F,U+2190-21FF'
+cut() { # source.woff2 output.ttf unicodes [axis=value...]
+  fonttools varLib.instancer "application/styles/fonts/$1" wght=400 "${@:4}" -o cut.ttf
+  pyftsubset cut.ttf --unicodes="$3" --no-hinting \
+    --layout-features=kern,liga,ccmp,locl,mark,mkmk,lnum \
+    --output-file="scripts/og-fonts/$2" && rm cut.ttf
+}
+cut Inter-Variable.woff2 Inter-Regular.ttf "$LATIN,U+0400-04FF" opsz=14
+cut SourceSerif4-Variable.woff2 SourceSerif4-Regular.ttf "$LATIN" opsz=20
+cut SourceSerif4-Cyrillic.woff2 SourceSerif4-Regular-Cyrillic.ttf 'U+0400-04FF' opsz=20
+```
+
 ## Source Serif 4 (headings)
 
 The upstream variable fonts are from
