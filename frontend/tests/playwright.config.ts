@@ -85,7 +85,11 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: "npm run dev -- --port " + PORT,
+    // The social cards are build output and next.config.ts hashes them at server
+    // start, so they are rendered first: without them /og/*.png is a 404.
+    command:
+      "npm install --no-audit --no-fund && npx --no-install tsx scripts/build-og.tsx && npm run dev -- --port " +
+      PORT,
     cwd: "..",
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
